@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
-import CourseHomeClient from "./CourseHomeClient";
+import CourseHomeClient, { type CourseModuleSummary } from "./CourseHomeClient";
+import { fullModulesData, examData } from "@/data/modules";
 
 import { SITE_URL } from "@/lib/constants";
 import { ORG_ID, authorId } from "@/lib/seo";
@@ -8,7 +9,7 @@ const DESCRIPTION =
   "Free 20-module DPDP Act 2023 course with lessons, quizzes and a certificate of completion. Learn India's data protection law at your own pace.";
 
 export const metadata: Metadata = {
-  title: "DPDPA Master Course: Free 20-Module Certification",
+  title: "Free DPDP Act Course with Certificate (20 Modules)",
   description: DESCRIPTION,
   keywords: [
     "DPDPA course",
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/certificate-course" },
   openGraph: {
     type: "website",
-    title: "DPDPA Master Course: Free 20-Module Certification",
+    title: "Free DPDP Act Course with Certificate (20 Modules)",
     description: DESCRIPTION,
     url: `${SITE_URL}/certificate-course`,
     siteName: "Legal Galaxy",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DPDPA Master Course: Free 20-Module Certification",
+    title: "Free DPDP Act Course with Certificate (20 Modules)",
     description: DESCRIPTION,
     images: ["/images/og-cover.jpg"],
   },
@@ -65,11 +66,22 @@ const courseSchema = {
   },
 };
 
+// Only the fields the course home shows are sent to the browser, not the full lesson text.
+const moduleSummaries: CourseModuleSummary[] = fullModulesData.map((m) => ({
+  id: m.id,
+  title: m.title,
+  description: m.description,
+  duration: m.duration,
+  icon: m.icon,
+  ...(m.isNew ? { isNew: true } : {}),
+  chapters: m.chapters.map((c) => ({ id: c.id, lessons: c.lessons.map((l) => ({ id: l.id })) })),
+}));
+
 export default function CertificateCoursePage() {
   return (
     <>
       <JsonLd data={courseSchema} />
-      <CourseHomeClient />
+      <CourseHomeClient modules={moduleSummaries} examData={examData} />
     </>
   );
 }

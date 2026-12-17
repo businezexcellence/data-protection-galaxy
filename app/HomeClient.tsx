@@ -17,10 +17,10 @@ import { insightsData } from "@/data/insights";
 import { guidesData } from "@/data/guides";
 import { caseStudiesData } from "@/data/case-studies";
 import { authors } from "@/data/authors";
-import { countries } from "@/data/countries";
 
 // ===== HOMEPAGE FAQ DATA (used in both UI and schema) =====
-const HOME_FAQS = [
+/** Built per render from the country count passed by the server page (the full country data is not sent to the browser). */
+const buildHomeFaqs = (countryCount: number) => [
   {
   q: "What is the maximum penalty under India's DPDP Act 2023?",
   a: "The maximum penalty is ₹250 crore for failure to take reasonable security safeguards to prevent a personal data breach. Failure to notify the Data Protection Board and affected Data Principals of a breach, or to meet children's data obligations, can attract up to ₹200 crore. Additional obligations of Significant Data Fiduciaries carry up to ₹150 crore, other breaches of the Act or Rules up to ₹50 crore, and breach of a Data Principal's duties up to ₹10,000, as set out in the Schedule to the Act.",
@@ -47,7 +47,7 @@ const HOME_FAQS = [
 },
   {
     q: `How many countries does Legal Galaxy cover for data protection laws?`,
-    a: `Legal Galaxy compares data protection laws across ${countries.length}+ jurisdictions, including India's DPDP Act 2023, GDPR, CCPA/CPRA, China's PIPL, Brazil's LGPD, and others. Each country profile covers the law name, enforcement authority, compliance level, and 14-topic coverage analysis.`,
+    a: `Legal Galaxy compares data protection laws across ${countryCount}+ jurisdictions, including India's DPDP Act 2023, GDPR, CCPA/CPRA, China's PIPL, Brazil's LGPD, and others. Each country profile covers the law name, enforcement authority, compliance level, and 14-topic coverage analysis.`,
   },
 ];
 
@@ -62,7 +62,8 @@ const LabelWithAsterisk = ({ label, required, htmlFor }: { label: string; requir
   </label>
 );
 
-export default function Home() {
+export default function Home({ countryCount }: { countryCount: number }) {
+  const HOME_FAQS = buildHomeFaqs(countryCount);
   const [stars, setStars] = useState<React.ReactNode[]>([]);
   const [showLockMessage, setShowLockMessage] = useState<string | null>(null);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -336,7 +337,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
             {[
               { number: "20+", label: "Free Modules", icon: BookOpen },
               { number: "250+", label: "Lessons", icon: FileText },
-              { number: `${countries.length}+`, label: "Country Guides", icon: Globe },
+              { number: `${countryCount}+`, label: "Country Guides", icon: Globe },
               { number: "₹250 Cr", label: "Max Penalty", icon: AlertTriangle },
             ].map((stat, idx) => {
               const Icon = stat.icon;
@@ -891,7 +892,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 { icon: Shield, title: "Expert-Built Content", desc: "Created by corporate lawyers and privacy specialists with 10+ years of experience" },
                 { icon: Zap, title: "Free Tools", desc: "Document generator, compliance scorecard, and 20+ learning modules — all free" },
                 { icon: TrendingUp, title: "Updated Regularly", desc: "Content updated to reflect latest DPDPA rules, circulars, and enforcement actions" },
-                { icon: Globe, title: "Global Coverage", desc: `Compare privacy laws across ${countries.length}+ countries including GDPR, CCPA, and PIPL` },
+                { icon: Globe, title: "Global Coverage", desc: `Compare privacy laws across ${countryCount}+ countries including GDPR, CCPA, and PIPL` },
                 { icon: Users, title: "Practical Focus", desc: "Case studies and templates you can actually use — not just theory" },
                 { icon: CheckCircle, title: "No Signup Required", desc: "Start using every tool and reading every guide — no email required to begin" },
               ].map((item, idx) => {

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { fullModulesData, examData } from '@/data/modules';
+import type { Module, ExamData } from '@/app/types/course';
 import { authors } from '@/data/authors';
 import { 
   Shield, Clock, Building, FileText, CheckCircle, Users, 
@@ -54,7 +54,12 @@ const courseFaqs = [
   },
 ];
 
-export default function CertificateCoursePage() {
+/** Only what the course home needs from each module (no lesson text), passed from the server page. */
+export type CourseModuleSummary = Pick<Module, 'id' | 'title' | 'description' | 'duration' | 'icon' | 'isNew'> & {
+  chapters: { id: number; lessons: { id: number }[] }[];
+};
+
+export default function CertificateCoursePage({ modules: fullModulesData, examData }: { modules: CourseModuleSummary[]; examData: ExamData }) {
   // ===== EXAM STATE =====
   const [showExamModal, setShowExamModal] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);

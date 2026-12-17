@@ -4,19 +4,19 @@ import Link from "next/link";
 import { ArrowLeft, Scale, CheckCircle, AlertTriangle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "DPDPA vs GDPR: Key Differences Explained",
+  title: "DPDPA vs GDPR: Comparison Table & Key Differences",
   description: "DPDP Act 2023 vs GDPR: how India and the EU differ on consent, lawful bases, penalties, data subject rights, cross-border transfers and DPOs.",
   alternates: { canonical: "/compare/dpdpa-vs-gdpr" },
   openGraph: {
     type: "website",
-    title: "DPDPA vs GDPR: Key Differences Explained | Legal Galaxy",
+    title: "DPDPA vs GDPR: Comparison Table & Key Differences | Legal Galaxy",
     description: "DPDP Act 2023 vs GDPR: how India and the EU differ on consent, lawful bases, penalties, data subject rights, cross-border transfers and DPOs.",
     url: "/compare/dpdpa-vs-gdpr",
     siteName: "Legal Galaxy",
     locale: "en_IN",
-    images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630, alt: "DPDPA vs GDPR: Key Differences Explained" }],
+    images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630, alt: "DPDPA vs GDPR: Comparison Table & Key Differences" }],
   },
-  twitter: { card: "summary_large_image", title: "DPDPA vs GDPR: Key Differences Explained", description: "DPDP Act 2023 vs GDPR: how India and the EU differ on consent, lawful bases, penalties, data subject rights, cross-border transfers and DPOs.", images: ["/images/og-cover.jpg"] },
+  twitter: { card: "summary_large_image", title: "DPDPA vs GDPR: Comparison Table & Key Differences", description: "DPDP Act 2023 vs GDPR: how India and the EU differ on consent, lawful bases, penalties, data subject rights, cross-border transfers and DPOs.", images: ["/images/og-cover.jpg"] },
 };
 
 const faqs = [

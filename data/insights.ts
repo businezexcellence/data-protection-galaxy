@@ -8,6 +8,8 @@ export interface Insight {
   category: string;
   categoryIcon: string;
   title: string;
+  /** Optional shorter, keyword-first title for search results (the page H1 keeps `title`). */
+  seoTitle?: string;
   excerpt: string;
   content: string;
   author: string;
@@ -58,6 +60,7 @@ const rawInsights: Insight[] = [
     author: 'Shilpi Kulshrestha',
     date: '18 Jul 2026',
     readTime: '10 min read',
+    seoTitle: 'GDPR Compliance for Indian Businesses: Guide',
     slug: 'gdpr-compliance-guide'
   },
   {
@@ -130,6 +133,7 @@ const rawInsights: Insight[] = [
     author: 'Shilpi Kulshrestha',
     date: '6 Jul 2026',
     readTime: '11 min read',
+    seoTitle: 'Significant Data Fiduciary Obligations: DPIA & DPO',
     slug: 'significant-data-fiduciary-readiness'
   },
   {
@@ -204,6 +208,7 @@ const rawInsights: Insight[] = [
     author: 'Rojalin Panda',
     date: '1 Dec 2026',
     readTime: '',
+    seoTitle: 'ROPA under the DPDP Act: Meaning & Template',
     slug: 'ropa-under-dpdp-act'
   },
   {
@@ -276,6 +281,7 @@ const rawInsights: Insight[] = [
     author: 'Shilpi Kulshrestha',
     date: '1 Dec 2026',
     readTime: '',
+    seoTitle: 'DPDP Consent Management Platform: How to Choose',
     slug: 'consent-management-platform-dpdp'
   },
   {
@@ -288,6 +294,7 @@ const rawInsights: Insight[] = [
     author: 'Rojalin Panda',
     date: '1 Dec 2026',
     readTime: '',
+    seoTitle: 'Grievance Officer under DPDP Act vs DPO (2026)',
     slug: 'grievance-officer-dpo-india'
   },
   {

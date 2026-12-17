@@ -20,6 +20,8 @@ export type { GuideSource, GuideFaq, GuideRelatedLink };
 export interface Guide {
   id: number;
   title: string;
+  /** Optional shorter, keyword-first title for search results (the page H1 keeps `title`). */
+  seoTitle?: string;
   category: string;
   categoryIcon: string;
   categoryColor: string;
@@ -1204,6 +1206,7 @@ ${FLAGSHIP_PART_5}
     category: 'Comparative',
     categoryIcon: 'Scale',
     categoryColor: 'from-orange-500 to-orange-600',
+    seoTitle: 'GDPR vs DPDPA: In-Depth Guide for Indian Companies',
     slug: 'gdpr-vs-dpdpa',
     // Full text, sources, FAQs and related links: data/guide-content/gdpr-vs-dpdpa.ts
     ...gdprVsDpdpa,

@@ -45,17 +45,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const description = truncate(insight.excerpt);
+  const seoTitle = insight.seoTitle ?? insight.title;
   const iso = toISO(insight.date);
 
   return {
-    title: insight.title,
+    title: seoTitle,
     description,
     keywords: [insight.category, 'DPDP Act', 'Data Protection India', 'Privacy Law'],
     authors: [{ name: insight.author }],
     alternates: { canonical: `${SITE_URL}/insight/${insight.slug}` },
     openGraph: {
       type: 'article',
-      title: insight.title,
+      title: seoTitle,
       description,
       url: `/insight/${insight.slug}`,
       publishedTime: iso,
@@ -66,7 +67,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: insight.title,
+      title: seoTitle,
       description,
     },
   };

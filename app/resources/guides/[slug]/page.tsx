@@ -60,16 +60,17 @@ export async function generateMetadata({
   }
 
   const description = guide.metaDescription ?? guide.excerpt;
+  const seoTitle = guide.seoTitle ?? guide.title;
   const modified = toIsoDate(guide.lastUpdated);
 
   // The social image comes from ./opengraph-image.tsx automatically.
   return {
-    title: guide.title,
+    title: seoTitle,
     description,
     alternates: { canonical: `/resources/guides/${slug}` },
     openGraph: {
       type: "article",
-      title: guide.title,
+      title: seoTitle,
       description,
       url: `/resources/guides/${slug}`,
       siteName: "Legal Galaxy",
@@ -79,7 +80,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: guide.title,
+      title: seoTitle,
       description,
     },
   };
