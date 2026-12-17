@@ -14,10 +14,9 @@ import {
   Loader2, Mail, Send, ChevronDown,
   ShieldCheck, Check, RotateCcw, Lock, ListChecks
 } from 'lucide-react';
-import { scorecardData, getOverallScore, getRiskLevel, getCategoryScores, getAllQuestions } from '@/data/scorecard';
+import { scorecardData, getOverallScore, getRiskLevel, getCategoryScores, getAllQuestions, getCategoryForQuestion } from '@/data/scorecard';
 import { ConsentCheckbox } from '@/components/ui/ConsentCheckbox';
-import PhotoBand from '@/components/ui/PhotoBand';
-import { scorecardPhotos } from '@/data/scorecard-visuals';
+import RobotAssessor from '@/components/scorecard/RobotAssessor';
 
 // ============================================================
 // ===== BACKGROUND =====
@@ -481,14 +480,24 @@ const ResultSection = ({ answers, onReset }: any) => {
   return (
     <main className="min-h-screen text-white px-4 relative overflow-hidden pt-28 md:pt-32 pb-16">
       <Background />
-      <PhotoBand photo={scorecardPhotos.result} heightClass="h-[380px] md:h-[440px]" />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] items-center gap-4 lg:gap-8 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-3xl sm:text-4xl font-bold text-white">Your DPDPA Readiness Result</h1>
           <button onClick={onReset} className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-xl border border-white/15 bg-white/5 text-sm font-medium text-gray-200 hover:bg-white/10 hover:text-white transition-colors">
             <RotateCcw className="w-4 h-4" /> Retake Assessment
           </button>
+        </div>
+          <RobotAssessor
+            mode="result"
+            progress={score / 100}
+            answered={getAllQuestions().length}
+            total={getAllQuestions().length}
+            label="Result"
+            riskLabel={risk.label}
+            className="hidden sm:block w-full max-w-[400px] mx-auto lg:mx-0"
+          />
         </div>
 
         <div className="grid lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-8 items-start">
@@ -643,7 +652,6 @@ export default function ScorecardPage() {
   return (
     <main className="min-h-screen text-white relative overflow-hidden pt-28 md:pt-32 pb-32 lg:pb-16">
       <Background />
-      <PhotoBand photo={scorecardPhotos.hero} heightClass={currentQuestionIndex === 0 ? "h-[560px] md:h-[640px]" : "h-[340px] md:h-[400px]"} />
 
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 relative z-10">
         {/* Top bar */}
@@ -653,8 +661,9 @@ export default function ScorecardPage() {
           </Link>
         </div>
 
-        {/* Page heading + intro */}
-        <header className={`${currentQuestionIndex === 0 ? 'mb-8' : 'mb-6'} max-w-3xl`}>
+        {/* Page heading + intro, with the AI assessor visual */}
+        <div className={`grid items-center gap-4 lg:gap-8 ${currentQuestionIndex === 0 ? 'mb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)]' : 'mb-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)]'}`}>
+        <header className="max-w-3xl">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">DPDPA Readiness Assessment: Free Compliance Scorecard</h1>
           {currentQuestionIndex === 0 && (<>
           <p className="mt-3 text-base sm:text-lg text-gray-300 leading-relaxed">
@@ -668,6 +677,14 @@ export default function ScorecardPage() {
           </div>
           </>)}
         </header>
+        <RobotAssessor
+          progress={answeredCount / totalQuestions}
+          answered={answeredCount}
+          total={totalQuestions}
+          label={getCategoryForQuestion(currentQuestion.id)?.name ?? ''}
+          className={`w-full mx-auto lg:mx-0 ${currentQuestionIndex === 0 ? 'max-w-[420px] lg:max-w-[480px]' : 'hidden lg:block max-w-[340px]'}`}
+        />
+        </div>
 
         <div ref={stepsRef} className="grid lg:grid-cols-[280px_1fr] gap-6 lg:gap-8 items-start">
           {/* ===== Sidebar: progress + steps (desktop) ===== */}
