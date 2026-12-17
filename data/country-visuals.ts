@@ -302,15 +302,12 @@ export const countryPhotos: Record<string, CountryPhotoSet> = {
   // India
   india: {
     hero: {
-      src: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ram_Janmbhoomi_Mandir%2C_Ayodhya_Dham.jpg",
-      alt: "Shri Ram Janmabhoomi Mandir in Ayodhya",
-      caption: "Ram Mandir, Ayodhya",
-      photographer: "Prime Minister's Office",
-      photographerUrl: "https://commons.wikimedia.org/wiki/File:Ram_Janmbhoomi_Mandir,_Ayodhya_Dham.jpg",
-      photoPage: "https://commons.wikimedia.org/wiki/File:Ram_Janmbhoomi_Mandir,_Ayodhya_Dham.jpg",
-      sourceName: "Wikimedia Commons",
-      license: "GODL-India",
-      fit: "contain",
+      src: "https://images.unsplash.com/photo-1698574996391-73f103113f60",
+      alt: "Kedarnath Temple with snow-covered Himalayan peaks behind it",
+      caption: "Kedarnath Temple, Uttarakhand",
+      photographer: "ABHAY PADITKAR",
+      photographerUrl: "https://unsplash.com/@abhay_paditkar",
+      photoPage: "https://unsplash.com/photos/atrWLkNne0U",
     },
     gallery: [
       {
@@ -410,12 +407,14 @@ export const countryPhotos: Record<string, CountryPhotoSet> = {
         photoPage: "https://unsplash.com/photos/architectural-photography-of-mosque-mwV6PsB-7Bk",
       },
       {
-        src: "https://images.unsplash.com/photo-1523544261025-3159599b1fc3",
-        alt: "A painted teal and gold floral dome interior",
-        caption: "Painted dome interior",
-        photographer: "Ashim D'Silva",
-        photographerUrl: "https://unsplash.com/@randomlies",
-        photoPage: "https://unsplash.com/photos/teal-and-gold-floral-dome-pillar-interior-KF7pv-8OiyY",
+        src: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ram_Janmbhoomi_Mandir%2C_Ayodhya_Dham.jpg",
+        alt: "Shri Ram Janmabhoomi Mandir in Ayodhya",
+        caption: "Ram Mandir, Ayodhya",
+        photographer: "Prime Minister's Office",
+        photographerUrl: "https://commons.wikimedia.org/wiki/File:Ram_Janmbhoomi_Mandir,_Ayodhya_Dham.jpg",
+        photoPage: "https://commons.wikimedia.org/wiki/File:Ram_Janmbhoomi_Mandir,_Ayodhya_Dham.jpg",
+        sourceName: "Wikimedia Commons",
+        license: "GODL-India",
       },
       {
         src: "https://images.unsplash.com/photo-1477587458883-47145ed94245",
