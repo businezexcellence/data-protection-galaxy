@@ -4,6 +4,9 @@ import Link from "next/link";
 import { countries, getCountryById } from "@/data/countries";
 import CountryClient from "./CountryClient";
 import { getCountryFaqs } from "@/data/country-faqs";
+import { getCountryPhoto, getCountryInfographics } from "@/data/country-visuals";
+import CountryPhoto from "@/components/country/CountryPhoto";
+import CountryInfographics from "@/components/country/CountryInfographics";
 
 import { SITE_URL } from "@/lib/constants";
 
@@ -65,6 +68,8 @@ export default async function CountryPage({
   
   // FAQs Fetch karo
   const faqs = getCountryFaqs(id);
+  const photo = getCountryPhoto(id);
+  const infographics = getCountryInfographics(id, country.name, country.lawName);
 
   const related = (countries ?? [])
     .filter((c) => c?.id && c.id !== id && c.region === country.region)
@@ -128,7 +133,12 @@ export default async function CountryPage({
       )}
 
       {/* Client Component ko FAQs pass karo */}
-      <CountryClient country={country} faqs={faqs} />
+      <CountryClient
+        country={country}
+        faqs={faqs}
+        photo={photo ? <CountryPhoto photo={photo} /> : null}
+        visuals={<CountryInfographics name={country.name} items={infographics} />}
+      />
 
       {/* More countries in the same region — internal links help search engines
           discover and rank every country page */}
