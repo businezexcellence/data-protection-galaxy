@@ -4,8 +4,7 @@ import Link from "next/link";
 import { countries, getCountryById } from "@/data/countries";
 import CountryClient from "./CountryClient";
 import { getCountryFaqs } from "@/data/country-faqs";
-import { getCountryPhotos, addPhotosToGuide } from "@/data/country-visuals";
-import CountryPhoto from "@/components/country/CountryPhoto";
+import { getCountryPhotos, prepareGuide } from "@/data/country-visuals";
 
 import { SITE_URL } from "@/lib/constants";
 
@@ -68,13 +67,10 @@ export default async function CountryPage({
   // FAQs Fetch karo
   const faqs = getCountryFaqs(id);
 
-  // Real photos of the country: one under the header, the rest placed between
-  // the sections of the Detailed Guide (the guide text itself is unchanged).
+  // Real photos of the country (hero + photos between guide sections) and
+  // the section list for the "On this page" menu. The guide text is unchanged.
   const photos = getCountryPhotos(id);
-  const countryWithPhotos =
-    photos && country.detailedContent
-      ? { ...country, detailedContent: addPhotosToGuide(country.detailedContent, photos.gallery) }
-      : country;
+  const guide = prepareGuide(country.detailedContent, photos?.gallery ?? []);
 
   const related = (countries ?? [])
     .filter((c) => c?.id && c.id !== id && c.region === country.region)
@@ -139,49 +135,47 @@ export default async function CountryPage({
 
       {/* Client Component ko FAQs pass karo */}
       <CountryClient
-        country={countryWithPhotos}
+        country={{ ...country, detailedContent: undefined }}
         faqs={faqs}
-        photo={photos ? <CountryPhoto photo={photos.hero} /> : null}
+        guideHtml={guide.html || undefined}
+        sections={guide.sections}
+        hero={photos?.hero ?? null}
       />
 
       {/* More countries in the same region — internal links help search engines
           discover and rank every country page */}
       {related.length > 0 && (
-        <section aria-labelledby="more-countries" className="relative z-10 mx-auto max-w-6xl px-4 pb-20">
-          <div className="rounded-2xl border border-white/10 bg-black/40 p-6 sm:p-8">
-            <h2 id="more-countries" className="text-xl font-bold text-white">
-              More data protection laws in {country.region}
-            </h2>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-labelledby="more-countries" className="relative z-10 mx-auto mt-24 max-w-[1328px] px-4 pb-20 sm:px-8 print:hidden">
+          <div className="grid grid-cols-1 gap-10 border-t border-cyan-200/15 pt-14 lg:grid-cols-[330px_1fr] lg:gap-16">
+            <div>
+              <h2 id="more-countries" className="font-[family-name:var(--font-guide-serif)] text-3xl font-semibold leading-tight text-white md:text-4xl">
+                More data protection laws in {country.region}
+              </h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-gray-400">Every country on the map has its own page like this one.</p>
+              <p className="mt-4 flex flex-col gap-2 text-[15px]">
+                <Link href="/map" className="text-cyan-400 hover:text-cyan-300">All countries on the privacy map →</Link>
+                <Link href="/compare" className="text-cyan-400 hover:text-cyan-300">Compare laws with India&apos;s DPDPA →</Link>
+                <Link href="/resources/guides/cross-border-data-transfer" className="text-cyan-400 hover:text-cyan-300">
+                  Cross-border data transfer guide →
+                </Link>
+              </p>
+            </div>
+            <ul className="grid grid-cols-1 gap-x-10 sm:grid-cols-2">
               {related.map((c) => (
                 <li key={c.id}>
                   <Link
                     href={`/country/${c.id}`}
-                    className="flex h-full flex-col rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 transition hover:border-cyan-400/40 hover:bg-white/[0.06]"
+                    className="flex items-baseline justify-between gap-5 border-b border-cyan-200/15 py-4 transition-colors hover:border-cyan-400/50"
                   >
-                    <span className="text-sm font-semibold text-white">
+                    <span className="whitespace-nowrap text-base text-white">
                       <span aria-hidden="true">{c.flag} </span>
                       {c.name}
                     </span>
-                    <span className="mt-1 text-xs leading-5 text-gray-400">{c.lawName}</span>
+                    <span className="text-right text-[13px] leading-5 text-gray-400">{c.lawName}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              <Link href="/map" className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">
-                All countries on the privacy map
-              </Link>
-              <Link href="/compare" className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">
-                Compare laws with India&apos;s DPDPA
-              </Link>
-              <Link
-                href="/resources/guides/cross-border-data-transfer"
-                className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300"
-              >
-                Cross-border data transfer guide
-              </Link>
-            </p>
           </div>
         </section>
       )}

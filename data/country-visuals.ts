@@ -107,14 +107,12 @@ function figureHtml(photo: CountryPhoto): string {
   const sizes = [800, 1200, 1600];
   const srcset = sizes.map((w) => `${esc(photoSrc(photo, w))} ${w}w`).join(", ");
   return (
-    `<figure class="country-photo not-prose my-8 overflow-hidden rounded-xl border border-white/10 bg-black/30 print:hidden">` +
-    `<img src="${esc(photoSrc(photo, 1200))}" srcset="${srcset}" sizes="(max-width: 1152px) 100vw, 1088px" ` +
-    `alt="${esc(photo.alt)}" width="1200" height="600" loading="lazy" decoding="async" ` +
-    `class="block h-56 w-full object-cover sm:h-72 md:h-[380px]" />` +
-    `<figcaption class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs text-gray-400">` +
-    `<span class="text-sm text-gray-200">${esc(photo.caption)}</span>` +
-    `<span>Photo by <a href="${esc(withUtm(photo.photographerUrl))}" target="_blank" rel="noopener noreferrer nofollow" class="underline underline-offset-2 hover:text-white">${esc(photo.photographer)}</a>` +
-    ` on <a href="${esc(withUtm(photo.photoPage))}" target="_blank" rel="noopener noreferrer nofollow" class="underline underline-offset-2 hover:text-white">Unsplash</a></span>` +
+    `<figure class="country-photo">` +
+    `<img src="${esc(photoSrc(photo, 1200))}" srcset="${srcset}" sizes="(max-width: 1024px) 100vw, 1000px" ` +
+    `alt="${esc(photo.alt)}" width="1200" height="600" loading="lazy" decoding="async" />` +
+    `<figcaption><span class="country-photo__name">${esc(photo.caption)}</span>` +
+    `<span>Photo by <a href="${esc(withUtm(photo.photographerUrl))}" target="_blank" rel="noopener noreferrer nofollow">${esc(photo.photographer)}</a>` +
+    ` on <a href="${esc(withUtm(photo.photoPage))}" target="_blank" rel="noopener noreferrer nofollow">Unsplash</a></span>` +
     `</figcaption></figure>`
   );
 }
@@ -149,4 +147,39 @@ export function addPhotosToGuide(html: string, photos: CountryPhoto[]): string {
   out += html.slice(last);
   // Any photos that did not get a slot go at the end.
   return out + photos.slice(n).map(figureHtml).join("");
+}
+
+export interface PreparedGuide {
+  html: string;
+  sections: { id: string; title: string }[];
+}
+
+function slugify(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/&[a-z]+;/g, " ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);
+}
+
+/**
+ * Adds an id to every <h2> of the Detailed Guide (for the "On this page" menu)
+ * and places the photos between sections. Only markup is added; the guide
+ * text is not changed.
+ */
+export function prepareGuide(html: string | undefined, photos: CountryPhoto[] = []): PreparedGuide {
+  if (!html) return { html: "", sections: [] };
+  const sections: { id: string; title: string }[] = [];
+  const used = new Set<string>();
+  const withIds = html.replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/g, (whole, attrs: string | undefined, inner: string) => {
+    if (attrs && /\sid=/.test(attrs)) return whole;
+    const title = inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+    let id = slugify(title) || `section-${sections.length + 1}`;
+    while (used.has(id)) id = `${id}-${sections.length + 1}`;
+    used.add(id);
+    sections.push({ id, title });
+    return `<h2 id="${id}"${attrs ?? ""}>${inner}</h2>`;
+  });
+  return { html: addPhotosToGuide(withIds, photos), sections };
 }

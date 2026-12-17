@@ -574,3 +574,114 @@ body {
     page-break-inside: avoid;
   }
 }
+
+/* =========================================================================
+   COUNTRY PAGE  (app/country/[id]/CountryClient.tsx)
+   Detailed Guide typography, numbered section headings and the photos that
+   sit between sections. The guide HTML comes from data/countries.ts.
+   ========================================================================= */
+.country-lead::first-letter {
+  float: left;
+  font-size: 3.4em;
+  line-height: 0.82;
+  margin: 0.12em 0.14em 0 0;
+  color: var(--color-cyan-400);
+}
+
+.country-guide {
+  counter-reset: country-section;
+  font-size: 17.5px;
+  line-height: 1.78;
+  color: #cfe0da;
+}
+.country-guide > h2 {
+  counter-increment: country-section;
+  scroll-margin-top: 7rem;
+  margin: 4.5rem 0 1.1rem;
+  font-family: var(--font-guide-serif), Georgia, serif;
+  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.country-guide > h2::before {
+  content: counter(country-section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-geist-sans), Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-cyan-400);
+}
+.country-guide > h3 {
+  margin: 2.25rem 0 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-cyan-300);
+}
+.country-guide > p { margin: 0 0 1.1rem; }
+.country-guide strong { color: #fff; font-weight: 600; }
+.country-guide a { color: var(--color-cyan-400); text-decoration: underline; text-underline-offset: 2px; }
+.country-guide > ul,
+.country-guide > ol { margin: 0 0 1.4rem; padding-left: 1.4rem; }
+.country-guide > ul { list-style: disc; }
+.country-guide > ol { list-style: decimal; }
+.country-guide li { margin-bottom: 0.5rem; }
+.country-guide li::marker { color: var(--color-cyan-400); }
+.country-guide table {
+  width: 100%;
+  margin: 0.6rem 0 1.8rem;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.country-guide th {
+  padding: 0.65rem 0.75rem 0.65rem 0;
+  border-bottom: 2px solid var(--color-cyan-400);
+  text-align: left;
+  color: #fff;
+  font-weight: 600;
+}
+.country-guide td {
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-bottom: 1px solid rgba(176, 240, 210, 0.16);
+  vertical-align: top;
+}
+
+/* Photos between guide sections: wider than the text on large screens */
+.country-photo { margin: 3.5rem 0 0.5rem; }
+.country-photo img {
+  display: block;
+  width: 100%;
+  height: 15rem;
+  object-fit: cover;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.country-photo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(176, 240, 210, 0.16);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #9fb8b0;
+}
+.country-photo__name { color: #e3efeb; font-weight: 500; }
+.country-photo figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.country-photo figcaption a:hover { color: #fff; }
+@media (min-width: 640px) { .country-photo img { height: 22rem; } }
+@media (min-width: 1280px) {
+  .country-photo { margin-right: -14rem; }
+  .country-photo img { height: 29rem; }
+}
+
+@media print {
+  .country-photo { display: none !important; }
+  .country-lead::first-letter { float: none; font-size: inherit; margin: 0; color: inherit; }
+  .country-guide > h2::before { color: #0a6648 !important; }
+}

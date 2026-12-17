@@ -1,51 +1,91 @@
 "use client";
 
+// app/country/[id]/CountryClient.tsx
+// Country page layout: photo hero, key facts strip, "On this page" menu, topic
+// coverage, Detailed Guide (with photos between sections) and FAQs.
+// The country text comes unchanged from data/countries.ts and data/country-faqs.ts.
+
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { motion } from "framer-motion";
-import {
-  ArrowLeft, Building, CheckCircle, AlertCircle, Shield, Users,
-  Globe, Database, AlertTriangle, FileText, Scale, XCircle, ExternalLink,
-} from "lucide-react";
+import { useEffect, useState } from "react";
 import { Country } from "@/data/countries";
 import { CountryFAQ } from "@/data/country-faqs";
+import { photoSrc, withUtm, type CountryPhoto } from "@/data/country-visuals";
 
-const iconMap: Record<string, any> = {
-  Building, CheckCircle, AlertCircle, Shield, Users, Globe,
-  Database, AlertTriangle, FileText, Scale, XCircle,
-};
+export interface GuideSection {
+  id: string;
+  title: string;
+}
 
 interface CountryClientProps {
   country: Country;
   faqs?: CountryFAQ[];
-  /** Optional photo shown under the header (rendered on the server). */
-  photo?: ReactNode;
+  /** Detailed Guide HTML with ids on its <h2> headings and photos between sections */
+  guideHtml?: string;
+  sections?: GuideSection[];
+  hero?: CountryPhoto | null;
 }
 
-export default function CountryClient({ country, faqs = [], photo }: CountryClientProps) {
-  const totalTopics = country.topics.length;
-  const addressedTopics = country.topics.filter((t) => t.status === "Addressed").length;
-  const partialTopics = country.topics.filter((t) => t.status === "Partial").length;
-  const noneTopics = country.topics.filter((t) => t.status === "None").length;
-  const compliancePercentage = Math.round((addressedTopics / totalTopics) * 100);
+const LEVEL_DOT: Record<string, string> = {
+  Comprehensive: "bg-emerald-400",
+  Substantial: "bg-teal-300",
+  Moderate: "bg-yellow-400",
+  Limited: "bg-orange-400",
+  None: "bg-rose-400",
+};
 
-  const levelColors: Record<string, string> = {
-    Comprehensive: "text-green-400 bg-green-500/10 border-green-500/30",
-    Substantial: "text-blue-400 bg-blue-500/10 border-blue-500/30",
-    Moderate: "text-yellow-400 bg-yellow-500/10 border-yellow-500/30",
-    Limited: "text-orange-400 bg-orange-500/10 border-orange-500/30",
-    None: "text-red-400 bg-red-500/10 border-red-500/30",
-  };
+const STATUS_BAR: Record<string, string> = {
+  Addressed: "bg-emerald-400",
+  Partial: "bg-yellow-400",
+  None: "bg-rose-400",
+};
 
-  const levelEmojis: Record<string, string> = {
-    Comprehensive: "🟢", Substantial: "🔵", Moderate: "🟡", Limited: "🟠", None: "🔴",
-  };
+export default function CountryClient({
+  country,
+  faqs = [],
+  guideHtml,
+  sections = [],
+  hero,
+}: CountryClientProps) {
+  const addressed = country.topics.filter((t) => t.status === "Addressed");
+  const partial = country.topics.filter((t) => t.status === "Partial");
+  const none = country.topics.filter((t) => t.status === "None");
+  const total = country.topics.length;
+  const html = guideHtml ?? country.detailedContent;
+
+  // Left menu: highlight the section being read.
+  const menu: GuideSection[] = [
+    { id: "overview", title: "Overview" },
+    { id: "topic-coverage", title: "Topic coverage" },
+    ...sections,
+    ...(faqs.length > 0 ? [{ id: "faqs", title: "Frequently asked questions" }] : []),
+  ];
+  const [active, setActive] = useState("overview");
+  useEffect(() => {
+    const els = menu
+      .map((m) => document.getElementById(m.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (els.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const seen = entries.filter((e) => e.isIntersecting).map((e) => e.target.id);
+        if (seen.length > 0) setActive(seen[0]);
+      },
+      { rootMargin: "-15% 0px -75% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [country.id]);
+
+  const coverage = [
+    { label: "Addressed", items: addressed, bar: "border-emerald-400" },
+    { label: "Partly addressed", items: partial, bar: "border-yellow-400" },
+    { label: "Not addressed", items: none, bar: "border-rose-400" },
+  ];
 
   return (
-    <main className="min-h-screen text-white px-4 pb-12 relative overflow-hidden pt-24 md:pt-28">
-      
-      
-                 {/* ===== PDF PROFESSIONAL LETTERHEAD (Only visible in Print) ===== */}
+    <main className="country-page relative min-h-screen pb-12 text-white">
+      {/* ===== PDF PROFESSIONAL LETTERHEAD (Only visible in Print) ===== */}
       <div className="hidden print:block text-black mb-8 border-b-2 border-gray-300 pb-4">
         <div className="flex items-center justify-between">
           
@@ -91,179 +131,200 @@ export default function CountryClient({ country, faqs = [], photo }: CountryClie
         </div>
       </div>
 
-      {/* Background Gradients (Print me hide) */}
-      <div className="absolute inset-0 -z-10 print:hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
+      {/* ===== HERO ===== */}
+      <header className="relative flex min-h-[460px] items-end overflow-hidden md:min-h-[600px] print:hidden">
+        {hero && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={photoSrc(hero, 1920)}
+            srcSet={`${photoSrc(hero, 800)} 800w, ${photoSrc(hero, 1280)} 1280w, ${photoSrc(hero, 1920)} 1920w`}
+            sizes="100vw"
+            alt={hero.alt}
+            width={1920}
+            height={800}
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-[#03100d]" />
+        <div className="relative z-10 mx-auto flex w-full max-w-[1328px] flex-col gap-8 px-4 pb-10 pt-32 sm:px-8 md:pb-14 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <nav aria-label="Breadcrumb" className="mb-4 text-sm text-cyan-300">
+              <Link href="/map" className="hover:text-white">Privacy map</Link>
+              <span className="mx-2 text-gray-400">/</span>
+              <span>{country.region}</span>
+              <span className="mx-2 text-gray-400">/</span>
+              <span className="text-gray-200">{country.name}</span>
+            </nav>
+            <h1 className="font-[family-name:var(--font-guide-serif)] text-6xl font-semibold leading-[0.95] tracking-tight sm:text-7xl md:text-8xl lg:text-[124px]">
+              {!hero && <span aria-hidden="true" className="mr-4 align-middle text-6xl md:text-7xl">{country.flag}</span>}
+              {country.name}
+            </h1>
+            <p className="mt-4 text-xl font-light text-gray-200 md:text-2xl">{country.lawName}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => window.print()}
+              className="rounded-full border border-white/30 px-5 py-2.5 text-sm text-white transition hover:border-white/60 hover:bg-white/10"
+            >
+              Print report
+            </button>
+            <Link
+              href="/compare"
+              className="rounded-full bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-[#032018] transition hover:bg-cyan-300"
+            >
+              Compare with India&apos;s DPDP Act
+            </Link>
+          </div>
+        </div>
+        {hero && (
+          <p className="absolute right-4 top-24 z-10 rounded-md bg-black/50 px-2.5 py-1 text-[11px] text-gray-200 sm:right-8">
+            {hero.caption} · Photo by{" "}
+            <a href={withUtm(hero.photographerUrl)} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-white">
+              {hero.photographer}
+            </a>{" "}
+            on{" "}
+            <a href={withUtm(hero.photoPage)} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-white">
+              Unsplash
+            </a>
+          </p>
+        )}
+      </header>
+
+      {/* Print-only title (the hero is hidden in print) */}
+      <div className="hidden print:block">
+        <h1 className="text-3xl font-bold">{country.flag} {country.name}</h1>
+        <p className="text-lg">{country.lawName}</p>
       </div>
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        
-        {/* Top Navigation (Print me hide) */}
-        <div className="flex items-center justify-between mb-6 print:hidden">
-          <Link href="/map" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors group text-sm">
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            Back to Map
-          </Link>
-          <button onClick={() => window.print()} className="text-sm font-medium bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
-            <ExternalLink className="w-4 h-4" /> Print Report
-          </button>
-        </div>
-
-        {/* Country Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 mb-6 backdrop-blur-md relative overflow-hidden"
-        >
-          <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl -z-10 print:hidden" />
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
-              <div className="text-6xl md:text-7xl leading-none drop-shadow-lg">{country.flag}</div>
-              <div>
-                <h1 className="text-3xl md:text-4xl font-bold text-white mb-1">{country.name}</h1>
-                <p className="text-lg text-cyan-300 font-medium">{country.lawName}</p>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  <span className="px-3 py-1 rounded-full bg-white/10 text-xs text-gray-300">{country.region}</span>
-                  <span className={`px-3 py-1 rounded-full border text-xs font-medium ${levelColors[country.level]}`}>
-                    {levelEmojis[country.level]} {country.level}
-                  </span>
-                </div>
-              </div>
-            </div>
-            
-            {/* Compliance Score Badge */}
-            <div className="flex items-center gap-4 bg-black/40 p-4 rounded-xl border border-white/10 shrink-0">
-              <div>
-                <div className="text-xs text-gray-400 mb-1">Compliance Score</div>
-                <div className="text-3xl font-bold text-white">{compliancePercentage}%</div>
-              </div>
-              <div className="h-10 w-px bg-white/10" />
-              <div className="text-xs space-y-1.5">
-                <div className="flex items-center gap-2 text-green-400"><CheckCircle className="w-3 h-3"/> {addressedTopics} Addressed</div>
-                <div className="flex items-center gap-2 text-yellow-400"><AlertCircle className="w-3 h-3"/> {partialTopics} Partial</div>
-                <div className="flex items-center gap-2 text-red-400"><XCircle className="w-3 h-3"/> {noneTopics} None</div>
-              </div>
-            </div>
+      <div className="mx-auto max-w-[1328px] px-4 sm:px-8">
+        {/* ===== KEY FACTS ===== */}
+        <section aria-label="Key facts" className="grid grid-cols-1 border-y border-cyan-200/15 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.3fr_0.8fr_1.3fr]">
+          <div className="border-b border-cyan-200/15 py-6 sm:border-r sm:pr-7 lg:border-b-0">
+            <p className="mb-2 text-xs text-gray-400">Main law</p>
+            <p className="text-lg leading-snug">{country.lawName}</p>
           </div>
-        </motion.div>
-
-        {photo}
-
-        {/* Authority & Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="md:col-span-1 bg-white/5 border border-white/10 rounded-2xl p-6">
-            <h3 className="text-sm font-semibold text-gray-400 mb-3 flex items-center gap-2"><Building className="w-4 h-4"/> Authority</h3>
-            <p className="text-white font-medium leading-relaxed">{country.authority}</p>
-          </motion.div>
-          
-          <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="md:col-span-2 bg-white/5 border border-white/10 rounded-2xl p-6">
-            <h3 className="text-sm font-semibold text-gray-400 mb-3 flex items-center gap-2"><FileText className="w-4 h-4"/> Overview</h3>
-            <p className="text-gray-300 leading-relaxed text-sm md:text-base">{country.overview}</p>
-          </motion.div>
-        </div>
-
-        {/* Topics Grid */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6">
-          <h3 className="text-lg font-semibold text-white mb-5 flex items-center gap-2 border-b border-white/10 pb-4">
-            <Shield className="w-5 h-5 text-cyan-400" />
-            14-Topic Coverage Analysis
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {country.topics.map((topic, i) => {
-              const Icon = iconMap[topic.icon] || CheckCircle;
-              const isAddressed = topic.status === "Addressed";
-              const isPartial = topic.status === "Partial";
-
-              return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.03 }}
-                  className={`flex items-center justify-between p-3 rounded-lg border transition-all ${
-                    isAddressed ? "bg-green-500/5 border-green-500/20 hover:bg-green-500/10"
-                    : isPartial ? "bg-yellow-500/5 border-yellow-500/20 hover:bg-yellow-500/10"
-                    : "bg-red-500/5 border-red-500/20 hover:bg-red-500/10"
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5">
-                    <Icon className={`w-4 h-4 shrink-0 ${isAddressed ? "text-green-400" : isPartial ? "text-yellow-400" : "text-red-400"}`} />
-                    <span className="text-sm text-gray-200">{topic.title}</span>
-                  </div>
-                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium shrink-0 ${
-                    isAddressed ? "bg-green-500/20 text-green-400" : isPartial ? "bg-yellow-500/20 text-yellow-400" : "bg-red-500/20 text-red-400"
-                  }`}>
-                    {topic.status}
-                  </span>
-                </motion.div>
-              );
-            })}
+          <div className="border-b border-cyan-200/15 py-6 sm:pl-7 lg:border-b-0 lg:border-r lg:pr-7">
+            <p className="mb-2 text-xs text-gray-400">Regulator</p>
+            <p className="text-lg leading-snug">{country.authority}</p>
           </div>
-        </motion.div>
-
-        {/* ===== DETAILED CONTENT (Wikipedia) ===== */}
-        {country.detailedContent && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 mb-6"
-          >
-            <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2 border-b border-white/10 pb-4">
-              <FileText className="w-5 h-5 text-cyan-400" />
-              Detailed Guide
-            </h3>
-            
-            <div
-              className="
-                text-gray-300 text-sm md:text-base leading-relaxed space-y-4
-                [&>h2]:text-2xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mt-8 [&>h2]:mb-4 [&>h2]:border-b [&>h2]:border-white/10 [&>h2]:pb-2
-                [&>h3]:text-xl [&>h3]:font-semibold [&>h3]:text-cyan-300 [&>h3]:mt-6 [&>h3]:mb-3
-                [&>p]:mb-4
-                [&>ul]:list-disc [&>ul]:pl-6 [&>ul]:space-y-2 [&>ul]:mb-6
-                [&>strong]:text-cyan-400 [&>strong]:font-bold
-                [&>table]:w-full [&>table]:border-collapse [&>table]:text-sm [&>table]:mb-6
-                [&>table>thead>tr>th]:bg-white/10 [&>table>thead>tr>th]:text-white [&>table>thead>tr>th]:p-3 [&>table>thead>tr>th]:text-left [&>table>thead>tr>th]:border [&>table>thead>tr>th]:border-white/10
-                [&>table>tbody>tr>td]:p-3 [&>table>tbody>tr>td]:border [&>table>tbody>tr>td]:border-white/10 [&>table>tbody>tr>td]:align-top
-              "
-              dangerouslySetInnerHTML={{ __html: country.detailedContent }}
-            />
-          </motion.div>
-        )}
-
-        {/* ===== COUNTRY QUICK FAQs ===== */}
-        {faqs.length > 0 && (
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 mt-6 page-break-inside-avoid"
-          >
-            <h3 className="text-xl font-bold text-white mb-6 flex items-center gap-2 border-b border-white/10 pb-4 print:text-black print:border-black">
-              <span className="text-cyan-400 print:text-black">?</span> Frequently Asked Questions
-            </h3>
-            <div className="space-y-3">
-              {faqs.map((faq, i) => (
-                <details 
-                  key={i} 
-                  open
-                  className="group bg-black/30 border border-white/10 rounded-xl overflow-hidden hover:bg-white/5 transition-all print:bg-white print:border-gray-300"
-                >
-                  <summary className="flex items-center justify-between cursor-pointer list-none p-5 print:p-3">
-                    <span className="text-white font-medium pr-4 print:text-black">{faq.q}</span>
-                  </summary>
-                  <div className="px-5 pb-5 pt-2 border-t border-white/10 text-gray-300 text-sm leading-relaxed print:text-gray-800 print:border-gray-200 print:p-3">
-                    {faq.a}
-                  </div>
-                </details>
+          <div className="border-b border-cyan-200/15 py-6 sm:border-b-0 sm:border-r sm:pr-7 lg:pl-7">
+            <p className="mb-2 text-xs text-gray-400">Protection level</p>
+            <p className="flex items-center gap-2 text-lg">
+              <span className={`h-2.5 w-2.5 rounded-full ${LEVEL_DOT[country.level] ?? "bg-gray-400"}`} />
+              {country.level}
+            </p>
+          </div>
+          <div className="py-6 sm:pl-7">
+            <p className="mb-2 text-xs text-gray-400">Topics addressed in our tracker</p>
+            <p className="flex items-baseline gap-2">
+              <span className="font-[family-name:var(--font-guide-serif)] text-4xl font-semibold leading-none text-cyan-400">{addressed.length}</span>
+              <span className="text-sm text-gray-400">
+                of {total} · {partial.length} partial · {none.length} not addressed
+              </span>
+            </p>
+            <div className="mt-3 flex gap-1" aria-hidden="true">
+              {country.topics.map((t, i) => (
+                <span key={i} className={`h-2 flex-1 rounded-sm ${STATUS_BAR[t.status]}`} />
               ))}
             </div>
-          </motion.div>
-        )}
+          </div>
+        </section>
 
+        <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-[230px_minmax(0,780px)] lg:gap-20 xl:gap-24">
+          {/* ===== ON THIS PAGE ===== */}
+          <aside className="hidden lg:block print:hidden">
+            <nav aria-label="On this page" className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto pr-2">
+              <p className="mb-3 text-xs text-gray-400">On this page</p>
+              {menu.map((m, i) => (
+                <div key={m.id}>
+                  {i === 2 && sections.length > 0 && <p className="mb-3 mt-7 text-xs text-gray-400">Detailed guide</p>}
+                  {m.id === "faqs" && <div className="mt-7" />}
+                  <a
+                    href={`#${m.id}`}
+                    className={`block border-l-2 py-2 pl-3.5 text-sm leading-snug transition-colors ${
+                      active === m.id ? "border-cyan-400 text-white" : "border-cyan-200/15 text-gray-400 hover:text-white"
+                    }`}
+                  >
+                    {m.title}
+                  </a>
+                </div>
+              ))}
+            </nav>
+          </aside>
+
+          <div className="min-w-0">
+            {/* ===== OVERVIEW ===== */}
+            <p
+              id="overview"
+              className="country-lead mb-16 scroll-mt-28 font-[family-name:var(--font-guide-serif)] text-2xl leading-relaxed text-gray-50 md:text-[29px] md:leading-[1.45]"
+            >
+              {country.overview}
+            </p>
+
+            {/* ===== TOPIC COVERAGE ===== */}
+            <section id="topic-coverage" className="mb-20 scroll-mt-28">
+              <h2 className="font-[family-name:var(--font-guide-serif)] text-3xl font-semibold tracking-tight md:text-4xl">
+                How {country.name}&apos;s law covers our {total} topics
+              </h2>
+              <p className="mb-7 mt-2 text-gray-400">The topics we track for every country on the privacy map.</p>
+              <div className="grid grid-cols-1 gap-7 sm:grid-cols-[1.4fr_1fr_1fr]">
+                {coverage.map((col) => (
+                  <div key={col.label} className={`border-t-[3px] pt-3.5 ${col.bar}`}>
+                    <h3 className="mb-3 flex items-baseline justify-between text-sm font-semibold">
+                      {col.label}
+                      <span className="font-[family-name:var(--font-guide-serif)] text-2xl">{col.items.length}</span>
+                    </h3>
+                    <ul>
+                      {col.items.length === 0 ? (
+                        <li className="py-2 text-sm italic text-gray-500">None</li>
+                      ) : (
+                        col.items.map((t) => (
+                          <li key={t.title} className="border-b border-cyan-200/15 py-2 text-[15px] text-gray-200">
+                            {t.title}
+                          </li>
+                        ))
+                      )}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* ===== DETAILED GUIDE ===== */}
+            {html && (
+              <section aria-labelledby="detailed-guide">
+                <h2 id="detailed-guide" className="font-[family-name:var(--font-guide-serif)] text-3xl font-semibold tracking-tight md:text-4xl">
+                  Detailed guide
+                </h2>
+                <p className="mt-2 text-gray-400">{country.lawName}, section by section.</p>
+                <div className="country-guide country-content" dangerouslySetInnerHTML={{ __html: html }} />
+              </section>
+            )}
+
+            {/* ===== FAQs ===== */}
+            {faqs.length > 0 && (
+              <section id="faqs" className="mt-24 scroll-mt-28 page-break-inside-avoid">
+                <h2 className="mb-4 font-[family-name:var(--font-guide-serif)] text-3xl font-semibold tracking-tight md:text-4xl">
+                  Frequently asked questions
+                </h2>
+                {faqs.map((faq, i) => (
+                  <details key={i} open className="group border-t border-cyan-200/15 py-6 last:border-b">
+                    <summary className="flex cursor-pointer list-none justify-between gap-5 font-[family-name:var(--font-guide-serif)] text-xl text-white md:text-[23px]">
+                      {faq.q}
+                      <span aria-hidden="true" className="font-sans text-cyan-400 group-open:hidden">+</span>
+                      <span aria-hidden="true" className="hidden font-sans text-cyan-400 group-open:inline">−</span>
+                    </summary>
+                    <p className="mt-3.5 text-base leading-relaxed text-gray-300 md:text-[16.5px]">{faq.a}</p>
+                  </details>
+                ))}
+              </section>
+            )}
+          </div>
+        </div>
       </div>
-   
 
-               {/* ===== CUSTOM PRINT FOOTER (Only visible in PDF) ===== */}
+      {/* ===== CUSTOM PRINT FOOTER (Only visible in PDF) ===== */}
       <div className="hidden print:block mt-12 pt-6 border-t border-gray-300 w-full text-center">
         
         {/* Text Section (Black color as requested) */}
