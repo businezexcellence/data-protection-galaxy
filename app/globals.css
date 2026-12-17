@@ -685,6 +685,16 @@ body {
   .country-photo--right { float: right; margin: 0.4rem 0 1.25rem 2rem; }
   .country-photo--left { float: left; margin: 0.4rem 2rem 1.25rem 0; }
 }
+/* extra photos (more photos than guide sections) sit in a grid after the guide */
+.country-photo-grid {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+.country-photo-grid .country-photo { width: auto; float: none; margin: 0; }
+.country-photo-grid .country-photo img { height: 11rem; }
 
 @media print {
   .country-photo { display: none !important; }

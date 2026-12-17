@@ -2,9 +2,9 @@
 // Real photos for each /country/[id] page. Kept separate from countries.ts so
 // the country text and data are never touched when photos are added.
 //
-// Every photo is free to use under the Unsplash License (no Unsplash+ / Getty
-// premium images). Photos are shown straight from images.unsplash.com, as
-// Unsplash asks, and each one credits its photographer with a link.
+// Photos are free to use: Unsplash License (no Unsplash+ / Getty premium
+// images), or an open licence named in the entry (e.g. GODL-India from
+// Wikimedia Commons). Each one is shown from its source and credited with a link.
 
 export interface CountryPhoto {
   /** images.unsplash.com URL without size parameters */
@@ -15,8 +15,14 @@ export interface CountryPhoto {
   photographer: string;
   /** Unsplash profile, e.g. https://unsplash.com/@cirala_sky */
   photographerUrl: string;
-  /** The photo's page on Unsplash */
+  /** The photo's page on Unsplash (or on the site it comes from) */
   photoPage: string;
+  /** Where the photo comes from, shown in the credit. Default: "Unsplash" */
+  sourceName?: string;
+  /** Licence to name in the credit when it is not the Unsplash License, e.g. "GODL-India" */
+  license?: string;
+  /** "contain" shows the whole photo (nothing cropped) in the page header */
+  fit?: "cover" | "contain";
 }
 
 export interface CountryPhotoSet {
@@ -296,12 +302,15 @@ export const countryPhotos: Record<string, CountryPhotoSet> = {
   // India
   india: {
     hero: {
-      src: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da",
-      alt: "The Taj Mahal",
-      caption: "Taj Mahal, Agra",
-      photographer: "Julian Yu",
-      photographerUrl: "https://unsplash.com/@littlej1428",
-      photoPage: "https://unsplash.com/photos/photo-of-taj-mahal-_WuPjE-MPHo",
+      src: "https://upload.wikimedia.org/wikipedia/commons/d/d1/Ram_Janmbhoomi_Mandir%2C_Ayodhya_Dham.jpg",
+      alt: "Shri Ram Janmabhoomi Mandir in Ayodhya",
+      caption: "Ram Mandir, Ayodhya",
+      photographer: "Prime Minister's Office",
+      photographerUrl: "https://commons.wikimedia.org/wiki/File:Ram_Janmbhoomi_Mandir,_Ayodhya_Dham.jpg",
+      photoPage: "https://commons.wikimedia.org/wiki/File:Ram_Janmbhoomi_Mandir,_Ayodhya_Dham.jpg",
+      sourceName: "Wikimedia Commons",
+      license: "GODL-India",
+      fit: "contain",
     },
     gallery: [
       {
@@ -313,12 +322,36 @@ export const countryPhotos: Record<string, CountryPhotoSet> = {
         photoPage: "https://unsplash.com/photos/people-in-red-fort-stone-pavilion-s34iTpkwnF0",
       },
       {
+        src: "https://images.unsplash.com/photo-1561359313-0639aad49ca6",
+        alt: "Boats on the Ganges before the stone ghats and temples of Varanasi",
+        caption: "Ghats of Varanasi",
+        photographer: "Srivatsan Balaji",
+        photographerUrl: "https://unsplash.com/@srivatsan",
+        photoPage: "https://unsplash.com/photos/boats-on-ganges-river-in-varanasi-T5s48osIQTU",
+      },
+      {
         src: "https://images.unsplash.com/photo-1599661046289-e31897846e41",
         alt: "People walking along zigzagging paths at Amber Fort in Jaipur",
         caption: "Amber Fort, Jaipur",
         photographer: "Meriç Dağlı",
         photographerUrl: "https://unsplash.com/@meric",
         photoPage: "https://unsplash.com/photos/amber-fort-zigzagging-paths-in-jaipur-ZgbzOZW9U3o",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1514222134-b57cbb8ce073",
+        alt: "A person rowing a boat on the water before the Golden Temple in Amritsar",
+        caption: "Golden Temple, Amritsar",
+        photographer: "Raghu Nayyar",
+        photographerUrl: "https://unsplash.com/@raghunayyar",
+        photoPage: "https://unsplash.com/photos/golden-temple-boat-in-amritsar-dskdujAQU44",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1524230507669-5ff97982bb5e",
+        alt: "Hawa Mahal in Jaipur during the day",
+        caption: "Hawa Mahal, Jaipur",
+        photographer: "Annie Spratt",
+        photographerUrl: "https://unsplash.com/@anniespratt",
+        photoPage: "https://unsplash.com/photos/hawa-mahal-india-at-daytime-WCgioEcEVNc",
       },
       {
         src: "https://images.unsplash.com/photo-1517330357046-3ab5a5dd42a1",
@@ -329,12 +362,20 @@ export const countryPhotos: Record<string, CountryPhotoSet> = {
         photoPage: "https://unsplash.com/photos/selective-focus-photography-of-yellow-auto-rickshaw-on-road-4e0PvfHClnI",
       },
       {
-        src: "https://images.unsplash.com/photo-1517427677506-ade074eb1432",
-        alt: "A golden temple beside a body of water",
-        caption: "Temple beside the water",
-        photographer: "Ravi N Jha",
-        photographerUrl: "https://unsplash.com/@dronemunda",
-        photoPage: "https://unsplash.com/photos/yellow-temple-near-body-of-water-aU9yXmIwfkw",
+        src: "https://images.unsplash.com/photo-1496372412473-e8548ffd82bc",
+        alt: "The Victoria Memorial reflected in a pond under a pink sky in Kolkata",
+        caption: "Victoria Memorial, Kolkata",
+        photographer: "Martin Jernberg",
+        photographerUrl: "https://unsplash.com/@martinjernberg",
+        photoPage: "https://unsplash.com/photos/victoria-memorial-in-kolkata-at-dusk-nE2gf1scItI",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1598090216740-eb040d8c3f82",
+        alt: "A golden statue of Ganesha adorned with flowers in an ornate temple",
+        caption: "Ganesha in a temple",
+        photographer: "Mahesh MV",
+        photographerUrl: "https://unsplash.com/@maheshmv96",
+        photoPage: "https://unsplash.com/photos/ganesha-statue-in-ornate-temple-OVBTaeB0TCc",
       },
       {
         src: "https://images.unsplash.com/photo-1572782252655-9c8771392601",
@@ -343,6 +384,46 @@ export const countryPhotos: Record<string, CountryPhotoSet> = {
         photographer: "Sachin Tandale",
         photographerUrl: "https://unsplash.com/@sachintandale",
         photoPage: "https://unsplash.com/photos/stone-fortification-on-green-mountain-ridge-QQlWHehI0ts",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1608942025318-1191eeade556",
+        alt: "Snow-covered mountains under a grey sky",
+        caption: "Snow-covered mountains",
+        photographer: "Ashwini Chaudhary(Monty)",
+        photographerUrl: "https://unsplash.com/@suicide_chewbacca",
+        photoPage: "https://unsplash.com/photos/snow-covered-mountain-under-gray-sky-gkIXFjDRyDc",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1532375810709-75b1da00537c",
+        alt: "The national flag of India on a pole",
+        caption: "National flag of India",
+        photographer: "Naveed Ahmed",
+        photographerUrl: "https://unsplash.com/@naveedahmed",
+        photoPage: "https://unsplash.com/photos/national-flag-of-india-waving-9Dt4WutvwDs",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1524613032530-449a5d94c285",
+        alt: "Domes and arches of a historic mosque",
+        caption: "Historic mosque architecture",
+        photographer: "Tiago Rosado",
+        photographerUrl: "https://unsplash.com/@tiagorosado",
+        photoPage: "https://unsplash.com/photos/architectural-photography-of-mosque-mwV6PsB-7Bk",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1523544261025-3159599b1fc3",
+        alt: "A painted teal and gold floral dome interior",
+        caption: "Painted dome interior",
+        photographer: "Ashim D'Silva",
+        photographerUrl: "https://unsplash.com/@randomlies",
+        photoPage: "https://unsplash.com/photos/teal-and-gold-floral-dome-pillar-interior-KF7pv-8OiyY",
+      },
+      {
+        src: "https://images.unsplash.com/photo-1477587458883-47145ed94245",
+        alt: "Two men riding decorated white horses past Hawa Mahal in Jaipur",
+        caption: "Decorated horses in Jaipur",
+        photographer: "Aditya Siva",
+        photographerUrl: "https://unsplash.com/@msaditya9",
+        photoPage: "https://unsplash.com/photos/men-riding-decorated-horses-past-hawa-mahal-6rDbvXzIVpQ",
       },
     ],
   },
@@ -777,10 +858,19 @@ export function getCountryPhotos(id: string): CountryPhotoSet | null {
 }
 
 export function photoSrc(photo: CountryPhoto, width: number): string {
+  // Unsplash resizes on request; other sources are used as they are.
+  if (!photo.src.startsWith("https://images.unsplash.com/")) return photo.src;
   return `${photo.src}?w=${width}&q=80&auto=format&fit=crop`;
 }
 
+/** "Unsplash" for Unsplash photos, otherwise the source plus its licence */
+export function photoSourceLabel(photo: CountryPhoto): string {
+  const name = photo.sourceName ?? "Unsplash";
+  return photo.license ? `${name} (${photo.license})` : name;
+}
+
 export function withUtm(url: string): string {
+  if (!url.startsWith("https://unsplash.com/")) return url;
   return `${url}${url.includes("?") ? "&" : "?"}${UTM}`;
 }
 
@@ -792,8 +882,8 @@ function esc(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function figureHtml(photo: CountryPhoto, index = 0): string {
-  const side = index % 2 === 0 ? "right" : "left";
+function figureHtml(photo: CountryPhoto, index = 0, inGrid = false): string {
+  const side = inGrid ? "grid" : index % 2 === 0 ? "right" : "left";
   const sizes = [800, 1200, 1600];
   const srcset = sizes.map((w) => `${esc(photoSrc(photo, w))} ${w}w`).join(", ");
   return (
@@ -802,7 +892,7 @@ function figureHtml(photo: CountryPhoto, index = 0): string {
     `alt="${esc(photo.alt)}" width="1200" height="900" loading="lazy" decoding="async" />` +
     `<figcaption><span class="country-photo__name">${esc(photo.caption)}</span>` +
     `<span>Photo by <a href="${esc(withUtm(photo.photographerUrl))}" target="_blank" rel="noopener noreferrer nofollow">${esc(photo.photographer)}</a>` +
-    ` on <a href="${esc(withUtm(photo.photoPage))}" target="_blank" rel="noopener noreferrer nofollow">Unsplash</a></span>` +
+    ` on <a href="${esc(withUtm(photo.photoPage))}" target="_blank" rel="noopener noreferrer nofollow">${esc(photoSourceLabel(photo))}</a></span>` +
     `</figcaption></figure>`
   );
 }
@@ -820,7 +910,9 @@ export function addPhotosToGuide(html: string, photos: CountryPhoto[]): string {
   while ((m = re.exec(html)) !== null) ends.push(m.index + m[0].length);
 
   // Not enough headings: put the photos after the guide.
-  if (ends.length < 2) return html + photos.map((p, i) => figureHtml(p, i)).join("");
+  if (ends.length < 2) {
+    return html + `<div class="country-photo-grid">` + photos.map((p, i) => figureHtml(p, i, true)).join("") + `</div>`;
+  }
 
   const n = Math.min(photos.length, ends.length - 1);
   const inserts = new Map<number, string>();
@@ -836,8 +928,10 @@ export function addPhotosToGuide(html: string, photos: CountryPhoto[]): string {
     last = at;
   }
   out += html.slice(last);
-  // Any photos that did not get a slot go at the end.
-  return out + photos.slice(n).map((p, i) => figureHtml(p, n + i)).join("");
+  // More photos than sections: the rest go in a photo grid after the guide.
+  const rest = photos.slice(n);
+  if (rest.length === 0) return out;
+  return out + `<div class="country-photo-grid">` + rest.map((p, i) => figureHtml(p, n + i, true)).join("") + `</div>`;
 }
 
 export interface PreparedGuide {

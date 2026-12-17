@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Country } from "@/data/countries";
 import { CountryFAQ } from "@/data/country-faqs";
-import { photoSrc, withUtm, type CountryPhoto } from "@/data/country-visuals";
+import { photoSrc, photoSourceLabel, withUtm, type CountryPhoto } from "@/data/country-visuals";
 import { Flag } from "@/components/ui/Flag";
 
 export interface GuideSection {
@@ -134,7 +134,13 @@ export default function CountryClient({
 
       {/* ===== HERO ===== */}
       <header className="relative flex min-h-[460px] items-end overflow-hidden md:min-h-[600px] print:hidden">
-        {hero && (
+        {hero && hero.fit === "contain" && (
+          // Whole photo visible: a blurred copy fills the header background and the
+          // photo itself is shown uncropped above the country name (below).
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={photoSrc(hero, 1920)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl" />
+        )}
+        {hero && hero.fit !== "contain" && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={photoSrc(hero, 1920)}
@@ -150,6 +156,15 @@ export default function CountryClient({
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/10 to-[#03100d]" />
         <div className="relative z-10 mx-auto flex w-full max-w-[1328px] flex-col gap-8 px-4 pb-10 pt-32 sm:px-8 md:pb-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
+            {hero && hero.fit === "contain" && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={photoSrc(hero, 1920)}
+                alt={hero.alt}
+                fetchPriority="high"
+                className="mb-8 block max-h-[480px] w-auto max-w-full rounded-lg object-contain shadow-2xl shadow-black/50"
+              />
+            )}
             <nav aria-label="Breadcrumb" className="mb-4 text-sm text-cyan-300">
               <Link href="/map" className="hover:text-white">Privacy map</Link>
               <span className="mx-2 text-gray-400">/</span>
@@ -186,7 +201,7 @@ export default function CountryClient({
             </a>{" "}
             on{" "}
             <a href={withUtm(hero.photoPage)} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-white">
-              Unsplash
+              {photoSourceLabel(hero)}
             </a>
           </p>
         )}
