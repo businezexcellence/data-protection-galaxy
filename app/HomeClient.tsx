@@ -17,6 +17,8 @@ import { insightsData } from "@/data/insights";
 import { guidesData } from "@/data/guides";
 import { caseStudiesData } from "@/data/case-studies";
 import { authors } from "@/data/authors";
+import { homePhotos, pickCardPhotos } from "@/data/home-visuals";
+import HomePhoto from "@/components/home/HomePhoto";
 
 // ===== HOMEPAGE FAQ DATA (used in both UI and schema) =====
 /** Built per render from the country count passed by the server page (the full country data is not sent to the browser). */
@@ -216,6 +218,9 @@ export default function Home({ countryCount }: { countryCount: number }) {
   const latestInsights = insightsData.slice(0, 3);
   const featuredGuides = guidesData.slice(0, 2);
   const featuredCaseStudies = caseStudiesData.slice(0, 2);
+  const insightPhotos = pickCardPhotos(latestInsights.map((i) => ({ title: i.title, tag: i.category })));
+  const guidePhotos = pickCardPhotos(featuredGuides.map((g) => ({ title: g.title, tag: g.category })));
+  const caseStudyPhotos = pickCardPhotos(featuredCaseStudies.map((c) => ({ title: c.title, tag: c.industry })));
 
   // ===== FAQ SCHEMA (GEO) =====
   const faqSchema = {
@@ -263,8 +268,9 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-10"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center text-center lg:text-left mb-10"
           >
+           <div>
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-xs font-medium text-cyan-300 mb-4">
               <Sparkles className="w-4 h-4" />
               Privacy & AI Governance
@@ -275,10 +281,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
     DPDP Act 2023 &amp; AI Governance?
   </span>
 </h1>
-            <p className="text-gray-200 text-lg max-w-2xl mx-auto drop-shadow-lg">
+            <p className="text-gray-200 text-lg max-w-2xl mx-auto lg:mx-0 drop-shadow-lg">
               Master India's DPDP Act 2023 with free assessments, expert insights, compliance templates and AI governance tools — built for businesses, DPOs and legal teams.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mt-8">
               <Link
                 href="/scorecard"
                 className="px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:scale-105 transition-all flex items-center gap-2 shadow-lg shadow-cyan-500/30 justify-center"
@@ -293,6 +299,30 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 <Globe className="w-5 h-5" />
                 EXPLORE THE GALAXY →
               </Link>
+            </div>
+           </div>
+
+            {/* Hero photo mosaic */}
+            <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+              <div className="grid grid-cols-5 grid-rows-2 gap-3 h-[300px] sm:h-[380px] lg:h-[420px]">
+                <HomePhoto photo={homePhotos.heroIndiaGate} width={1000} priority className="col-span-3 row-span-2 rounded-2xl border border-white/15 shadow-2xl shadow-black/40" />
+                <HomePhoto photo={homePhotos.heroPhone} width={600} priority className="col-span-2 rounded-2xl border border-white/15" />
+                <HomePhoto photo={homePhotos.heroDataCentre} width={600} priority className="col-span-2 rounded-2xl border border-white/15" />
+              </div>
+              <div className="absolute -left-3 sm:-left-6 bottom-16 sm:bottom-24 flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-black/75 px-3 py-2 text-left shadow-lg backdrop-blur-md">
+                <AlertTriangle className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                <div>
+                  <div className="text-sm font-bold text-white leading-tight">₹250 Cr</div>
+                  <div className="text-[10px] text-gray-400 leading-tight">Max Penalty</div>
+                </div>
+              </div>
+              <div className="absolute -right-2 sm:-right-4 -top-3 flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-black/75 px-3 py-2 text-left shadow-lg backdrop-blur-md">
+                <Globe className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+                <div>
+                  <div className="text-sm font-bold text-white leading-tight">{countryCount}+</div>
+                  <div className="text-[10px] text-gray-400 leading-tight">Country Guides</div>
+                </div>
+              </div>
             </div>
           </motion.div>
 
@@ -370,7 +400,9 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 Direct answers to the most frequently asked questions about India's Digital Personal Data Protection Act 2023.
               </p>
             </div>
-            <div className="grid gap-3 max-w-4xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+            <HomePhoto photo={homePhotos.quickAnswers} width={900} className="lg:col-span-2 h-56 sm:h-72 lg:h-[440px] rounded-2xl border border-white/10" />
+            <div className="grid gap-3 lg:col-span-3">
               {HOME_FAQS.map((item, i) => (
                 <details
                   key={i}
@@ -388,6 +420,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 </details>
               ))}
             </div>
+            </div>
           </motion.div>
 
           {/* ===== GENERATOR SECTION ===== */}
@@ -397,7 +430,8 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
             transition={{ duration: 0.5, delay: 0.2 }}
             className="mb-10"
           >
-            <div className="bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 rounded-2xl p-6">
+            <div className="bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 rounded-2xl p-6 flex flex-col md:flex-row gap-6">
+             <div className="flex-1 min-w-0">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center flex-shrink-0">
@@ -426,6 +460,8 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                   </span>
                 ))}
               </div>
+             </div>
+              <HomePhoto photo={homePhotos.generator} width={700} className="h-44 md:h-auto md:min-h-[170px] md:w-72 flex-shrink-0 rounded-xl border border-white/10" />
             </div>
           </motion.div>
 
@@ -454,12 +490,15 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {latestInsights.map((insight) => (
+              {latestInsights.map((insight, idx) => (
                 <Link
                   key={insight.slug}
                   href={`/insight/${insight.slug}`}
-                  className="group bg-white/5 border border-white/10 rounded-xl p-5 hover:bg-white/10 hover:border-cyan-500/30 transition-all"
+                  className="group bg-white/5 border border-white/10 rounded-xl p-5 hover:bg-white/10 hover:border-cyan-500/30 transition-all overflow-hidden"
                 >
+                  {insightPhotos[idx] && (
+                    <HomePhoto photo={insightPhotos[idx]} width={700} linked={false} className="-mx-5 -mt-5 mb-4 h-40 border-b border-white/10" />
+                  )}
                   <div className="inline-block px-2 py-0.5 rounded-full bg-blue-500/20 border border-blue-500/30 text-xs text-blue-400 mb-3">
                     {insight.category}
                   </div>
@@ -503,12 +542,16 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {featuredGuides.map((guide) => (
+              {featuredGuides.map((guide, idx) => (
                 <Link
                   key={guide.slug}
                   href={`/resources/guides/${guide.slug}`}
-                  className="group bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/15 hover:border-cyan-500/30 transition-all"
+                  className="group bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/15 hover:border-cyan-500/30 transition-all overflow-hidden flex flex-col sm:flex-row gap-5"
                 >
+                  {guidePhotos[idx] && (
+                    <HomePhoto photo={guidePhotos[idx]} width={600} linked={false} className="-mx-6 -mt-6 h-40 sm:mx-0 sm:mt-0 sm:h-auto sm:w-40 flex-shrink-0 rounded-none sm:rounded-lg border-b sm:border border-white/10" />
+                  )}
+                  <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between mb-3">
                     <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold text-white bg-gradient-to-r ${guide.categoryColor}`}>
                       {guide.category}
@@ -526,6 +569,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                     <span className="flex items-center gap-1 text-cyan-400 group-hover:translate-x-1 transition-transform">
                       Read Guide <ArrowRight className="w-3 h-3" />
                     </span>
+                  </div>
                   </div>
                 </Link>
               ))}
@@ -557,12 +601,15 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {featuredCaseStudies.map((cs) => (
+              {featuredCaseStudies.map((cs, idx) => (
                 <Link
                   key={cs.slug}
                   href={`/resources/case-studies/${cs.slug}`}
-                  className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-cyan-500/30 transition-all"
+                  className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-cyan-500/30 transition-all overflow-hidden"
                 >
+                  {caseStudyPhotos[idx] && (
+                    <HomePhoto photo={caseStudyPhotos[idx]} width={900} linked={false} className="-mx-6 -mt-6 mb-5 h-44 border-b border-white/10" />
+                  )}
                   <div className="flex items-center gap-2 mb-3">
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-500/30 text-xs text-blue-400">
                       {cs.industry}
@@ -596,6 +643,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
 
               {/* Left - Text */}
               <div className="space-y-4">
+                <HomePhoto photo={homePhotos.bookDemo} width={900} className="h-48 sm:h-56 rounded-xl border border-white/10 mb-2" />
                 <h2 className="text-2xl md:text-3xl font-bold text-white">
                   Free Talk to Our <span className="text-white/80">DPDP Act Experts</span>
                 </h2>
@@ -887,7 +935,9 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 Built by legal professionals for businesses that need practical, actionable compliance tools
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+            <HomePhoto photo={homePhotos.whyLegalGalaxy} width={900} className="h-56 sm:h-72 lg:h-auto lg:min-h-[420px] rounded-xl border border-white/10" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:col-span-2">
               {[
                 { icon: Shield, title: "Expert-Built Content", desc: "Created by corporate lawyers and privacy specialists with 10+ years of experience" },
                 { icon: Zap, title: "Free Tools", desc: "Document generator, compliance scorecard, and 20+ learning modules — all free" },
@@ -908,6 +958,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 );
               })}
             </div>
+            </div>
           </motion.div>
 
           {/* ===== GALAXY EXPLORER ===== */}
@@ -923,17 +974,24 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 justify-items-center max-w-4xl mx-auto">
               {[
-                { icon: Shield, label: "Privacy", href: "/galaxy?category=privacy", color: "from-blue-500 to-blue-600" },
-                { icon: Brain, label: "AI Governance", href: "/galaxy?category=ai", color: "from-cyan-500 to-cyan-600" },
-                { icon: Lock, label: "Digital Trust", href: "/galaxy?category=trust", color: "from-emerald-500 to-emerald-600" },
+                { icon: Shield, label: "Privacy", href: "/galaxy?category=privacy", color: "from-blue-500 to-blue-600", photo: homePhotos.explorePrivacy },
+                { icon: Brain, label: "AI Governance", href: "/galaxy?category=ai", color: "from-cyan-500 to-cyan-600", photo: homePhotos.exploreAi },
+                { icon: Lock, label: "Digital Trust", href: "/galaxy?category=trust", color: "from-emerald-500 to-emerald-600", photo: homePhotos.exploreTrust },
               ].map((item, idx) => (
                 <Link key={idx} href={item.href} className="group w-full max-w-xs">
-                  <div className="bg-white/10 border border-white/20 rounded-xl p-6 text-center hover:bg-white/15 transition-all hover:scale-105">
+                  <div className="relative overflow-hidden bg-white/10 border border-white/20 rounded-xl p-6 pt-24 text-center hover:bg-white/15 transition-all hover:scale-105">
+                    <div className="absolute inset-0">
+                      <HomePhoto photo={item.photo} width={600} linked={false} hideCredit className="h-full w-full" />
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/10" />
+                    <p className="absolute top-1.5 right-2 z-10 text-[9px] text-white/60">Photo: {item.photo.photographer} / Unsplash</p>
+                    <div className="relative z-10">
                     <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${item.color} flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform`}>
                       <item.icon className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-white font-medium">{item.label}</h3>
                     <p className="text-xs text-gray-400 mt-1">Explore →</p>
+                    </div>
                   </div>
                 </Link>
               ))}
@@ -987,6 +1045,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 Explore Certification →
               </Link>
             </div>
+            <HomePhoto photo={homePhotos.certification} width={900} className="h-48 md:h-auto md:min-h-[180px] rounded-2xl border border-white/10" />
           </motion.div>
 
           {/* ===== ABOUT ===== */}
@@ -994,17 +1053,20 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.85 }}
-            className="bg-white/10 border border-white/20 rounded-2xl p-8 text-center mb-16"
+            className="bg-white/10 border border-white/20 rounded-2xl p-8 text-center md:text-left mb-16 grid grid-cols-1 md:grid-cols-5 gap-8 items-center"
           >
-            <Users className="w-12 h-12 text-cyan-400 mx-auto mb-4" />
+            <HomePhoto photo={homePhotos.about} width={900} className="md:col-span-2 h-56 md:h-64 rounded-xl border border-white/10" />
+            <div className="md:col-span-3">
+            <Users className="w-12 h-12 text-cyan-400 mx-auto md:mx-0 mb-4" />
             <h2 className="text-2xl font-bold text-white mb-3">Built by Legal & Governance Professionals</h2>
-            <p className="text-gray-300 max-w-2xl mx-auto">
+            <p className="text-gray-300 max-w-2xl mx-auto md:mx-0">
               Legal Galaxy is a Privacy & AI Governance platform designed to help businesses
               understand, assess, and implement responsible data and AI practices.
             </p>
             <Link href="/about" className="inline-block mt-4 text-cyan-400 hover:text-cyan-300 transition-colors text-sm">
               Learn More →
             </Link>
+            </div>
           </motion.div>
 
           {/* ===== FINAL CTA ===== */}
