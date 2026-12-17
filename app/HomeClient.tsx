@@ -17,7 +17,7 @@ import { insightsData } from "@/data/insights";
 import { guidesData } from "@/data/guides";
 import { caseStudiesData } from "@/data/case-studies";
 import { authors } from "@/data/authors";
-import { homePhotos, pickCardPhotos } from "@/data/home-visuals";
+import { homePhotos, pickCardPhotos, homePhotoSrc, homeWithUtm } from "@/data/home-visuals";
 import HomePhoto from "@/components/home/HomePhoto";
 
 // ===== HOMEPAGE FAQ DATA (used in both UI and schema) =====
@@ -261,21 +261,43 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
   </div>
   <div className="absolute inset-0 -z-10">{stars}</div>
 
-        <div className="max-w-6xl mx-auto w-full relative z-10">
-
-          {/* ===== SECTION 1: HERO ===== */}
+          {/* ===== SECTION 1: HERO (full-width photo, like the country pages) ===== */}
+          <header className="relative -mx-4 -mt-28 md:-mt-32 mb-10 flex w-[calc(100%+2rem)] min-h-[600px] md:min-h-[700px] items-end overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={homePhotoSrc(homePhotos.heroIndiaGate, 1920)}
+              srcSet={`${homePhotoSrc(homePhotos.heroIndiaGate, 800)} 800w, ${homePhotoSrc(homePhotos.heroIndiaGate, 1280)} 1280w, ${homePhotoSrc(homePhotos.heroIndiaGate, 1920)} 1920w`}
+              sizes="100vw"
+              alt={homePhotos.heroIndiaGate.alt}
+              width={1920}
+              height={1080}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-[#03100d]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent" />
+            <p className="absolute right-4 bottom-2 sm:bottom-auto sm:top-28 md:top-32 z-10 rounded-md bg-black/50 px-2.5 py-1 text-[10px] sm:text-[11px] text-gray-200 sm:right-8">
+              {homePhotos.heroIndiaGate.caption} · Photo by{" "}
+              <a href={homeWithUtm(homePhotos.heroIndiaGate.photographerUrl)} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-white">
+                {homePhotos.heroIndiaGate.photographer}
+              </a>{" "}
+              on{" "}
+              <a href={homeWithUtm(homePhotos.heroIndiaGate.photoPage)} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-white">
+                Unsplash
+              </a>
+            </p>
           <motion.div
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center text-center lg:text-left mb-10"
+            className="relative z-10 mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 pb-12 pt-40 md:pb-16 lg:flex-row lg:items-end lg:justify-between text-center lg:text-left"
           >
-           <div>
+           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-xs font-medium text-cyan-300 mb-4">
               <Sparkles className="w-4 h-4" />
               Privacy & AI Governance
             </div>
-            <h1 className="text-2xl md:text-4xl font-bold text-white mb-4 drop-shadow-2xl">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-5 drop-shadow-2xl">
   How ready is your organisation for the{" "}
   <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
     DPDP Act 2023 &amp; AI Governance?
@@ -302,29 +324,27 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
             </div>
            </div>
 
-            {/* Hero photo mosaic */}
-            <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-              <div className="grid grid-cols-5 grid-rows-2 gap-3 h-[300px] sm:h-[380px] lg:h-[420px]">
-                <HomePhoto photo={homePhotos.heroIndiaGate} width={1000} priority className="col-span-3 row-span-2 rounded-2xl border border-white/15 shadow-2xl shadow-black/40" />
-                <HomePhoto photo={homePhotos.heroPhone} width={600} priority className="col-span-2 rounded-2xl border border-white/15" />
-                <HomePhoto photo={homePhotos.heroDataCentre} width={600} priority className="col-span-2 rounded-2xl border border-white/15" />
-              </div>
-              <div className="absolute -left-3 sm:-left-6 bottom-16 sm:bottom-24 flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-black/75 px-3 py-2 text-left shadow-lg backdrop-blur-md">
-                <AlertTriangle className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+            {/* Key numbers */}
+            <div className="flex flex-row lg:flex-col gap-3 justify-center flex-shrink-0">
+              <div className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-black/60 px-4 py-3 text-left shadow-lg backdrop-blur-md">
+                <AlertTriangle className="w-5 h-5 text-cyan-400 flex-shrink-0" />
                 <div>
-                  <div className="text-sm font-bold text-white leading-tight">₹250 Cr</div>
-                  <div className="text-[10px] text-gray-400 leading-tight">Max Penalty</div>
+                  <div className="text-lg font-bold text-white leading-tight">₹250 Cr</div>
+                  <div className="text-xs text-gray-300 leading-tight">Max Penalty</div>
                 </div>
               </div>
-              <div className="absolute -right-2 sm:-right-4 -top-3 flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-black/75 px-3 py-2 text-left shadow-lg backdrop-blur-md">
-                <Globe className="w-4 h-4 text-cyan-400 flex-shrink-0" />
+              <div className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-black/60 px-4 py-3 text-left shadow-lg backdrop-blur-md">
+                <Globe className="w-5 h-5 text-cyan-400 flex-shrink-0" />
                 <div>
-                  <div className="text-sm font-bold text-white leading-tight">{countryCount}+</div>
-                  <div className="text-[10px] text-gray-400 leading-tight">Country Guides</div>
+                  <div className="text-lg font-bold text-white leading-tight">{countryCount}+</div>
+                  <div className="text-xs text-gray-300 leading-tight">Country Guides</div>
                 </div>
               </div>
             </div>
           </motion.div>
+          </header>
+
+        <div className="max-w-6xl mx-auto w-full relative z-10">
 
           {/* ===== NEW SECTION: AUTHOR STRIP (E-E-A-T) ===== */}
           <motion.div

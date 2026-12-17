@@ -35,20 +35,6 @@ export const homePhotos = {
     "rachitchaudhary",
     "https://unsplash.com/photos/white-concrete-arch-during-night-time-4TPjD2ic3qI",
   ),
-  heroPhone: unsplash(
-    "photo-1671418285905-acc08f6c4b59",
-    "A person holding a smartphone",
-    "Josh Withers",
-    "joshwithers",
-    "https://unsplash.com/photos/a-person-holding-a-cell-phone-in-their-hand-P4Re6GIzp9Q",
-  ),
-  heroDataCentre: unsplash(
-    "photo-1558494949-ef010cbdcc31",
-    "Network cables in a server rack",
-    "Taylor Vick",
-    "tvick",
-    "https://unsplash.com/photos/cable-network-M5tzZtFCOfs",
-  ),
 
   // ===== Sections =====
   quickAnswers: unsplash(
