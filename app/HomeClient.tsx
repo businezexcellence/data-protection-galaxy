@@ -19,7 +19,7 @@ import { caseStudiesData } from "@/data/case-studies";
 import { authors } from "@/data/authors";
 import { homePhotos, pickCardPhotos } from "@/data/home-visuals";
 import HomePhoto from "@/components/home/HomePhoto";
-import AiCore from "@/components/home/AiCore";
+import AiChip from "@/components/home/AiChip";
 
 // ===== HOMEPAGE FAQ DATA (used in both UI and schema) =====
 /** Built per render from the country count passed by the server page (the full country data is not sent to the browser). */
@@ -262,7 +262,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
   </div>
   <div className="absolute inset-0 -z-10">{stars}</div>
 
-          {/* ===== SECTION 1: HERO (text + animated AI core) ===== */}
+          {/* ===== SECTION 1: HERO (text + animated AI chip) ===== */}
           <header className="relative mb-10 w-full">
           <motion.div
             initial={{ opacity: 0, y: -30 }}
@@ -302,9 +302,9 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
             </div>
            </div>
 
-            {/* Animated AI core + key numbers */}
+            {/* Animated AI chip + key numbers */}
             <div className="relative mx-auto w-full max-w-[560px]">
-              <AiCore className="aspect-square w-full" />
+              <AiChip className="aspect-[10/8] w-full" />
             <div className="relative -mt-4 flex flex-row gap-3 justify-center">
               <div className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-black/60 px-4 py-3 text-left shadow-lg backdrop-blur-md">
                 <AlertTriangle className="w-5 h-5 text-cyan-400 flex-shrink-0" />
