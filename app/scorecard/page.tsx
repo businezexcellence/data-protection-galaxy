@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { scorecardData, getOverallScore, getRiskLevel, getCategoryScores, getAllQuestions } from '@/data/scorecard';
 import { ConsentCheckbox } from '@/components/ui/ConsentCheckbox';
+import PhotoBand from '@/components/ui/PhotoBand';
+import { scorecardPhotos } from '@/data/scorecard-visuals';
 
 // ============================================================
 // ===== BACKGROUND =====
@@ -479,6 +481,7 @@ const ResultSection = ({ answers, onReset }: any) => {
   return (
     <main className="min-h-screen text-white px-4 relative overflow-hidden pt-28 md:pt-32 pb-16">
       <Background />
+      <PhotoBand photo={scorecardPhotos.result} heightClass="h-[380px] md:h-[440px]" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -640,6 +643,7 @@ export default function ScorecardPage() {
   return (
     <main className="min-h-screen text-white relative overflow-hidden pt-28 md:pt-32 pb-32 lg:pb-16">
       <Background />
+      <PhotoBand photo={scorecardPhotos.hero} heightClass={currentQuestionIndex === 0 ? "h-[560px] md:h-[640px]" : "h-[340px] md:h-[400px]"} />
 
       <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 relative z-10">
         {/* Top bar */}

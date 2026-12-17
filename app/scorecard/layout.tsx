@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
+import HomePhoto from "@/components/home/HomePhoto";
+import { scorecardPhotos } from "@/data/scorecard-visuals";
 
 export const metadata: Metadata = {
   title: "DPDPA Readiness Assessment: Free DPDP Scorecard",
@@ -65,7 +67,8 @@ export default function ScorecardLayout({
       <JsonLd data={faqSchema} />
       {/* Server-rendered explainer under the tool, so search engines and readers get context. */}
       <section aria-labelledby="about-assessment" className="relative px-4 pb-24">
-        <div className="max-w-4xl mx-auto rounded-2xl border border-white/10 bg-black/40 backdrop-blur p-6 md:p-10 text-gray-300">
+        <div className="max-w-4xl mx-auto rounded-2xl border border-white/10 bg-black/40 backdrop-blur p-6 md:p-10 text-gray-300 overflow-hidden">
+          <HomePhoto photo={scorecardPhotos.about} width={1200} className="-mx-6 -mt-6 md:-mx-10 md:-mt-10 mb-8 h-56 md:h-72 border-b border-white/10" />
           <h2 id="about-assessment" className="text-2xl md:text-3xl font-bold text-white mb-4">
             About this DPDPA readiness assessment
           </h2>
