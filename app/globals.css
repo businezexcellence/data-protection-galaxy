@@ -626,6 +626,9 @@ body {
 .country-guide a { color: var(--color-cyan-400); text-decoration: underline; text-underline-offset: 2px; }
 .country-guide > ul,
 .country-guide > ol { margin: 0 0 1.4rem; padding-left: 1.4rem; }
+/* lists sit beside a floating photo instead of running under it */
+.country-guide > ul,
+.country-guide > ol { overflow: hidden; }
 .country-guide > ul { list-style: disc; }
 .country-guide > ol { list-style: decimal; }
 .country-guide li { margin-bottom: 0.5rem; }
@@ -650,34 +653,37 @@ body {
   vertical-align: top;
 }
 
-/* Photos between guide sections: wider than the text on large screens */
-.country-photo { margin: 3.5rem 0 0.5rem; }
+/* Photos inside the guide: half width, floating beside the text,
+   alternating right and left. Full width on phones. */
+.country-guide > h2,
+.country-guide > table { clear: both; }
+.country-guide::after { content: ""; display: block; clear: both; }
+.country-photo { margin: 0.4rem 0 1.5rem; }
 .country-photo img {
   display: block;
   width: 100%;
-  height: 15rem;
+  height: 13rem;
   object-fit: cover;
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.04);
 }
 .country-photo figcaption {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(176, 240, 210, 0.16);
-  font-size: 13px;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.6rem 0 0;
+  font-size: 12.5px;
   line-height: 1.4;
   color: #9fb8b0;
 }
 .country-photo__name { color: #e3efeb; font-weight: 500; }
 .country-photo figcaption a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .country-photo figcaption a:hover { color: #fff; }
-@media (min-width: 640px) { .country-photo img { height: 22rem; } }
-@media (min-width: 1280px) {
-  .country-photo { margin-right: -14rem; }
-  .country-photo img { height: 29rem; }
+@media (min-width: 640px) {
+  .country-photo { width: 46%; }
+  .country-photo img { height: 15rem; }
+  .country-photo--right { float: right; margin: 0.4rem 0 1.25rem 2rem; }
+  .country-photo--left { float: left; margin: 0.4rem 2rem 1.25rem 0; }
 }
 
 @media print {

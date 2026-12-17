@@ -103,13 +103,14 @@ function esc(s: string): string {
     .replace(/"/g, "&quot;");
 }
 
-function figureHtml(photo: CountryPhoto): string {
+function figureHtml(photo: CountryPhoto, index = 0): string {
+  const side = index % 2 === 0 ? "right" : "left";
   const sizes = [800, 1200, 1600];
   const srcset = sizes.map((w) => `${esc(photoSrc(photo, w))} ${w}w`).join(", ");
   return (
-    `<figure class="country-photo">` +
-    `<img src="${esc(photoSrc(photo, 1200))}" srcset="${srcset}" sizes="(max-width: 1024px) 100vw, 1000px" ` +
-    `alt="${esc(photo.alt)}" width="1200" height="600" loading="lazy" decoding="async" />` +
+    `<figure class="country-photo country-photo--${side}">` +
+    `<img src="${esc(photoSrc(photo, 1200))}" srcset="${srcset}" sizes="(max-width: 640px) 100vw, 380px" ` +
+    `alt="${esc(photo.alt)}" width="1200" height="900" loading="lazy" decoding="async" />` +
     `<figcaption><span class="country-photo__name">${esc(photo.caption)}</span>` +
     `<span>Photo by <a href="${esc(withUtm(photo.photographerUrl))}" target="_blank" rel="noopener noreferrer nofollow">${esc(photo.photographer)}</a>` +
     ` on <a href="${esc(withUtm(photo.photoPage))}" target="_blank" rel="noopener noreferrer nofollow">Unsplash</a></span>` +
@@ -118,25 +119,26 @@ function figureHtml(photo: CountryPhoto): string {
 }
 
 /**
- * Places the gallery photos between the sections of the Detailed Guide, spread
- * evenly before <h2> headings. The guide text itself is not changed.
+ * Places the gallery photos inside the Detailed Guide, spread evenly across the
+ * sections. Each photo goes right after a section heading and floats beside
+ * the text, alternating right and left. The guide text itself is not changed.
  */
 export function addPhotosToGuide(html: string, photos: CountryPhoto[]): string {
   if (!html || photos.length === 0) return html;
-  const starts: number[] = [];
-  const re = /<h2[\s>]/g;
+  const ends: number[] = [];
+  const re = /<\/h2>/g;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(html)) !== null) starts.push(m.index);
+  while ((m = re.exec(html)) !== null) ends.push(m.index + m[0].length);
 
   // Not enough headings: put the photos after the guide.
-  if (starts.length < 2) return html + photos.map(figureHtml).join("");
+  if (ends.length < 2) return html + photos.map((p, i) => figureHtml(p, i)).join("");
 
-  const n = Math.min(photos.length, starts.length - 1);
+  const n = Math.min(photos.length, ends.length - 1);
   const inserts = new Map<number, string>();
   for (let k = 0; k < n; k++) {
-    const h = Math.max(1, Math.round(((k + 1) * starts.length) / (n + 1)));
-    const at = starts[Math.min(h, starts.length - 1)];
-    inserts.set(at, (inserts.get(at) ?? "") + figureHtml(photos[k]));
+    const h = Math.max(1, Math.round(((k + 1) * ends.length) / (n + 1)));
+    const at = ends[Math.min(h, ends.length - 1)];
+    inserts.set(at, (inserts.get(at) ?? "") + figureHtml(photos[k], k));
   }
   let out = "";
   let last = 0;
@@ -146,7 +148,7 @@ export function addPhotosToGuide(html: string, photos: CountryPhoto[]): string {
   }
   out += html.slice(last);
   // Any photos that did not get a slot go at the end.
-  return out + photos.slice(n).map(figureHtml).join("");
+  return out + photos.slice(n).map((p, i) => figureHtml(p, n + i)).join("");
 }
 
 export interface PreparedGuide {
