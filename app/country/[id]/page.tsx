@@ -5,6 +5,7 @@ import { countries, getCountryById } from "@/data/countries";
 import CountryClient from "./CountryClient";
 import { getCountryFaqs } from "@/data/country-faqs";
 import { getCountryPhotos, prepareGuide } from "@/data/country-visuals";
+import { Flag } from "@/components/ui/Flag";
 
 import { SITE_URL } from "@/lib/constants";
 
@@ -168,7 +169,7 @@ export default async function CountryPage({
                     className="flex items-baseline justify-between gap-5 border-b border-cyan-200/15 py-4 transition-colors hover:border-cyan-400/50"
                   >
                     <span className="whitespace-nowrap text-base text-white">
-                      <span aria-hidden="true">{c.flag} </span>
+                      <Flag emoji={c.flag} className="mr-2" />
                       {c.name}
                     </span>
                     <span className="text-right text-[13px] leading-5 text-gray-400">{c.lawName}</span>

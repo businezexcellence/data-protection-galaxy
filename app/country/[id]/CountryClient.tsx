@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { Country } from "@/data/countries";
 import { CountryFAQ } from "@/data/country-faqs";
 import { photoSrc, withUtm, type CountryPhoto } from "@/data/country-visuals";
+import { Flag } from "@/components/ui/Flag";
 
 export interface GuideSection {
   id: string;
@@ -157,7 +158,7 @@ export default function CountryClient({
               <span className="text-gray-200">{country.name}</span>
             </nav>
             <h1 className="font-[family-name:var(--font-guide-serif)] text-6xl font-semibold leading-[0.95] tracking-tight sm:text-7xl md:text-8xl lg:text-[124px]">
-              {!hero && <span aria-hidden="true" className="mr-4 align-middle text-6xl md:text-7xl">{country.flag}</span>}
+              {!hero && <Flag emoji={country.flag} className="mr-4 !align-middle text-5xl md:text-6xl" />}
               {country.name}
             </h1>
             <p className="mt-4 text-xl font-light text-gray-200 md:text-2xl">{country.lawName}</p>
@@ -193,7 +194,7 @@ export default function CountryClient({
 
       {/* Print-only title (the hero is hidden in print) */}
       <div className="hidden print:block">
-        <h1 className="text-3xl font-bold">{country.flag} {country.name}</h1>
+        <h1 className="text-3xl font-bold"><Flag emoji={country.flag} className="mr-2" />{country.name}</h1>
         <p className="text-lg">{country.lawName}</p>
       </div>
 

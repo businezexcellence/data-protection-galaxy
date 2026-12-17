@@ -7,7 +7,8 @@ import {
   Globe, Database, AlertTriangle, FileText, Scale,
   XCircle, ExternalLink, ChevronRight
 } from 'lucide-react';
-import { Country } from '@/data/countries';
+import type { Country } from '@/data/countries';
+import { Flag } from '@/components/ui/Flag';
 
 const iconMap: Record<string, any> = {
   Building, CheckCircle, AlertCircle, Shield, Users,
@@ -16,7 +17,7 @@ const iconMap: Record<string, any> = {
 };
 
 interface CountryDetailProps {
-  country: Country | null;
+  country: Omit<Country, 'detailedContent'> | null;
 }
 
 export const CountryDetail = ({ country }: CountryDetailProps) => {
@@ -62,7 +63,7 @@ export const CountryDetail = ({ country }: CountryDetailProps) => {
     >
       {/* Header */}
       <div className="flex items-start gap-4 mb-6">
-        <div className="text-5xl">{country.flag}</div>
+        <div className="text-5xl"><Flag emoji={country.flag} /></div>
         <div className="flex-1 min-w-0">
           <h2 className="text-2xl font-bold text-white leading-tight">{country.name}</h2>
           <p className="text-sm text-gray-400 mt-1 line-clamp-2">{country.lawName}</p>

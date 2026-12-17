@@ -7,9 +7,12 @@ import {
   Geography,
   ZoomableGroup
 } from 'react-simple-maps';
-import { countries } from '@/data/countries';
+import type { Country } from '@/data/countries';
+import { Flag } from '@/components/ui/Flag';
 
 interface Globe3DProps {
+  /** Countries to show (passed in by the map page, without the long guide text) */
+  countries: Omit<Country, 'detailedContent'>[];
   onCountryClick: (countryId: string) => void;
   selectedCountryId: string;
 }
@@ -17,7 +20,7 @@ interface Globe3DProps {
 // ✅ Reliable TopoJSON URL
 const geoUrl = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
-export const Globe3D = ({ onCountryClick, selectedCountryId }: Globe3DProps) => {
+export const Globe3D = ({ countries, onCountryClick, selectedCountryId }: Globe3DProps) => {
   const [hoveredCountry, setHoveredCountry] = useState<string | null>(null);
   const [tooltipPos, setTooltipPos] = useState({ x: 0, y: 0 });
   const containerRef = useRef<HTMLDivElement>(null);
@@ -144,7 +147,7 @@ export const Globe3D = ({ onCountryClick, selectedCountryId }: Globe3DProps) => 
           className="absolute pointer-events-none z-50 px-3 py-1.5 bg-black/90 backdrop-blur-md border border-cyan-500/50 rounded-lg shadow-2xl text-xs text-white font-bold whitespace-nowrap flex items-center gap-2 transform -translate-x-1/2 -translate-y-[150%] transition-all duration-75 ease-out"
           style={{ left: tooltipPos.x, top: tooltipPos.y }}
         >
-          <span className="text-lg">{hoveredCountryData.flag}</span>
+          <span className="text-lg"><Flag emoji={hoveredCountryData.flag} /></span>
           <div>
             <div>{hoveredCountryData.name}</div>
             {/* ✅ Text color updated to Cyan */}
