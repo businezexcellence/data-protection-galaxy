@@ -20,11 +20,9 @@ interface CountryClientProps {
   faqs?: CountryFAQ[];
   /** Optional photo shown under the header (rendered on the server). */
   photo?: ReactNode;
-  /** Optional infographics shown after the overview (rendered on the server). */
-  visuals?: ReactNode;
 }
 
-export default function CountryClient({ country, faqs = [], photo, visuals }: CountryClientProps) {
+export default function CountryClient({ country, faqs = [], photo }: CountryClientProps) {
   const totalTopics = country.topics.length;
   const addressedTopics = country.topics.filter((t) => t.status === "Addressed").length;
   const partialTopics = country.topics.filter((t) => t.status === "Partial").length;
@@ -164,8 +162,6 @@ export default function CountryClient({ country, faqs = [], photo, visuals }: Co
             <p className="text-gray-300 leading-relaxed text-sm md:text-base">{country.overview}</p>
           </motion.div>
         </div>
-
-        {visuals}
 
         {/* Topics Grid */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-6">

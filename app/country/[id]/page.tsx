@@ -4,9 +4,8 @@ import Link from "next/link";
 import { countries, getCountryById } from "@/data/countries";
 import CountryClient from "./CountryClient";
 import { getCountryFaqs } from "@/data/country-faqs";
-import { getCountryPhoto, getCountryInfographics } from "@/data/country-visuals";
+import { getCountryPhotos, addPhotosToGuide } from "@/data/country-visuals";
 import CountryPhoto from "@/components/country/CountryPhoto";
-import CountryInfographics from "@/components/country/CountryInfographics";
 
 import { SITE_URL } from "@/lib/constants";
 
@@ -68,8 +67,14 @@ export default async function CountryPage({
   
   // FAQs Fetch karo
   const faqs = getCountryFaqs(id);
-  const photo = getCountryPhoto(id);
-  const infographics = getCountryInfographics(id, country.name, country.lawName);
+
+  // Real photos of the country: one under the header, the rest placed between
+  // the sections of the Detailed Guide (the guide text itself is unchanged).
+  const photos = getCountryPhotos(id);
+  const countryWithPhotos =
+    photos && country.detailedContent
+      ? { ...country, detailedContent: addPhotosToGuide(country.detailedContent, photos.gallery) }
+      : country;
 
   const related = (countries ?? [])
     .filter((c) => c?.id && c.id !== id && c.region === country.region)
@@ -134,10 +139,9 @@ export default async function CountryPage({
 
       {/* Client Component ko FAQs pass karo */}
       <CountryClient
-        country={country}
+        country={countryWithPhotos}
         faqs={faqs}
-        photo={photo ? <CountryPhoto photo={photo} /> : null}
-        visuals={<CountryInfographics name={country.name} items={infographics} />}
+        photo={photos ? <CountryPhoto photo={photos.hero} /> : null}
       />
 
       {/* More countries in the same region — internal links help search engines
