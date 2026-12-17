@@ -27,15 +27,6 @@ function unsplash(
 }
 
 export const homePhotos = {
-  // ===== Hero mosaic =====
-  heroIndiaGate: unsplash(
-    "photo-1596601133894-f5acb46b3732",
-    "India Gate in New Delhi at night",
-    "Rachit Chaudhary",
-    "rachitchaudhary",
-    "https://unsplash.com/photos/white-concrete-arch-during-night-time-4TPjD2ic3qI",
-  ),
-
   // ===== Sections =====
   quickAnswers: unsplash(
     "photo-1517048676732-d65bc937f952",
