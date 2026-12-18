@@ -9,9 +9,7 @@ import {
   Search, Filter, X, MapPin, Orbit, Satellite 
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import SpaceHero from "@/components/galaxy/SpaceHero";
 import GalaxyJourney from "@/components/galaxy/GalaxyJourney";
-import { SCENE_BODIES } from "@/data/galaxy-scene";
 
 // ===== PLANET DATA (same) =====
 const planets = [
@@ -187,7 +185,6 @@ export default function Galaxy() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const topicsRef = useRef<HTMLElement>(null);
-  const [travelling, setTravelling] = useState(false);
 
   const filteredPlanets = planets.filter(planet => {
     const matchesSearch = planet.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -213,18 +210,30 @@ export default function Galaxy() {
 
   return (
     <main className="min-h-screen text-white relative overflow-x-clip pb-16">
-      {/* ===== HERO: the DPDP Act star system; every planet links to its topic ===== */}
-      <section className="relative isolate h-[100svh] min-h-[600px] overflow-hidden">
-        <SpaceHero bodies={SCENE_BODIES} onTravelStart={() => setTravelling(true)} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-[#03100d]" />
+      {/* ===== HERO: deep space (one light picture, nothing running) ===== */}
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-20">
+        <picture>
+          <source media="(max-width: 699px)" srcSet="/images/galaxy/nebula-mobile-500.webp 500w, /images/galaxy/nebula-mobile-780.webp 780w" sizes="100vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/galaxy/nebula-1280.webp"
+            srcSet="/images/galaxy/nebula-1280.webp 1280w, /images/galaxy/nebula-1920.webp 1920w"
+            sizes="100vw"
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 -z-10 h-full w-full object-cover"
+          />
+        </picture>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-[#020a09]" />
 
-        <div className="relative z-20 max-w-7xl mx-auto w-full px-4 pt-28 md:pt-32 pointer-events-none">
+        <div className="relative z-20 max-w-7xl mx-auto w-full px-4">
           {/* Header */}
           <motion.div 
             initial={{ y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className={`relative z-20 text-center pointer-events-none transition-opacity duration-500 ${travelling ? "opacity-0" : "opacity-100"}`}
+            className="relative z-20 text-center"
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-semibold text-cyan-300 mb-5">
               <Orbit className="w-4 h-4" />
@@ -242,14 +251,12 @@ export default function Galaxy() {
             <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 href="#topics"
-                style={{ pointerEvents: "auto" }}
                 className="inline-flex items-center gap-2 px-6 min-h-[46px] rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#032b25] font-semibold shadow-lg shadow-cyan-500/30 hover:brightness-110 transition"
               >
                 <Satellite className="w-4 h-4" /> Browse all topics
               </a>
               <Link
                 href="/scorecard"
-                style={{ pointerEvents: "auto" }}
                 className="inline-flex items-center gap-2 px-6 min-h-[46px] rounded-full border border-white/25 bg-white/10 backdrop-blur-sm text-white font-medium hover:bg-white/20 transition"
               >
                 Take the free DPDPA assessment <ChevronRight className="w-4 h-4" />
@@ -258,9 +265,8 @@ export default function Galaxy() {
           </motion.div>
 
         </div>
-        <p className={`pointer-events-none absolute inset-x-0 bottom-6 z-20 text-center text-xs text-gray-200 drop-shadow transition-opacity ${travelling ? "opacity-0" : "opacity-100"}`}>
-          <span className="min-[700px]:hidden">Tap a planet to open its topic, or see all topics below.</span>
-          <span className="max-[699px]:hidden">Click a planet to open its topic.</span>
+        <p className="pointer-events-none absolute inset-x-0 bottom-6 z-20 text-center text-xs uppercase tracking-[0.3em] text-white/60">
+          Scroll to travel <span aria-hidden="true" className="ml-1">↓</span>
         </p>
       </section>
 

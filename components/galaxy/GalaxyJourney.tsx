@@ -74,8 +74,8 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
       // the star system from the hero: we fly into it, it grows and fades
       const k = smooth((s + INTRO) / INTRO);
       if (posterRef.current) {
-        posterRef.current.style.transform = `scale(${(1 + k * 2.6).toFixed(3)})`;
-        posterRef.current.style.opacity = (1 - k).toFixed(3);
+        posterRef.current.style.transform = `scale(${(1 + k * 0.9).toFixed(3)})`;
+        posterRef.current.style.opacity = (1 - k * 0.55).toFixed(3);
       }
       // two star layers zooming toward the camera, crossfading: endless flight
       starRefs.current.forEach((el, j) => {
@@ -120,7 +120,8 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
           scale = 0.08 + a * 0.92;
           x = side * a * (vw * 0.2);
           y = mobile ? -a * vh * 0.14 : 0;
-          op = clamp((t + 1.3) / 0.5);
+          // appears only once the previous topic text has faded (no overlap)
+          op = clamp((t + 0.72) / 0.3);
         } else {
           // rushing past the camera
           const b = clamp((t - 0.2) / 0.9);
@@ -133,7 +134,7 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
         planet.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         planet.style.opacity = op.toFixed(3);
 
-        const to = clamp(1 - Math.abs(t + 0.05) * 2.6);
+        const to = clamp(1 - Math.abs(t + 0.05) * 3.2);
         text.style.opacity = to.toFixed(3);
         text.style.transform = `translate3d(0, ${(-(t + 0.05) * 70).toFixed(1)}px, 0)`;
         text.style.pointerEvents = to > 0.6 ? "auto" : "none";
@@ -206,11 +207,11 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
       style={{ height: `${Math.round((N + 1.3) * 75)}svh` }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#020a09]">
-        {/* the star system from the hero, which we fly into */}
-        <div ref={posterRef} className="absolute inset-0 will-change-transform" style={{ transformOrigin: "50% 62%" }}>
+        {/* the same deep space as the hero, which we fly into */}
+        <div ref={posterRef} className="absolute inset-0 will-change-transform" style={{ transformOrigin: "50% 50%" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/galaxy/space-1280.webp"
+            src="/images/galaxy/nebula-1280.webp"
             alt=""
             loading="lazy"
             decoding="async"
@@ -291,9 +292,7 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/10">
           <div ref={barRef} className="h-full origin-left bg-gradient-to-r from-cyan-300 to-emerald-300" style={{ transform: "scaleX(0)" }} />
         </div>
-        <div ref={hintRef} className="pointer-events-none absolute inset-x-0 bottom-8 text-center text-xs uppercase tracking-[0.3em] text-white/60">
-          Scroll to travel
-        </div>
+        <div ref={hintRef} />
       </div>
     </section>
   );
