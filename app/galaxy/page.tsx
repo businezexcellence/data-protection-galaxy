@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { 
   ArrowLeft, Users, Shield, Database, Building, 
@@ -10,6 +9,7 @@ import {
   Search, Filter, X, MapPin, Orbit, Satellite 
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import GalaxyOrbit from "@/components/galaxy/GalaxyOrbit";
 
 // ===== PLANET DATA (same) =====
 const planets = [
@@ -165,7 +165,6 @@ const categories = [
 ];
 
 export default function Galaxy() {
-  const router = useRouter();
   const [hoveredPlanet, setHoveredPlanet] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -209,9 +208,15 @@ export default function Galaxy() {
 
   const uniqueCategories = ["All", ...new Set(planets.map(p => p.category))];
 
+  // when the category changes, bring the results into view (not on first load, not while typing)
+  const firstRender = useRef(true);
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [selectedCategory, searchQuery]);
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [selectedCategory]);
 
   return (
     <main className="min-h-screen text-white px-4 relative overflow-hidden pt-28 md:pt-32 pb-16">
@@ -254,8 +259,11 @@ export default function Galaxy() {
               <Orbit className="w-4 h-4" />
               Galaxy Explorer
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold text-white drop-shadow-2xl mb-4 flex items-center justify-center gap-4">
+            <h1 className="text-5xl md:text-7xl font-bold text-white drop-shadow-2xl mb-4">
               Explore the Universe
+              <span className="block mt-2 text-2xl md:text-4xl font-semibold bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+                of DPDP Act 2023 Topics
+              </span>
             </h1>
           </motion.div>
           <p className="text-gray-200 text-lg max-w-2xl mx-auto drop-shadow-lg">
@@ -263,14 +271,28 @@ export default function Galaxy() {
           </p>
         </motion.div>
 
+        {/* Interactive galaxy: every planet links to its topic */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="-mt-4 mb-10"
+        >
+          <GalaxyOrbit
+            planets={planets.map(({ id, name, path, icon }) => ({ id, name, path, icon }))}
+            className="mx-auto w-full max-w-5xl"
+          />
+          <p className="text-center text-xs text-gray-400 -mt-2">Click a planet to open the topic. Hover over the galaxy to pause it.</p>
+        </motion.div>
+
         {/* Search & Filter */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-col md:flex-row gap-4 mb-8"
+          className="flex flex-col md:flex-row md:flex-wrap gap-4 mb-8"
         >
-          <div className="flex-1 relative">
+          <div className="relative md:flex-1 md:min-w-[300px]">
             <input
               type="text"
               placeholder="Search planets..."
@@ -372,11 +394,11 @@ export default function Galaxy() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.8, y: 50 }}
                   transition={{ duration: 0.5, delay: index * 0.05 }}
-                  className="group relative cursor-pointer"
+                  className="group relative"
                   onMouseEnter={() => setHoveredPlanet(planet.id)}
                   onMouseLeave={() => setHoveredPlanet(null)}
-                  onClick={() => router.push(planet.path)}
                 >
+                  <Link href={planet.path} className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
                   {/* ===== DIRECT CARD — NO FLOATING WRAPPER ===== */}
                   <div className={`relative p-6 rounded-2xl bg-white/10 border ${planet.borderColor} backdrop-blur-sm hover:bg-white/20 transition-all duration-500 ${
                     isHovered ? 'shadow-2xl shadow-cyan-500/20 scale-105' : ''
@@ -391,7 +413,8 @@ export default function Galaxy() {
                     
                     {/* Planet Icon */}
                     <motion.div 
-                      className={`w-14 h-14 rounded-full bg-gradient-to-br ${planet.color} flex items-center justify-center mb-4 shadow-lg shadow-cyan-500/20 relative z-10`}
+                      className={`w-14 h-14 rounded-full bg-gradient-to-br ${planet.color} flex items-center justify-center mb-4 shadow-lg shadow-cyan-500/20 relative z-10 overflow-hidden`}
+                      style={{ boxShadow: "inset -6px -6px 12px rgba(0,0,0,.45), inset 4px 4px 10px rgba(255,255,255,.35), 0 0 22px rgba(45,212,191,.25)" }}
                       animate={{
                         scale: isHovered ? 1.15 : 1,
                       }}
@@ -450,6 +473,7 @@ export default function Galaxy() {
                       </div>
                     </motion.div>
                   </div>
+                  </Link>
                 </motion.div>
               );
             })}
