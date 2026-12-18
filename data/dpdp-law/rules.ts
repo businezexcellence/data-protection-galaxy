@@ -102,7 +102,38 @@ ${table(
       "(6) The Board may call for information from a Consent Manager.",
     ],
     meaning: `
-<p>Consent Managers are registered platforms that let people give, review and withdraw consent across many Data Fiduciaries in one place. Rule 4 is the first DPDP Rule to start after the Board itself — in November 2026.</p>`,
+<p>Consent Managers are registered platforms that let people give, review and withdraw consent across many Data Fiduciaries in one place. Rule 4 is the first DPDP Rule to start after the Board itself — in November 2026.</p>
+<h3>Where Rule 4 fits in the Act</h3>
+<p>Section 6(7) of the Act lets a Data Principal give, manage, review or withdraw consent through a Consent Manager. Section 6(8) makes the Consent Manager accountable to the Data Principal and requires it to act on her behalf, and section 6(9) says every Consent Manager must be registered with the Board. Rule 4 and the First Schedule supply the detail: who may register, what the Board checks, and the duties that continue after registration.</p>
+<h3>How registration works, step by step</h3>
+<ol>
+<li><strong>Check eligibility.</strong> The applicant tests itself against the nine conditions in Part A of the First Schedule, including incorporation in India and a net worth of at least ₹2 crore.</li>
+<li><strong>Apply to the Board.</strong> The application carries the particulars, information and documents the Board publishes on its website (Rule 4(1)).</li>
+<li><strong>Board inquiry.</strong> The Board may make inquiries and ask for more information. If satisfied, it registers the applicant and publishes its particulars; if not, it rejects the application and records its reasons (Rule 4(2)).</li>
+<li><strong>Ongoing duties.</strong> Once registered, the Consent Manager must meet every obligation in Part B of the First Schedule (Rule 4(3)).</li>
+<li><strong>Oversight.</strong> The Board may call for information at any time (Rule 4(6)), direct corrective measures after a hearing (Rule 4(4)), and suspend or cancel registration by a reasoned order in the interests of Data Principals (Rule 4(5)).</li>
+</ol>
+<h3>Consent Manager or consent management platform?</h3>
+<p>The two are often confused. A <strong>Consent Manager</strong> is a body registered with the Board that acts for the Data Principal. A <strong>consent management platform (CMP)</strong> is software a Data Fiduciary buys to run its own consent notices, records and withdrawals; it needs no registration and acts for the business, not the individual.</p>
+${table(
+  ["", "Consent Manager (Rule 4)", "Consent management platform (CMP)"],
+  [
+    ["Acts for", "The Data Principal, in a fiduciary capacity", "The Data Fiduciary that buys it"],
+    ["Registration", "Must be registered with the Data Protection Board", "None required"],
+    ["Who can run it", "A company incorporated in India meeting Part A (net worth of at least ₹2 crore and more)", "Any vendor, Indian or foreign"],
+    ["Can read the data?", "No — it must not be able to read the personal data it carries", "Usually holds consent records and identifiers for its client"],
+    ["Records", "Consents, notices and sharing kept for at least 7 years", "As long as the Data Fiduciary's own policy and Rule 8 require"],
+  ],
+  "Consent Manager vs consent management platform"
+)}
+<h3>What a Data Fiduciary should do now</h3>
+<ul>
+<li>Make sure your consent and withdrawal flows can accept a consent given or withdrawn through a registered Consent Manager, not only through your own website or app.</li>
+<li>Keep the same purpose-wise notice and consent records whichever route the consent arrives by.</li>
+<li>If you buy a CMP, do not describe it as a \"Consent Manager\" unless the vendor is registered with the Board.</li>
+<li>Watch the Board's website for the list of registered Consent Managers and the application particulars it publishes.</li>
+</ul>
+${callout("info", "Penalty exposure", "<p>The Board can act on a complaint that a Consent Manager has breached its obligations, or on an intimation that it has breached a condition of its registration (section 27(1)(c) and (d) of the Act). Clause (d), on breaches of registration conditions, started with Rule 4 on 13 November 2026; clause (c), on complaints, starts on 13 May 2027. A breach of the Act or Rules not listed elsewhere in the Schedule falls under item 7: up to ₹50 crore.</p>")}`,
     schedule: table(
       ["First Schedule", "Key requirements"],
       [
@@ -114,10 +145,18 @@ ${table(
     links: [
       { href: "/dpdpa-act/section-6", label: "Section 6: consent and Consent Managers" },
       { href: "/resources/case-studies/consent-management-ecommerce", label: "Case study: consent management in e-commerce" },
+      { href: "/insight/consent-managers-india", label: "Consent Managers in India: how they work" },
+      { href: "/insight/consent-management-platform-dpdp", label: "Choosing a consent management platform under the DPDP Act" },
+      { href: "/dpdp-rules/rule-3", label: "Rule 3: notice to the Data Principal" },
     ],
     faqs: [
       { q: "Who can become a Consent Manager in India?", a: "A company incorporated in India with a net worth of at least ₹2 crore and the other conditions in Part A of the First Schedule, once registered by the Data Protection Board under Rule 4." },
       { q: "How long must a Consent Manager keep records?", a: "At least seven years, under Part B of the First Schedule to the DPDP Rules." },
+      { q: "When does Rule 4 come into force?", a: "On 13 November 2026, one year after the DPDP Rules were notified on 13 November 2025." },
+      { q: "Is a Consent Manager the same as a consent management platform (CMP)?", a: "No. A Consent Manager is registered with the Data Protection Board and acts for the Data Principal. A CMP is software a business uses to manage its own consents; it needs no registration." },
+      { q: "Must every business use a Consent Manager?", a: "No. Using a Consent Manager is an option for the Data Principal under section 6(7). A Data Fiduciary still needs its own notice and consent process, and should be able to honour consents given or withdrawn through a registered Consent Manager." },
+      { q: "Can a Consent Manager see the personal data it handles?", a: "No. Part B of the First Schedule requires the platform to be built so that the Consent Manager cannot read the contents of the personal data shared through it." },
+      { q: "Can the Board cancel a Consent Manager's registration?", a: "Yes. Under Rule 4(5) the Board may, after giving an opportunity of being heard and by a reasoned order, suspend or cancel the registration in the interests of Data Principals, and give directions to protect them." },
     ],
   },
   {

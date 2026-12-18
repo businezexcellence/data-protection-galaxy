@@ -93,5 +93,5 @@ ${checklist([
   <li>Contract for security, fast breach notice, hosting and a tested full export at exit.</li>
   <li>Make the CMP the single source of truth and default to "no consent" when in doubt.</li>
 </ul>
-<p>Related: <a href="/insight/consent-managers-india">Consent Managers in India</a>, <a href="/insight/cookie-consent-dpdp-act">cookie consent</a>, <a href="/insight/marketing-consent-dpdp-act">marketing consent</a>, <a href="/dpdpa-act/section-6">Section 6 — consent</a>, <a href="/dpdp-rules/rule-3">Rule 3 — notice</a> and our free <a href="/consent-notice">consent notice builder</a>.</p>
+<p>Related: <a href="/insight/consent-managers-india">Consent Managers in India</a>, <a href="/insight/cookie-consent-dpdp-act">cookie consent</a>, <a href="/insight/marketing-consent-dpdp-act">marketing consent</a>, <a href="/dpdpa-act/section-6">Section 6 — consent</a>, <a href="/dpdp-rules/rule-3">Rule 3 — notice</a>, <a href="/dpdp-rules/rule-4">Rule 4 — Consent Manager registration</a> and our free <a href="/consent-notice">consent notice builder</a>.</p>
 `;

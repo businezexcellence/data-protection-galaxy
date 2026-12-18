@@ -289,7 +289,33 @@ ${table(
 <p><strong>Clause (a) — voluntary provision.</strong> If a person gives data for a specific purpose and does not object, it can be used for that purpose. The Act's own illustration: a buyer who gives her phone number to a pharmacy to receive a payment receipt can be sent the receipt. The clause does not stretch to new purposes such as marketing.</p>
 <p><strong>Clause (i) — employment.</strong> Employers can process employee data for employment and to protect themselves from loss or liability — payroll, attendance, security monitoring, protecting trade secrets, and benefits an employee asks for. It does not cover every use: processing unrelated to employment still needs consent.</p>
 <p>Clauses (b) to (h) mostly serve the State, courts and emergencies. For clause (b), Rule 5 and the Second Schedule set standards the State must follow.</p>
-<p>Processing under section 7 is still subject to the Data Fiduciary's general duties in section 8, such as security, accuracy and erasure. Data processed under clause (a) also attracts the rights to access, correction and erasure (sections 11 and 12).</p>`,
+<p>Processing under section 7 is still subject to the Data Fiduciary's general duties in section 8, such as security, accuracy and erasure. Data processed under clause (a) also attracts the rights to access, correction and erasure (sections 11 and 12).</p>
+<h3>All nine legitimate uses at a glance</h3>
+${table(
+  ["Clause", "When it applies", "Typical example", "Who relies on it"],
+  [
+    ["7(a)", "Data given voluntarily for a specified purpose, and the person has not objected", "A phone number given to get a payment receipt is used to send that receipt", "Any business"],
+    ["7(b)", "A State subsidy, benefit, service, certificate, licence or permit, where the person consented to it earlier or the data is in a notified State database", "A department uses a ration-card database to deliver a scheme benefit", "Government and its instrumentalities"],
+    ["7(c)", "A State function under law, or sovereignty, integrity or security of the State", "A regulator processes data to carry out its statutory functions", "Government and its instrumentalities"],
+    ["7(d)", "A legal duty to disclose information to the State", "A bank shares information it is required by law to report", "Any business with a disclosure duty"],
+    ["7(e)", "Complying with a judgment, decree or order", "A company produces records under a court order", "Any business"],
+    ["7(f)", "A medical emergency threatening someone's life or immediate health", "A hotel shares a guest's details with an ambulance service", "Any business"],
+    ["7(g)", "Treatment or health services during an epidemic or other threat to public health", "A hospital processes patient data during an outbreak", "Health providers"],
+    ["7(h)", "Safety, help or services during a disaster or breakdown of public order", "A company locates staff during a flood", "Any business"],
+    ["7(i)", "Employment, or protecting the employer from loss or liability", "Payroll, attendance, protecting trade secrets, benefits an employee asks for", "Every employer"],
+  ],
+  "Section 7 legitimate uses (plain-English summary)"
+)}
+<h3>Section 7 or consent? A quick test</h3>
+<ol>
+<li>Write down the exact purpose of the processing.</li>
+<li>Check whether it fits one of the nine clauses above, read narrowly. If it does not fit clearly, it needs consent under section 6.</li>
+<li>For clause (a), confirm the person gave the data for that very purpose and has not said she does not want it used.</li>
+<li>Record the clause you rely on in your data inventory, so you can show it later.</li>
+<li>Apply the section 8 duties anyway: security safeguards, accuracy, erasure when the purpose is served, and breach reporting.</li>
+</ol>
+${callout("warn", "Common mistakes", "<ul><li><strong>Assuming a \"legitimate interests\" ground exists.</strong> It does not; the list in section 7 is closed.</li><li><strong>Using clause (a) for new purposes.</strong> A number given for delivery updates cannot be used for marketing without consent.</li><li><strong>Treating clause (i) as covering everything about employees.</strong> Uses that have nothing to do with employment still need consent.</li><li><strong>Forgetting the section 8 duties.</strong> Section 7 removes the need for consent, not the duty to protect and erase data.</li></ul>")}
+<p>Section 7 comes into force on 13 May 2027, together with the other duties of Data Fiduciaries.</p>`,
     rules: [5],
     related: [4, 6, 8, 11, 12],
     penalty: "Processing outside section 4 and 7 can attract up to ₹50 crore (Schedule, item 7).",
@@ -297,11 +323,19 @@ ${table(
     links: [
       { href: "/lawful-processing", label: "Consent and lawful processing" },
       { href: "/insight/sector-specific-data-protection", label: "Sector rules: employment, fintech, health" },
+      { href: "/insight/employee-data-dpdp-act", label: "Employee data under the DPDP Act" },
+      { href: "/dpdpa-act/section-6", label: "Section 6: consent" },
+      { href: "/dpdp-rules/rule-5", label: "Rule 5: State processing under section 7(b)" },
     ],
     faqs: [
       { q: "Can employers process employee data without consent under the DPDP Act?", a: "Yes, for purposes of employment or to protect the employer from loss or liability, such as preventing corporate espionage or protecting trade secrets, and for benefits the employee asks for (section 7(i)). Unrelated uses still need consent." },
       { q: "What is the 'voluntarily provided' legitimate use?", a: "Under section 7(a), if a person voluntarily gives personal data for a specified purpose and has not objected, the Data Fiduciary may use it for that purpose — for example sending a receipt to the phone number given for it." },
       { q: "Can personal data be used in a medical emergency without consent?", a: "Yes. Section 7(f) allows processing to respond to a medical emergency involving a threat to life or immediate health of the person or anyone else." },
+      { q: "Is there a legitimate interests ground in the DPDP Act?", a: "No. Unlike Article 6(1)(f) of the GDPR, the DPDP Act has no general legitimate-interests basis. Processing without consent is allowed only in the situations listed in section 7." },
+      { q: "Do we need to give a notice when we rely on section 7?", a: "The section 5 notice is tied to a request for consent, so it is not required for processing under section 7. Telling people what you do with their data is still good practice and helps when they ask for access or erasure." },
+      { q: "Can a business use section 7 for marketing?", a: "No. Marketing is not one of the legitimate uses. Data given for one purpose under section 7(a), such as a receipt or delivery, cannot be used for marketing without consent." },
+      { q: "Can a person stop processing under section 7(a)?", a: "Yes. Clause (a) applies only while the person has not indicated that she does not consent to the use. Once she objects, that use must stop unless another ground applies." },
+      { q: "When does section 7 come into force?", a: "On 13 May 2027, eighteen months after the DPDP Rules were notified on 13 November 2025." },
     ],
   },
   {
