@@ -82,7 +82,7 @@ export default async function AuthorLayout({
         "@type": "Person",
         "@id": authorId(SHILPI),
         name: "Shilpi Kulshrestha",
-        jobTitle: "Founder & Corporate Law Expert",
+        jobTitle: "Founder Partner, Corporate Lawyer and Company Secretary",
         worksFor: {
           "@type": "Organization",
           name: "Businezexcellence StartX LLP",
@@ -105,7 +105,10 @@ export default async function AuthorLayout({
           credentialCategory: /cs|llb/i.test(name) ? "degree" : "certification",
           name,
         })),
-        sameAs: ["https://www.linkedin.com/company/businezexcellence-com/"],
+        ...(author.education?.length
+          ? { alumniOf: author.education.map((e) => ({ "@type": "EducationalOrganization", name: e.institution })) }
+          : {}),
+        sameAs: [author.linkedin, "https://www.linkedin.com/company/businezexcellence-com/"].filter(Boolean),
       }
     : {
         "@context": "https://schema.org",
@@ -129,6 +132,9 @@ export default async function AuthorLayout({
                 name,
               })),
             }
+          : {}),
+        ...(author.education?.length
+          ? { alumniOf: author.education.map((e) => ({ "@type": "EducationalOrganization", name: e.institution })) }
           : {}),
         ...(author.linkedin ? { sameAs: [author.linkedin] } : {}),
       };

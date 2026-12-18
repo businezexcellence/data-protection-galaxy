@@ -109,17 +109,25 @@ export default async function AuthorPage({
 
               {/* Credentials / topics */}
               <div className="flex flex-wrap gap-2 mb-4">
-                {(author.credentials.length ? author.credentials : author.knowsAbout ?? []).map((cred, i) => (
+                {author.credentials.map((cred, i) => (
                   <span
-                    key={i}
-                    className="text-xs px-2 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300"
+                    key={`c${i}`}
+                    className="text-xs px-2 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-100"
                   >
                     {cred}
                   </span>
                 ))}
+                {(author.knowsAbout ?? []).map((topic, i) => (
+                  <span
+                    key={`k${i}`}
+                    className="text-xs px-2 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300"
+                  >
+                    {topic}
+                  </span>
+                ))}
               </div>
 
-              {author.linkedin && !isFounder && (
+              {author.linkedin && (
                 <a
                   href={author.linkedin}
                   target="_blank"
@@ -141,6 +149,45 @@ export default async function AuthorPage({
             {author.bio}
           </p>
         </section>
+
+        {/* ===== EXPERIENCE (E-E-A-T) ===== */}
+        {author.experience && author.experience.length > 0 && (
+          <section className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 mb-8">
+            <h2 className="text-2xl font-bold text-white mb-5 flex items-center gap-2">
+              <Briefcase className="w-6 h-6 text-cyan-400" />
+              Experience
+            </h2>
+            <ol className="relative space-y-5 border-l border-white/15 pl-6">
+              {author.experience.map((job, i) => (
+                <li key={i} className="relative">
+                  <span aria-hidden="true" className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-cyan-400 bg-[#04120f]" />
+                  <p className="font-semibold text-white">{job.title}</p>
+                  <p className="text-sm text-gray-300">{job.org}</p>
+                  <p className="text-xs text-gray-400 mt-0.5">{job.period}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {/* ===== EDUCATION & QUALIFICATIONS (E-E-A-T) ===== */}
+        {author.education && author.education.length > 0 && (
+          <section className="bg-white/5 border border-white/10 rounded-2xl p-6 md:p-8 mb-8">
+            <h2 className="text-2xl font-bold text-white mb-5 flex items-center gap-2">
+              <Award className="w-6 h-6 text-cyan-400" />
+              Education &amp; Qualifications
+            </h2>
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {author.education.map((ed, i) => (
+                <li key={i} className="rounded-xl border border-white/10 bg-black/20 p-4">
+                  <p className="font-semibold text-white">{ed.name}</p>
+                  <p className="text-sm text-gray-300">{ed.institution}</p>
+                  {ed.period && <p className="text-xs text-gray-400 mt-0.5">{ed.period}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
 
                 {/* ===== PUBLICATIONS (E-E-A-T) ===== */}
