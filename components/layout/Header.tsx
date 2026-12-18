@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useRef, useEffect } from "react";
 import { Menu, X, ChevronDown, ChevronRight, Info, Phone, Mail } from "lucide-react";
 import { ConsultantModal } from "./ConsultantModal";
+import LanguageSwitcher from "./LanguageSwitcher";
 import Image from "next/image";
 
 // ===== SOCIAL ICONS (SVG) =====
@@ -122,9 +123,11 @@ export const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* ===== CONTACT BAR ===== */}
-      <div className="relative z-10 bg-[#062421]/80 border-b border-white/5 py-1 px-4">
+      <div className="relative z-30 bg-[#062421]/80 border-b border-white/5 py-1 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-end gap-3 md:gap-5">
-          
+          {/* language menu (machine translation) */}
+          <LanguageSwitcher className="mr-auto md:mr-0" />
+
           <div className="flex items-center gap-3">
             <a href="https://wa.me/918800138008" target="_blank" rel="noopener noreferrer" className="text-white/70 hover:text-white transition-colors hover:scale-110 transform" aria-label="WhatsApp">
               <WhatsAppIcon />
@@ -171,7 +174,7 @@ export const Header = () => {
                     <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-white/30 to-transparent pointer-events-none" />
                   </div>
                 </div>
-                <span className="text-sm md:text-base font-bold uppercase tracking-wide text-white leading-none pl-8">
+                <span translate="no" className="notranslate text-sm md:text-base font-bold uppercase tracking-wide text-white leading-none pl-8">
                   Legal Galaxy
                 </span>
                 <span className="text-[9px] md:text-[10px] text-white tracking-wide mt-0.5 font-medium pl-8">

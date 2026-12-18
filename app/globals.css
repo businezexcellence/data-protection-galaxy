@@ -760,3 +760,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .lg-sun-spin, .lg-sun-pulse, .lg-float, .lg-float-slow, .lg-float-fast { animation: none; }
 }
+
+/* ===== Language menu (Google Translate): hide Google's own bar, pop-ups and highlights ===== */
+.lg-gt-host { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate, #goog-gt-tt, .goog-te-balloon-frame,
+.goog-tooltip, .goog-te-spinner-pos, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-yAWNEb-L7lbkb { display: none !important; }
+html, body { top: 0 !important; }
+.goog-text-highlight, font[style] { background: none !important; box-shadow: none !important; }
