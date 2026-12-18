@@ -1,3 +1,4 @@
+import { AUTHOR_PHOTOS } from './author-photos';
 // data/authors.ts
 
 export interface Author {
@@ -25,7 +26,7 @@ export const authors: Record<string, Author> = {
     name: 'Shilpi Kulshrestha',
     role: 'Founder Partner, BusinezExcellence StartX LLP — Corporate Lawyer & Company Secretary',
     bio: 'Shilpi is a corporate lawyer with over a decade of experience in data protection, company law, and regulatory compliance. She has advised 50+ startups and enterprises on DPDPA readiness, privacy governance, and AI compliance. She is a Company Secretary and holds an LLB degree, and writes regularly on India\'s evolving data protection landscape. She founded BusinezExcellence StartX LLP in 2021, where she advises founders, CXOs and in-house teams on AI governance, SaaS contracts, data protection, cross-border structuring and FEMA, and regulatory work for fintech and manufacturing. Before that she was Senior Manager – Legal and Company Secretary at VWO, Legal Counsel and Company Secretary (India) at Thales Digital Identity and Security (formerly Gemalto), and handled legal and corporate affairs as Company Secretary at Systemair. She mentors early-stage founders with the Stanford Seed Spark programme and the WEneurs Forum.',
-    image: '/images/profileoffounder.jpeg',
+    image: AUTHOR_PHOTOS['shilpi-kulshrestha'] ?? '/images/profileoffounder.jpeg',
     credentials: ['Company Secretary (CS) — Associate Member, ICSI', 'LLB — University of Delhi', 'M.Com', 'DPDPA Specialist'],
     knowsAbout: ['DPDP Act compliance', 'AI governance', 'SaaS contracts', 'Data protection', 'Cross-border structuring and FEMA', 'Corporate law', 'Startup legal'],
     linkedin: 'https://www.linkedin.com/in/shilpikulshrestha/',
@@ -63,7 +64,7 @@ export const authors: Record<string, Author> = {
     name: 'Rojalin Panda',
     role: 'Executive, Legal and Corporate Affairs — BusinezExcellence StartX LLP',
     bio: 'Rojalin Panda writes for Legal Galaxy on putting the Digital Personal Data Protection Act, 2023 into practice. Articles by Rojalin cover DPDP compliance programmes for businesses and for startups and small businesses, the rights of Data Principals and how Data Fiduciaries should handle them, records of processing, grievance redressal roles, and consent for SMS, WhatsApp and email marketing. She trained as a Company Secretary with the Institute of Company Secretaries of India and did her CS training at A. K. Nair & Co, working on annual filings for private companies, drafting agreements and minutes, and company incorporations, before moving into legal and corporate affairs.',
-    image: '',
+    image: AUTHOR_PHOTOS['rojalin-panda'] ?? '',
     credentials: ['Semi-qualified Company Secretary (ICSI)', 'B.Com (Accounting and Finance) — University of Delhi'],
     knowsAbout: ['DPDP Act compliance', 'Data Principal rights', 'Grievance redressal', 'Records of processing', 'Marketing consent'],
     linkedin: 'https://www.linkedin.com/in/rojalin-panda-423bb9134/',
@@ -82,7 +83,7 @@ export const authors: Record<string, Author> = {
     name: 'Vaibhav Pasrija',
     role: 'Partner, BusinezExcellence StartX LLP — Company Secretary & Corporate Lawyer',
     bio: 'Vaibhav Pasrija writes for Legal Galaxy on governance and the wider legal framework around the Digital Personal Data Protection Act, 2023. Articles by Vaibhav cover director liability and board responsibilities, Data Protection Officer services, Consent Managers, data processing agreements, employee data, the move from the IT Act SPDI Rules to the DPDP Act, and global data protection laws compared. A Company Secretary and corporate lawyer, he is a Partner at BusinezExcellence StartX LLP and works across corporate, labour, environment and technology laws. He has handled legal and secretarial work at MsCorpres Automation, where he is an Assistant Manager, and earlier at Infocom (India).',
-    image: '',
+    image: AUTHOR_PHOTOS['vaibhav-pasrija'] ?? '',
     credentials: ['Company Secretary (ICSI)', 'B.Com'],
     knowsAbout: ['DPDP Act governance', 'Director liability', 'Data Protection Officers', 'Consent Managers', 'Data processing agreements', 'Global data protection laws'],
     linkedin: 'https://www.linkedin.com/in/vaibhav-pasrija/',
