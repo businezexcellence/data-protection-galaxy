@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import GalaxyJourney from "@/components/galaxy/GalaxyJourney";
+import SaturnHero from "@/components/galaxy/SaturnHero";
 
 // ===== PLANET DATA (same) =====
 const planets = [
@@ -185,6 +186,16 @@ export default function Galaxy() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const topicsRef = useRef<HTMLElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+
+  // pause the hero's animations while it is scrolled out of view
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute("data-offscreen", !e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const filteredPlanets = planets.filter(planet => {
     const matchesSearch = planet.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -214,26 +225,15 @@ export default function Galaxy() {
           Left: heading, intro and actions, then a numbered index of the 8 topics.
           Right: a large HD planet (our own render) with its aura, drifting slowly.
           No background of its own, so it blends with the rest of the site. */}
-      <section className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-24 md:block md:pt-32">
+      <section ref={heroRef} className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-24 md:block md:pt-32">
         {/* the planet */}
         <div className="pointer-events-none absolute -right-[22vw] top-[6svh] -z-10 w-[78vw] opacity-45 md:-right-[4vw] md:top-1/2 md:w-[min(62vw,980px)] md:-translate-y-1/2 md:opacity-95">
           <div className="lg-drift">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/planets/big/saturn.webp"
-              srcSet="/images/planets/big/saturn-520.webp 520w, /images/planets/big/saturn.webp 900w"
-              sizes="(min-width: 768px) 56vw, 78vw"
-              alt=""
-              width={900}
-              height={900}
-              fetchPriority="high"
-              decoding="async"
-              className="h-auto w-full"
-            />
+            <SaturnHero className="w-full" />
           </div>
         </div>
         {/* soft shade on the text side so the heading always reads well */}
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#020a09]/70 via-[#020a09]/25 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(60% 55% at 22% 48%, rgba(2,10,9,.55), transparent 75%)" }} />
 
         <div className="relative z-20 mx-auto w-full max-w-7xl px-5 md:px-8">
           <motion.div

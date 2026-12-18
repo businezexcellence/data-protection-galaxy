@@ -36,7 +36,6 @@ const smooth = (x: number) => {
 export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
   const N = stops.length;
   const sectionRef = useRef<HTMLElement>(null);
-  const posterRef = useRef<HTMLDivElement>(null);
   const starRefs = useRef<(HTMLDivElement | null)[]>([]);
   const planetRefs = useRef<(HTMLDivElement | null)[]>([]);
   const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
@@ -71,11 +70,6 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
       const INTRO = 0.7;
       const s = p * (N - 1 + INTRO + 0.6) - INTRO;
 
-      // the star system from the hero: we fly into it, it grows and fades
-      const k = smooth((s + INTRO) / INTRO);
-      if (posterRef.current) {
-        posterRef.current.style.transform = `scale(${(1 + k * 0.7).toFixed(3)})`;
-      }
       // two star layers zooming toward the camera, crossfading: endless flight
       starRefs.current.forEach((el, j) => {
         if (!el) return;
@@ -145,7 +139,7 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
         lastCounter = cur;
         counterRef.current.textContent = `${String(cur + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
       }
-      if (barRef.current) barRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
+      if (barRef.current) barRef.current.style.transform = `scaleY(${p.toFixed(4)})`;
     };
 
     const onScroll = () => {
@@ -207,12 +201,8 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
       style={{ height: `${Math.round((N + 1.3) * 75)}svh` }}
     >
       <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {/* the site's own space background (same picture and shade as the fixed page
-            background, so the journey starts seamlessly), which we fly into */}
-        <div ref={posterRef} className="absolute inset-0 overflow-hidden will-change-transform" style={{ transformOrigin: "50% 50%" }}>
-          <div className="site-bg__photo absolute inset-0" />
-          <div className="site-bg__shade absolute inset-0" />
-        </div>
+        {/* No background of its own: the page's single fixed space photo shows through,
+            so there is no join with the sections above and below. */}
         {/* stars rushing toward the camera */}
         {["/images/galaxy/stars-a.webp", "/images/galaxy/stars-b.webp"].map((src, j) => (
           <div
@@ -224,7 +214,6 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
             style={{ backgroundImage: `url(${src})`, backgroundSize: j ? "380px" : "512px" }}
           />
         ))}
-        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 45%, rgba(2,10,9,.4) 100%)" }} />
 
         {/* the topic planets */}
         {stops.map((st, i) => (
@@ -296,8 +285,8 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
             01 / {String(N).padStart(2, "0")}
           </span>
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/10">
-          <div ref={barRef} className="h-full origin-left bg-gradient-to-r from-cyan-300 to-emerald-300" style={{ transform: "scaleX(0)" }} />
+        <div className="pointer-events-none absolute right-5 top-1/2 h-40 w-px -translate-y-1/2 bg-white/15 md:right-8">
+          <div ref={barRef} className="h-full w-full origin-top bg-gradient-to-b from-cyan-300 to-emerald-300" style={{ transform: "scaleY(0)" }} />
         </div>
         <div ref={hintRef} />
       </div>

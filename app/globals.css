@@ -725,3 +725,23 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .lg-drift, .lg-scrollcue::after { animation: none; }
 }
+.lg-aura { animation: lg-aura 5s ease-in-out infinite; will-change: transform, opacity; }
+@keyframes lg-aura {
+  0%, 100% { opacity: .65; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) { .lg-aura { animation: none; } }
+[data-offscreen] .lg-drift, [data-offscreen] .lg-aura, [data-offscreen] .lg-scrollcue::after { animation-play-state: paused; }
+/* Saturn hero: ring grains and sparks only rotate / fade (graphics card work) */
+.lg-spin-fast { animation: lg-spin 38s linear infinite; }
+.lg-spin-slow { animation: lg-spin 64s linear infinite, lg-twinkle 3.2s ease-in-out infinite; }
+.lg-spin-sparks { animation: lg-spin 90s linear infinite; }
+.lg-spin-sparks-rev { animation: lg-spin 120s linear infinite reverse, lg-twinkle 4.5s ease-in-out infinite; }
+@keyframes lg-spin { to { transform: rotate(360deg); } }
+@keyframes lg-twinkle { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+[data-offscreen] .lg-spin-fast, [data-offscreen] .lg-spin-slow, [data-offscreen] .lg-spin-sparks, [data-offscreen] .lg-spin-sparks-rev { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .lg-spin-fast, .lg-spin-slow, .lg-spin-sparks, .lg-spin-sparks-rev { animation: none; }
+}
+/* off screen: the browser can skip drawing the hero planet layers entirely */
+[data-offscreen] .lg-drift { visibility: hidden; }
