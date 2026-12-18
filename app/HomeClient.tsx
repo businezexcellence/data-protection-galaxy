@@ -265,7 +265,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
           {/* ===== SECTION 1: HERO (text + AI head with live particles) ===== */}
           <header className="relative mb-10 w-full">
           <motion.div
-            initial={{ opacity: 0, y: -30 }}
+            initial={{ y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 lg:grid-cols-[1.15fr_1fr] items-center gap-4 lg:gap-6 pt-2 md:pt-6 text-center lg:text-left"

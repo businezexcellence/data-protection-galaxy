@@ -187,7 +187,7 @@ export default function ContactPage() {
       <section className="relative mx-auto max-w-7xl px-5 pb-16 pt-[140px] sm:px-8 lg:px-10 lg:pb-24 lg:pt-[160px]">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           
-          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="relative z-10">
+          <motion.div initial={{ x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} className="relative z-10">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#46D09B]/30 bg-[#46D09B]/10 px-4 py-1.5 text-sm font-medium text-[#46D09B] backdrop-blur-md">
               <Sparkles size={16} />
               Let's talk about your compliance goals

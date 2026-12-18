@@ -192,7 +192,7 @@ export default function GuideClient({ guide, relatedGuides, courseLessons = [] }
 
         {/* ===== HERO ===== */}
         <motion.header
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="max-w-[860px]"

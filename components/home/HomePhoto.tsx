@@ -17,6 +17,8 @@ interface Props {
   linked?: boolean;
   /** Hide the credit line */
   hideCredit?: boolean;
+  /** How wide the photo shows on screen, for the browser to pick a file size */
+  sizes?: string;
 }
 
 export default function HomePhoto({
@@ -26,12 +28,17 @@ export default function HomePhoto({
   priority = false,
   linked = true,
   hideCredit = false,
+  sizes = "(min-width: 1024px) 40vw, 100vw",
 }: Props) {
+  // offer a few file sizes so phones and small cards download less
+  const widths = [400, 700, 1000, 1400].filter((w) => w <= Math.max(width, 400) * 1.5);
   return (
     <figure className={`relative overflow-hidden bg-white/5 ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={homePhotoSrc(photo, width)}
+        srcSet={widths.map((w) => `${homePhotoSrc(photo, w)} ${w}w`).join(", ")}
+        sizes={sizes}
         alt={photo.alt}
         loading={priority ? "eager" : "lazy"}
         decoding="async"

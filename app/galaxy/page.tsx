@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { 
   ArrowLeft, Users, Shield, Database, Building, 
   AlertTriangle, Globe, BookOpen, FileText, 
@@ -10,6 +10,9 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import GalaxyOrbit from "@/components/galaxy/GalaxyOrbit";
+import GalaxySpiral, { GalaxyDisk } from "@/components/galaxy/GalaxySpiral";
+import Planet, { type PlanetKind } from "@/components/galaxy/Planet";
+import WarpOverlay, { warpOnClick } from "@/components/galaxy/WarpTravel";
 
 // ===== PLANET DATA (same) =====
 const planets = [
@@ -151,6 +154,18 @@ const planets = [
   },
 ];
 
+// ===== EACH TOPIC'S CELESTIAL BODY =====
+const PLANET_KIND: Record<string, PlanetKind> = {
+  rights: "earth",
+  obligations: "jupiter",
+  "lawful-processing": "verdant",
+  board: "saturn",
+  penalties: "lava",
+  "cross-border": "neptune",
+  resources: "amethyst",
+  provisions: "star",
+};
+
 // ===== CATEGORIES =====
 const categories = [
   "All",
@@ -169,32 +184,21 @@ export default function Galaxy() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
-  const [stars, setStars] = useState<React.ReactNode[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
+  const topicsRef = useRef<HTMLElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
 
-  // ===== GENERATE STARS ON CLIENT SIDE ONLY =====
-  useEffect(() => {
-    const starElements = [];
-    for (let i = 0; i < 50; i++) {
-      const top = Math.random() * 100;
-      const left = Math.random() * 100;
-      const delay = Math.random() * 5;
-      const opacity = Math.random() * 0.5 + 0.1;
-      starElements.push(
-        <div
-          key={i}
-          className="absolute w-0.5 h-0.5 bg-white rounded-full animate-twinkle"
-          style={{
-            top: `${top}%`,
-            left: `${left}%`,
-            animationDelay: `${delay}s`,
-            opacity: opacity,
-          }}
-        />
-      );
-    }
-    setStars(starElements);
-  }, []);
+  // depth: the galaxy and its planets drift a little against the stars as the mouse moves
+  const onHeroMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === "touch" || !parallaxRef.current) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    parallaxRef.current.style.transform = `translate3d(${(-x * 22).toFixed(1)}px, ${(-y * 14).toFixed(1)}px, 0)`;
+  };
+  const onHeroLeave = () => {
+    if (parallaxRef.current) parallaxRef.current.style.transform = "";
+  };
 
   const filteredPlanets = planets.filter(planet => {
     const matchesSearch = planet.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -207,6 +211,7 @@ export default function Galaxy() {
   });
 
   const uniqueCategories = ["All", ...new Set(planets.map(p => p.category))];
+  const orbitPlanets = useMemo(() => planets.map(({ id, name, path, icon }) => ({ id, name, path, icon, kind: PLANET_KIND[id] })), []);
 
   // when the category changes, bring the results into view (not on first load, not while typing)
   const firstRender = useRef(true);
@@ -215,95 +220,97 @@ export default function Galaxy() {
       firstRender.current = false;
       return;
     }
-    containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    topicsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [selectedCategory]);
 
   return (
-    <main className="min-h-screen text-white px-4 relative overflow-hidden pt-28 md:pt-32 pb-16">
-      {/* ===== BACKGROUND IMAGE (HOME PAGE Jaisi) ===== */}
-      <div className="absolute inset-0 -z-10">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: "url('/images/home1.webp')",
-          }}
-        >
-          {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
-        </div>
-        
-        {/* Nebula Glows */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-2000" />
-        
-        {/* Stars */}
-        {stars}
-      </div>
+    <main className="min-h-screen text-white relative overflow-hidden pb-16">
+      {/* ===== HERO: rotating galaxy with the topic planets ===== */}
+      <WarpOverlay />
+      <section
+        className="relative isolate px-4 pt-28 md:pt-32 pb-6 min-h-[92vh] flex flex-col"
+        onPointerMove={onHeroMove}
+        onPointerLeave={onHeroLeave}
+      >
+        <GalaxySpiral className="-z-10" />
 
-      {/* ===== CONTENT ===== */}
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: -50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-center mb-12"
-        >
-          <motion.div
-            animate={{ scale: [1, 1.02, 1] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-block"
+        <div className="max-w-7xl mx-auto w-full relative z-10">
+          {/* Header */}
+          <motion.div 
+            initial={{ y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="relative z-20 text-center"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-semibold text-blue-400 mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-semibold text-cyan-300 mb-5">
               <Orbit className="w-4 h-4" />
               Galaxy Explorer
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold text-white drop-shadow-2xl mb-4">
+            <h1 className="text-5xl md:text-7xl font-bold text-white drop-shadow-2xl mb-4 tracking-tight">
               Explore the Universe
-              <span className="block mt-2 text-2xl md:text-4xl font-semibold bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">
+              <span className="block mt-2 text-2xl md:text-4xl font-semibold bg-gradient-to-r from-cyan-300 via-emerald-200 to-violet-300 bg-clip-text text-transparent">
                 of DPDP Act 2023 Topics
               </span>
             </h1>
+            <p className="text-gray-200 text-lg max-w-2xl mx-auto drop-shadow-lg">
+              Navigate through the galaxy of data protection — each planet holds essential knowledge
+            </p>
+            <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a
+                href="#topics"
+                className="inline-flex items-center gap-2 px-6 min-h-[46px] rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#032b25] font-semibold shadow-lg shadow-cyan-500/30 hover:brightness-110 transition"
+              >
+                <Satellite className="w-4 h-4" /> Browse all topics
+              </a>
+              <Link
+                href="/scorecard"
+                className="inline-flex items-center gap-2 px-6 min-h-[46px] rounded-full border border-white/25 bg-white/10 backdrop-blur-sm text-white font-medium hover:bg-white/20 transition"
+              >
+                Take the free DPDPA assessment <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
           </motion.div>
-          <p className="text-gray-200 text-lg max-w-2xl mx-auto drop-shadow-lg">
-            Navigate through the galaxy of data protection — each planet holds essential knowledge
-          </p>
-        </motion.div>
 
-        {/* Interactive galaxy: every planet links to its topic */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="-mt-4 mb-10"
-        >
-          <GalaxyOrbit
-            planets={planets.map(({ id, name, path, icon }) => ({ id, name, path, icon }))}
-            className="mx-auto w-full max-w-5xl"
-          />
-          <p className="text-center text-xs text-gray-400 -mt-2">Click a planet to open the topic. Hover over the galaxy to pause it.</p>
-        </motion.div>
+          {/* Interactive galaxy: every planet links to its topic */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, delay: 0.25 }}
+            className="relative z-0 mt-2"
+          >
+            <div ref={parallaxRef} className="transition-transform duration-700 ease-out">
+            <GalaxyOrbit
+              core="glass"
+              background={<GalaxyDisk size="max(115%, 560px)" />}
+              planets={orbitPlanets}
+              className="mx-auto w-full max-w-5xl"
+            />
+            </div>
+            <p className="relative z-20 text-center text-xs text-gray-200 -mt-1 drop-shadow">Click a planet to open the topic. Hover over the galaxy to pause it.</p>
+          </motion.div>
+        </div>
+      </section>
 
+      {/* ===== TOPICS ===== */}
+      <section id="topics" ref={topicsRef} className="relative px-4 scroll-mt-24">
+        <div className="max-w-7xl mx-auto relative z-10">
         {/* Search & Filter */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-col md:flex-row md:flex-wrap gap-4 mb-8"
-        >
+        <div className="sticky top-20 md:top-24 z-30 -mx-2 px-2 py-3 mb-6 rounded-2xl bg-[#03100d]/80 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/30">
+          <div className="flex flex-col md:flex-row md:flex-wrap gap-3">
           <div className="relative md:flex-1 md:min-w-[300px]">
             <input
               type="text"
               placeholder="Search planets..."
+              aria-label="Search topics"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-6 py-3 pl-12 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm text-white placeholder-gray-400 focus:outline-none focus:border-blue-400/50 transition-all"
+              className="w-full px-6 py-3 pl-12 rounded-xl bg-white/10 border border-white/15 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-300/60 transition-all"
             />
             <Search className="absolute left-4 top-3.5 w-5 h-5 text-gray-400" />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
+                aria-label="Clear search"
                 className="absolute right-4 top-3.5 text-gray-400 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
@@ -311,15 +318,16 @@ export default function Galaxy() {
             )}
           </div>
           
-          <div className="hidden md:flex gap-2 flex-wrap">
+          <div className="hidden md:flex gap-2 flex-wrap items-center">
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
+                aria-pressed={selectedCategory === category}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap ${
                   selectedCategory === category
-                    ? 'bg-gradient-to-r from-blue-500 to-cyan-600 text-white shadow-lg shadow-cyan-500/30'
-                    : 'bg-white/10 border border-white/20 backdrop-blur-sm text-gray-300 hover:text-white hover:bg-white/20'
+                    ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#032b25] shadow-lg shadow-cyan-500/30'
+                    : 'bg-white/5 border border-white/15 text-gray-300 hover:text-white hover:bg-white/15'
                 }`}
               >
                 {category}
@@ -329,13 +337,14 @@ export default function Galaxy() {
           
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className="md:hidden flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm text-white"
+            aria-expanded={isFilterOpen}
+            className="md:hidden flex items-center gap-2 px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-white"
           >
             <Filter className="w-5 h-5" />
             Filter
             <span className="text-xs text-gray-400">({selectedCategory})</span>
           </button>
-        </motion.div>
+          </div>
 
         {/* Mobile Filter Dropdown */}
         <AnimatePresence>
@@ -344,9 +353,9 @@ export default function Galaxy() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden mb-4 overflow-hidden"
+              className="md:hidden mt-3 overflow-hidden"
             >
-              <div className="flex flex-wrap gap-2 p-4 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-sm">
+              <div className="flex flex-wrap gap-2">
                 {uniqueCategories.map((category) => (
                   <button
                     key={category}
@@ -356,7 +365,7 @@ export default function Galaxy() {
                     }}
                     className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
                       selectedCategory === category
-                        ? 'bg-gradient-to-r from-blue-500 to-cyan-600 text-white'
+                        ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#032b25]'
                         : 'bg-white/10 border border-white/20 text-gray-300 hover:text-white'
                     }`}
                   >
@@ -367,19 +376,17 @@ export default function Galaxy() {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
 
         {/* Results Count */}
-        <div className="text-sm text-gray-300 mb-6">
+        <div className="text-sm text-gray-300 mb-5" aria-live="polite">
           Showing {filteredPlanets.length} of {planets.length} planets
         </div>
 
-        {/* ===== PLANETS GRID — NO FLOATING ===== */}
+        {/* ===== TOPIC CARDS ===== */}
         <motion.div 
           ref={containerRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ staggerChildren: 0.1, delayChildren: 0.3 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           <AnimatePresence mode="popLayout">
             {filteredPlanets.map((planet, index) => {
@@ -390,68 +397,55 @@ export default function Galaxy() {
                 <motion.div
                   key={planet.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.8, y: 50 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.8, y: 50 }}
-                  transition={{ duration: 0.5, delay: index * 0.05 }}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.45, delay: (index % 3) * 0.06 }}
                   className="group relative"
                   onMouseEnter={() => setHoveredPlanet(planet.id)}
                   onMouseLeave={() => setHoveredPlanet(null)}
                 >
-                  <Link href={planet.path} className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
-                  {/* ===== DIRECT CARD — NO FLOATING WRAPPER ===== */}
-                  <div className={`relative p-6 rounded-2xl bg-white/10 border ${planet.borderColor} backdrop-blur-sm hover:bg-white/20 transition-all duration-500 ${
-                    isHovered ? 'shadow-2xl shadow-cyan-500/20 scale-105' : ''
-                  }`}>
-                    {/* Card Glow */}
-                    <div className={`absolute -inset-1 rounded-2xl bg-gradient-to-br ${planet.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl`} />
-                    
-                    {/* Category Tag */}
-                    <div className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${planet.bgColor} ${planet.borderColor} border mb-3 relative z-10`}>
-                      {planet.category}
+                  <Link
+                    href={planet.path}
+                    onClick={(e) => warpOnClick(e, { path: planet.path, name: planet.name, kind: PLANET_KIND[planet.id] ?? "earth" }, e.currentTarget.querySelector<HTMLElement>("[data-planet]"))}
+                    className="block h-full rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                  >
+                  {/* gradient border that lights up on hover */}
+                  <div className="h-full rounded-3xl p-px bg-gradient-to-br from-white/15 via-white/5 to-white/10 group-hover:from-cyan-300/70 group-hover:via-emerald-300/20 group-hover:to-violet-300/60 transition-colors duration-500">
+                  <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#06151a]/85 backdrop-blur-sm p-6 transition-transform duration-500 group-hover:-translate-y-1">
+                    {/* corner glow */}
+                    <div className={`pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full bg-gradient-to-br ${planet.gradient} blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500`} />
+
+                    <div className="relative z-10 flex items-start justify-between gap-3 mb-5">
+                      {/* The topic's planet, with its own orbit ring and topic icon */}
+                      <div className="relative w-16 h-16">
+                        <div className={`absolute -inset-2 rounded-full border border-white/10 transition-transform duration-700 ${isHovered ? 'rotate-180 scale-110' : ''}`} style={{ borderTopColor: 'rgba(94,234,212,.7)' }} />
+                        <div data-planet className={`transition-transform duration-500 ${isHovered ? 'scale-110' : ''}`}>
+                          <Planet kind={PLANET_KIND[planet.id] ?? "earth"} size="4rem" every={2} />
+                        </div>
+                        <span className={`absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br ${planet.color} ring-2 ring-[#06151a]`}>
+                          <Icon className="w-3.5 h-3.5 text-white" />
+                        </span>
+                      </div>
+                      {/* Category Tag */}
+                      <div className={`px-3 py-1 rounded-full text-xs font-medium ${planet.bgColor} ${planet.borderColor} border`}>
+                        {planet.category}
+                      </div>
                     </div>
                     
-                    {/* Planet Icon */}
-                    <motion.div 
-                      className={`w-14 h-14 rounded-full bg-gradient-to-br ${planet.color} flex items-center justify-center mb-4 shadow-lg shadow-cyan-500/20 relative z-10 overflow-hidden`}
-                      style={{ boxShadow: "inset -6px -6px 12px rgba(0,0,0,.45), inset 4px 4px 10px rgba(255,255,255,.35), 0 0 22px rgba(45,212,191,.25)" }}
-                      animate={{
-                        scale: isHovered ? 1.15 : 1,
-                      }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <Icon className="w-7 h-7 text-white" />
-                    </motion.div>
-                    
                     {/* Title */}
-                    <h3 className={`text-lg font-semibold text-white transition-all duration-300 mb-2 relative z-10 ${
-                      isHovered ? 'bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent' : ''
-                    }`}>
+                    <h3 className="relative z-10 text-xl font-semibold text-white mb-2 group-hover:text-cyan-200 transition-colors duration-300">
                       {planet.name}
                     </h3>
                     
                     {/* Excerpt */}
-                    <p className="text-sm text-gray-300 line-clamp-2 mb-3 relative z-10">
+                    <p className="relative z-10 text-sm text-gray-300 line-clamp-2 mb-4">
                       {planet.excerpt}
                     </p>
-                    
-                    {/* Author & Date */}
-                    <div className="flex items-center justify-between text-xs text-gray-300 relative z-10">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {planet.date}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        {planet.readTime}
-                      </span>
-                    </div>
-                    <div className="text-xs text-gray-300 mt-1 relative z-10">
-                      By {planet.author}
-                    </div>
-                    
+
                     {/* Tags */}
-                    <div className="flex gap-2 mt-3 flex-wrap relative z-10">
+                    <div className="relative z-10 flex gap-2 mb-4 flex-wrap">
                       {planet.tags.map((tag) => (
                         <span 
                           key={tag}
@@ -462,16 +456,27 @@ export default function Galaxy() {
                       ))}
                     </div>
                     
-                    {/* Explore Badge */}
-                    <motion.div 
-                      className={`absolute bottom-4 right-4 transition-all duration-500 z-20 ${
-                        isHovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
-                      }`}
-                    >
-                      <div className="px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-500 to-cyan-600 text-white text-xs font-medium flex items-center gap-1">
-                        Explore <ChevronRight className="w-3 h-3" />
+                    {/* Author & Date */}
+                    <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-300">
+                      <div>
+                        <div className="text-gray-200">By {planet.author}</div>
+                        <div className="mt-1 flex items-center gap-3 text-gray-400">
+                          <span className="flex items-center gap-1">
+                            <Calendar className="w-3 h-3" />
+                            {planet.date}
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="w-3 h-3" />
+                            {planet.readTime}
+                          </span>
+                        </div>
                       </div>
-                    </motion.div>
+                      {/* Explore Badge */}
+                      <span className="flex items-center gap-1 rounded-full px-3 py-1.5 bg-white/5 border border-white/10 text-cyan-200 group-hover:bg-gradient-to-r group-hover:from-cyan-400 group-hover:to-emerald-400 group-hover:text-[#032b25] group-hover:border-transparent transition-all duration-300 font-medium">
+                        Explore <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                    </div>
+                  </div>
                   </div>
                   </Link>
                 </motion.div>
@@ -508,22 +513,40 @@ export default function Galaxy() {
           </motion.div>
         )}
 
+        {/* ===== NEXT STEP ===== */}
+        <div className="mt-16 relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-[#062a24]/90 via-[#0a1f2e]/90 to-[#1b1240]/80 p-8 md:p-10">
+          <div className="pointer-events-none absolute -right-20 -top-24 w-72 h-72 rounded-full bg-cyan-400/20 blur-3xl" />
+          <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-2">
+                <Sparkles className="w-4 h-4" /> Next step
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold text-white">Not sure where your organisation stands?</h2>
+              <p className="text-gray-300 mt-2 max-w-xl">
+                Take the free DPDPA Readiness Assessment: 13 questions, an instant score and a category-wise breakdown.
+              </p>
+            </div>
+            <Link
+              href="/scorecard"
+              className="inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#032b25] font-semibold shadow-lg shadow-cyan-500/30 hover:brightness-110 transition whitespace-nowrap"
+            >
+              Start the assessment <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+
         {/* Back to Home */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="text-center mt-16"
-        >
+        <div className="text-center mt-12">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors hover:scale-105 transform duration-200 group"
+            className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             Back to Home
           </Link>
-        </motion.div>
-      </div>
+        </div>
+        </div>
+      </section>
     </main>
   );
 }

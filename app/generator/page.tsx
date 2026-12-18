@@ -840,7 +840,7 @@ export default function GeneratorPage() {
 
           {/* Header with Dark Background */}
           <motion.div 
-            initial={{ opacity: 0, y: -30 }}
+            initial={{ y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="mb-8 bg-black/50 backdrop-blur-md rounded-2xl p-6 border border-white/20"
