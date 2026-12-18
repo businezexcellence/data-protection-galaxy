@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef } from "react";
 import { 
   ArrowLeft, Users, Shield, Database, Building, 
   AlertTriangle, Globe, BookOpen, FileText, 
@@ -9,11 +9,9 @@ import {
   Search, Filter, X, MapPin, Orbit, Satellite 
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import GalaxyOrbit from "@/components/galaxy/GalaxyOrbit";
-import GalaxySpiral, { GalaxyDisk } from "@/components/galaxy/GalaxySpiral";
-import Planet, { type PlanetKind } from "@/components/galaxy/Planet";
-import WarpOverlay, { warpOnClick } from "@/components/galaxy/WarpTravel";
-import SpaceScene, { type SceneBody } from "@/components/galaxy/SpaceScene";
+import SpaceHero from "@/components/galaxy/SpaceHero";
+import GalaxyJourney from "@/components/galaxy/GalaxyJourney";
+import { SCENE_BODIES } from "@/data/galaxy-scene";
 
 // ===== PLANET DATA (same) =====
 const planets = [
@@ -156,6 +154,8 @@ const planets = [
 ];
 
 // ===== EACH TOPIC'S CELESTIAL BODY =====
+// (a small still picture of each planet: public/images/planets/icons/<kind>.webp)
+type PlanetKind = "earth" | "jupiter" | "verdant" | "saturn" | "lava" | "neptune" | "amethyst" | "star";
 const PLANET_KIND: Record<string, PlanetKind> = {
   rights: "earth",
   obligations: "jupiter",
@@ -166,18 +166,6 @@ const PLANET_KIND: Record<string, PlanetKind> = {
   resources: "amethyst",
   provisions: "star",
 };
-
-// ===== THE 3D STAR SYSTEM IN THE HERO (the sun in the middle is the DPDP Act) =====
-const SCENE_BODIES: SceneBody[] = [
-  { id: "penalties", name: "Penalties & Offences", path: "/penalties", type: "lava", radius: 0.45, orbit: 3.6, speed: 0.06, phase: 0.4, tilt: 0.2 },
-  { id: "provisions", name: "Key Provisions Overview", path: "/provisions", type: "star", radius: 0.5, orbit: 5.4, speed: 0.036, phase: 2.6, incl: 0.12 },
-  { id: "resources", name: "Resources", path: "/resources", type: "moon", radius: 0.36, orbit: 7.0, speed: 0.028, phase: 4.4, tilt: 0.1 },
-  { id: "rights", name: "Rights of Data Principals", path: "/rights", type: "earth", radius: 0.58, orbit: 8.4, speed: 0.022, phase: 1.2, tilt: 0.41 },
-  { id: "lawful-processing", name: "Lawful Processing of Data", path: "/lawful-processing", type: "verdant", radius: 0.52, orbit: 9.8, speed: 0.016, phase: 3.5, tilt: -0.3 },
-  { id: "obligations", name: "Obligations of Data Fiduciaries", path: "/obligations", type: "gas", radius: 1.05, orbit: 11.6, speed: 0.012, phase: 5.4, tilt: 0.05 },
-  { id: "board", name: "Data Protection Board", path: "/board", type: "ringed", radius: 0.78, orbit: 13.6, speed: 0.009, phase: 0.2, tilt: -0.45 },
-  { id: "cross-border", name: "Cross Border Transfer", path: "/cross-border", type: "ice", radius: 0.62, orbit: 15.4, speed: 0.007, phase: 2.0, tilt: 0.5 },
-];
 
 // ===== CATEGORIES =====
 const categories = [
@@ -199,20 +187,7 @@ export default function Galaxy() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const topicsRef = useRef<HTMLElement>(null);
-  const parallaxRef = useRef<HTMLDivElement>(null);
   const [travelling, setTravelling] = useState(false);
-
-  // depth: the galaxy and its planets drift a little against the stars as the mouse moves
-  const onHeroMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType === "touch" || !parallaxRef.current) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    parallaxRef.current.style.transform = `translate3d(${(-x * 22).toFixed(1)}px, ${(-y * 14).toFixed(1)}px, 0)`;
-  };
-  const onHeroLeave = () => {
-    if (parallaxRef.current) parallaxRef.current.style.transform = "";
-  };
 
   const filteredPlanets = planets.filter(planet => {
     const matchesSearch = planet.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -225,7 +200,6 @@ export default function Galaxy() {
   });
 
   const uniqueCategories = ["All", ...new Set(planets.map(p => p.category))];
-  const orbitPlanets = useMemo(() => planets.map(({ id, name, path, icon }) => ({ id, name, path, icon, kind: PLANET_KIND[id] })), []);
 
   // when the category changes, bring the results into view (not on first load, not while typing)
   const firstRender = useRef(true);
@@ -238,46 +212,11 @@ export default function Galaxy() {
   }, [selectedCategory]);
 
   return (
-    <main className="min-h-screen text-white relative overflow-hidden pb-16">
-      {/* ===== HERO: rotating galaxy with the topic planets ===== */}
-      <WarpOverlay />
-      <section className="relative isolate min-h-[100svh] overflow-hidden">
-        {/* Real-time 3D space (WebGL). Without WebGL it shows the 2D galaxy instead. */}
-        <div className="absolute inset-0 -z-0">
-          <SpaceScene
-            bodies={SCENE_BODIES}
-            onTravelStart={() => setTravelling(true)}
-            fallback={
-              <div
-                className="absolute inset-0"
-                onPointerMove={onHeroMove}
-                onPointerLeave={onHeroLeave}
-              >
-                <GalaxySpiral className="-z-10" />
-                <div className="absolute inset-x-0 bottom-4 px-4">
-                  {/* Interactive galaxy: every planet links to its topic */}
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.94 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 1, delay: 0.25 }}
-                    className="relative z-0 mt-2"
-                  >
-                    <div ref={parallaxRef} className="transition-transform duration-700 ease-out">
-                    <GalaxyOrbit
-                      core="glass"
-                      background={<GalaxyDisk size="max(115%, 560px)" />}
-                      planets={orbitPlanets}
-                      className="mx-auto w-full max-w-5xl"
-                    />
-                    </div>
-                    <p className="relative z-20 text-center text-xs text-gray-200 -mt-1 drop-shadow">Click a planet to open the topic. Hover over the galaxy to pause it.</p>
-                  </motion.div>
-                </div>
-              </div>
-            }
-          />
-        </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#03100d]" />
+    <main className="min-h-screen text-white relative overflow-x-clip pb-16">
+      {/* ===== HERO: the DPDP Act star system; every planet links to its topic ===== */}
+      <section className="relative isolate h-[100svh] min-h-[600px] overflow-hidden">
+        <SpaceHero bodies={SCENE_BODIES} onTravelStart={() => setTravelling(true)} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-b from-transparent to-[#03100d]" />
 
         <div className="relative z-20 max-w-7xl mx-auto w-full px-4 pt-28 md:pt-32 pointer-events-none">
           {/* Header */}
@@ -320,15 +259,28 @@ export default function Galaxy() {
 
         </div>
         <p className={`pointer-events-none absolute inset-x-0 bottom-6 z-20 text-center text-xs text-gray-200 drop-shadow transition-opacity ${travelling ? "opacity-0" : "opacity-100"}`}>
-          Click or tap a planet to travel there.
+          <span className="min-[700px]:hidden">Tap a planet to open its topic, or see all topics below.</span>
+          <span className="max-[699px]:hidden">Click a planet to open its topic.</span>
         </p>
       </section>
+
+      {/* ===== SCROLL JOURNEY: fly past each topic planet ===== */}
+      <GalaxyJourney
+        stops={planets.map((p) => ({
+          id: p.id,
+          name: p.name,
+          path: p.path,
+          category: p.category,
+          description: p.description,
+          kind: PLANET_KIND[p.id] ?? "earth",
+        }))}
+      />
 
       {/* ===== TOPICS ===== */}
       <section id="topics" ref={topicsRef} className="relative px-4 scroll-mt-24">
         <div className="max-w-7xl mx-auto relative z-10">
         {/* Search & Filter */}
-        <div className="sticky top-20 md:top-24 z-30 -mx-2 px-2 py-3 mb-6 rounded-2xl bg-[#03100d]/80 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/30">
+        <div className="sticky top-20 md:top-24 z-30 -mx-2 px-2 py-3 mb-6 rounded-2xl bg-[#03100d]/95 border border-white/10 shadow-lg shadow-black/30">
           <div className="flex flex-col md:flex-row md:flex-wrap gap-3">
           <div className="relative md:flex-1 md:min-w-[300px]">
             <input
@@ -441,12 +393,11 @@ export default function Galaxy() {
                 >
                   <Link
                     href={planet.path}
-                    onClick={(e) => warpOnClick(e, { path: planet.path, name: planet.name, kind: PLANET_KIND[planet.id] ?? "earth" }, e.currentTarget.querySelector<HTMLElement>("[data-planet]"))}
                     className="block h-full rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                   >
                   {/* gradient border that lights up on hover */}
                   <div className="h-full rounded-3xl p-px bg-gradient-to-br from-white/15 via-white/5 to-white/10 group-hover:from-cyan-300/70 group-hover:via-emerald-300/20 group-hover:to-violet-300/60 transition-colors duration-500">
-                  <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#06151a]/85 backdrop-blur-sm p-6 transition-transform duration-500 group-hover:-translate-y-1">
+                  <div className="relative h-full overflow-hidden rounded-[calc(1.5rem-1px)] bg-[#06151a]/90 p-6 transition-transform duration-500 group-hover:-translate-y-1">
                     {/* corner glow */}
                     <div className={`pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full bg-gradient-to-br ${planet.gradient} blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500`} />
 
@@ -455,7 +406,16 @@ export default function Galaxy() {
                       <div className="relative w-16 h-16">
                         <div className={`absolute -inset-2 rounded-full border border-white/10 transition-transform duration-700 ${isHovered ? 'rotate-180 scale-110' : ''}`} style={{ borderTopColor: 'rgba(94,234,212,.7)' }} />
                         <div data-planet className={`transition-transform duration-500 ${isHovered ? 'scale-110' : ''}`}>
-                          <Planet kind={PLANET_KIND[planet.id] ?? "earth"} size="4rem" every={2} />
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={`/images/planets/icons/${PLANET_KIND[planet.id] ?? "earth"}.webp`}
+                            alt=""
+                            width={240}
+                            height={240}
+                            loading="lazy"
+                            decoding="async"
+                            className="pointer-events-none -m-[2.8rem] h-[9.6rem] w-[9.6rem] max-w-none"
+                          />
                         </div>
                         <span className={`absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-gradient-to-br ${planet.color} ring-2 ring-[#06151a]`}>
                           <Icon className="w-3.5 h-3.5 text-white" />

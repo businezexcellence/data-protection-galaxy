@@ -122,7 +122,7 @@ export const Header = () => {
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* ===== CONTACT BAR ===== */}
-      <div className="relative z-10 bg-cyan-900/20 backdrop-blur-md border-b border-white/5 py-1 px-4">
+      <div className="relative z-10 bg-[#062421]/80 border-b border-white/5 py-1 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-end gap-3 md:gap-5">
           
           <div className="flex items-center gap-3">
@@ -158,7 +158,7 @@ export const Header = () => {
       </div>
 
       {/* ===== NAVBAR ===== */}
-      <div className="relative z-20 bg-white/5 backdrop-blur-2xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
+      <div className="relative z-20 bg-[#04120f]/55 backdrop-blur-md border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-3">
             
@@ -166,7 +166,7 @@ export const Header = () => {
             <Link href="/" className="flex flex-col group cursor-pointer" prefetch={true}>
               <div className="relative flex flex-col items-start">
                 <div className="absolute -left-7 top-1/2 -translate-y-1/2 flex items-center justify-center">
-                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-full border border-white/20 bg-white/5 backdrop-blur-md flex items-center justify-center shadow-[0_0_15px_rgba(168,85,247,0.3)] animate-logo-3d overflow-hidden">
+                  <div className="w-9 h-9 md:w-10 md:h-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center shadow-[0_0_15px_rgba(168,85,247,0.3)] animate-logo-3d overflow-hidden">
                     <Image src="/favicon.png" alt="Legal Galaxy Logo" width={40} height={40} className="w-full h-full object-cover rounded-full" priority />
                     <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-white/30 to-transparent pointer-events-none" />
                   </div>
@@ -194,7 +194,7 @@ export const Header = () => {
                 </button>
                 
                 {openDropdown === 'resources' && (
-                  <div className="absolute top-full left-0 mt-1 w-56 bg-black/90 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl py-1.5" onMouseEnter={handleDropdownMouseEnter} onMouseLeave={handleDropdownMouseLeave}>
+                  <div className="absolute top-full left-0 mt-1 w-56 bg-black/90 border border-white/10 rounded-xl shadow-2xl py-1.5" onMouseEnter={handleDropdownMouseEnter} onMouseLeave={handleDropdownMouseLeave}>
                     {resourcesDropdown.map((item) => (
                       <Link key={item.href} href={item.href} prefetch={true} className={`block px-4 py-2 text-sm transition-colors ${ pathname === item.href ? 'text-white font-medium bg-cyan-500/20' : 'text-gray-200 hover:text-white hover:bg-white/10'}`}>
                         {item.label}
@@ -214,7 +214,7 @@ export const Header = () => {
 
                       {/* NESTED DROPDOWN CONTENT (Right Side) */}
                       {openNestedDropdown && (
-                        <div className="absolute top-0 left-full ml-1 w-56 bg-black/90 backdrop-blur-2xl border border-white/10 rounded-xl shadow-2xl py-1.5">
+                        <div className="absolute top-0 left-full ml-1 w-56 bg-black/90 border border-white/10 rounded-xl shadow-2xl py-1.5">
                           {resourceLibraryDropdown.map((subItem) => (
                             <Link key={subItem.href} href={subItem.href} prefetch={true} className={`block px-4 py-2 text-sm transition-colors ${ pathname === subItem.href ? 'text-white font-medium bg-cyan-500/20' : 'text-gray-200 hover:text-white hover:bg-white/10'}`}>
                               {subItem.label}
@@ -256,7 +256,7 @@ export const Header = () => {
 
           {/* MOBILE NAVIGATION */}
           {isOpen && (
-            <div className="md:hidden py-3 border-t border-white/10 bg-white/5 backdrop-blur-xl max-h-[80vh] overflow-y-auto">
+            <div className="md:hidden py-3 border-t border-white/10 bg-[#04120f]/95 max-h-[80vh] overflow-y-auto">
               <nav className="flex flex-col gap-1">
                 <Link href="/scorecard" prefetch={true} onClick={() => setIsOpen(false)} className={`px-4 py-2 rounded-lg text-sm transition-all ${pathname === "/scorecard" ? 'bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-white font-semibold' : 'text-white hover:bg-white/10'}`}>
                   Scoreboard

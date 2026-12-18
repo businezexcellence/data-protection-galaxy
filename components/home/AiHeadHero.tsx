@@ -87,8 +87,12 @@ export default function AiHeadHero({ className = "" }: { className?: string }) {
       return () => ((s = (s * 16807) % 2147483647) / 2147483647);
     })();
 
-    const SWIRL = small ? 260 : 440;
-    const DOME = small ? 300 : 560;
+    // fewer particles on phones and slow machines (speed first)
+    const coarse = !window.matchMedia("(any-pointer: fine)").matches;
+    const lowEnd = coarse || (navigator.hardwareConcurrency || 8) <= 4;
+    const SWIRL = small || lowEnd ? 150 : 300;
+    const DOME = small || lowEnd ? 170 : 360;
+    const FRAME_MS = lowEnd ? 1000 / 24 : 1000 / 30; // 24-30 fps is smooth for this and halves the work
     const swirl: SwirlP[] = Array.from({ length: SWIRL }, () => {
       const r = Math.sqrt(rand()) * 0.97;
       return {
@@ -120,14 +124,45 @@ export default function AiHeadHero({ className = "" }: { className?: string }) {
     const resize = () => {
       const w = box.clientWidth;
       const h = box.clientHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, lowEnd ? 1 : 1.5);
       scale = w / IMG_W;
       for (const c of [back, front]) {
         c.width = Math.round(w * dpr);
         c.height = Math.round(h * dpr);
       }
+      bakeText();
     };
-    resize();
+
+    // The glowing "AI" letters are drawn ONCE into two small canvases (letters with
+    // glow, and the glow alone), instead of a big blur every frame, which was slow.
+    const TXT_W = 900, TXT_H = 760;
+    const txtSharp = document.createElement("canvas");
+    const txtGlow = document.createElement("canvas");
+    function bakeText() {
+      const k = dpr * scale;
+      for (const [c, glowOnly] of [[txtSharp, false], [txtGlow, true]] as const) {
+        c.width = Math.max(1, Math.round(TXT_W * k));
+        c.height = Math.max(1, Math.round(TXT_H * k));
+        const g = c.getContext("2d")!;
+        g.setTransform(k, 0, 0, k, 0, 0);
+        g.clearRect(0, 0, TXT_W, TXT_H);
+        g.font = `700 ${AI_TEXT.size}px "Inter", "Segoe UI", Arial, sans-serif`;
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillStyle = "#ffffff";
+        if (glowOnly) {
+          // shadow of letters drawn off the canvas = the glow alone
+          g.shadowColor = "rgba(150,240,225,0.9)";
+          g.shadowBlur = 85 * k;
+          g.shadowOffsetX = 4000 * k;
+          g.fillText("AI", TXT_W / 2 - 4000, TXT_H / 2);
+        } else {
+          g.shadowColor = "rgba(150,240,225,0.55)";
+          g.shadowBlur = 55 * k;
+          g.fillText("AI", TXT_W / 2, TXT_H / 2);
+        }
+      }
+    }
     const ro = new ResizeObserver(resize);
     ro.observe(box);
 
@@ -219,14 +254,14 @@ export default function AiHeadHero({ className = "" }: { className?: string }) {
       g.lineTo(BOWL.cx + ux * far, BOWL.cy + uy * far);
       g.closePath();
       g.clip("nonzero");
-      g.font = `700 ${AI_TEXT.size}px "Inter", "Segoe UI", Arial, sans-serif`;
-      g.textAlign = "center";
-      g.textBaseline = "middle";
-      g.shadowColor = `rgba(150,240,225,${0.55 + 0.35 * Math.sin(time * 1.6)})`;
-      g.shadowBlur = 60 + 25 * Math.sin(time * 1.6);
-      g.fillStyle = "#ffffff";
-      g.fillText("AI", AI_TEXT.x + bpx * 0.5, AI_TEXT.y + bpy * 0.5);
-      g.shadowBlur = 0;
+      {
+        const tx = AI_TEXT.x + bpx * 0.5 - TXT_W / 2;
+        const ty = AI_TEXT.y + bpy * 0.5 - TXT_H / 2;
+        g.drawImage(txtSharp, tx, ty, TXT_W, TXT_H);
+        g.globalAlpha = 0.25 + 0.3 * (0.5 + 0.5 * Math.sin(time * 1.6)); // breathing glow
+        g.drawImage(txtGlow, tx, ty, TXT_W, TXT_H);
+        g.globalAlpha = 1;
+      }
       for (const q of frontSwirl) {
         g.globalAlpha = Math.min(1, q.a);
         g.drawImage(sprites[q.c], q.x - q.s / 2, q.y - q.s / 2, q.s, q.s);
@@ -259,8 +294,11 @@ export default function AiHeadHero({ className = "" }: { className?: string }) {
       g.globalAlpha = 1;
     };
 
+    let headX = NaN, headY = NaN;
     const step = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
+      raf = visible && !document.hidden ? requestAnimationFrame(step) : 0;
+      if (now - last < FRAME_MS - 2) return; // frame cap
+      const dt = Math.min((now - last) / 1000, 0.06);
       last = now;
       time += dt;
       for (const p of dome) {
@@ -274,14 +312,18 @@ export default function AiHeadHero({ className = "" }: { className?: string }) {
       const pr = parallax.current;
       pr.x += (pr.tx - pr.x) * 0.06;
       pr.y += (pr.ty - pr.y) * 0.06;
-      if (headRef.current) headRef.current.style.transform = `translate(${(pr.x * 0.6).toFixed(2)}%, ${(pr.y * 0.5).toFixed(2)}%)`;
+      // move the head only when the mouse moved (re-drawing the masked photo is costly)
+      const hx = Math.round(pr.x * 600) / 1000, hy = Math.round(pr.y * 500) / 1000;
+      if (headRef.current && (hx !== headX || hy !== headY)) {
+        headX = hx; headY = hy;
+        headRef.current.style.transform = `translate(${hx}%, ${hy}%)`;
+      }
       drawBack();
       drawFront();
-      raf = visible && !document.hidden ? requestAnimationFrame(step) : 0;
     };
 
     function start() {
-      if (reduceMotion || raf) return;
+      if (reduceMotion || raf || !started) return;
       last = performance.now();
       raf = requestAnimationFrame(step);
     }
@@ -290,16 +332,32 @@ export default function AiHeadHero({ className = "" }: { className?: string }) {
     };
     document.addEventListener("visibilitychange", onVis);
 
-    if (reduceMotion) {
-      time = 3;
-      drawBack();
-      drawFront();
-    } else {
+    // draw one still frame right away; start moving only after the page has loaded
+    // and the browser is idle, so the animation never slows the first paint
+    resize();
+    time = 3;
+    drawBack();
+    drawFront();
+    let idle = 0;
+    let started = false;
+    let alive = true;
+    const begin = () => {
+      if (!alive || started || reduceMotion) return;
+      started = true;
       start();
-    }
+    };
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const later = () => { idle = ric ? ric(begin, { timeout: 2500 }) : window.setTimeout(begin, 1200); };
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+    // fonts arrive late: bake the letters again with the real font
+    document.fonts?.ready.then(() => { bakeText(); if (!raf) { drawBack(); drawFront(); } });
 
     return () => {
       cancelAnimationFrame(raf);
+      alive = false; // stops a pending idle start
+      window.clearTimeout(idle);
+      window.removeEventListener("load", later);
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);

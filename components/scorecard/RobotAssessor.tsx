@@ -24,6 +24,7 @@
 // It is decoration: hidden from screen readers (the same facts are on the page
 // as text) and still for visitors who ask for reduced motion.
 
+import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 // points in the photo, as % of its width / height (photo is 2576 x 1937)
@@ -58,13 +59,18 @@ const CSS = `
 .rba-eye { animation: rba-eye 2.4s ease-in-out infinite; }
 @keyframes rba-eye { 0%, 100% { opacity: .45; transform: translate(-50%,-50%) scale(.85); } 50% { opacity: 1; transform: translate(-50%,-50%) scale(1.1); } }
 .rba-scan { animation: rba-scan 5.5s cubic-bezier(.45,.05,.55,.95) infinite; }
-@keyframes rba-scan { 0% { top: -14%; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+/* moved with transform (not "top"), so the browser does not re-layout every frame */
+@keyframes rba-scan { 0% { transform: translateY(-100%); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(714%); opacity: 0; } }
+/* everything stops while the robot is off screen or the tab is hidden */
+.rba[data-paused] *, .rba[data-paused] *::before { animation-play-state: paused !important; }
 .rba-beam { animation: rba-beam 2.4s ease-in-out infinite; }
 @keyframes rba-beam { 0%, 100% { opacity: .35; } 50% { opacity: .9; } }
 .rba-bars span { animation: rba-bar 1.1s ease-in-out infinite; transform-origin: bottom; }
 @keyframes rba-bar { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 .rba-dash { animation: rba-dash 1.6s linear infinite; }
 @keyframes rba-dash { to { stroke-dashoffset: -24; } }
+/* phones: skip the two effects that repaint the most (dashed line, spinning rings) */
+@media (pointer: coarse) { .rba-dash, .rba-spin { animation: none !important; } }
 @media (prefers-reduced-motion: reduce) {
   .rba-float, .rba-float2, .rba-spin, .rba-led, .rba-eye, .rba-scan, .rba-beam, .rba-bars span, .rba-dash { animation: none !important; }
   .rba-scan { opacity: 0; }
@@ -81,8 +87,21 @@ export default function RobotAssessor({ progress, answered, total, label, mode =
   // progress arc round the ear module (SVG circle, r = 46 in a 100 box)
   const C = 2 * Math.PI * 46;
 
+  // pause all the robot's animations while it is not on screen
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) el.removeAttribute("data-paused");
+      else el.setAttribute("data-paused", "");
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className={`rba relative select-none ${className}`} style={{ aspectRatio: `${RATIO}` }} aria-hidden="true">
+    <div ref={rootRef} className={`rba relative select-none ${className}`} style={{ aspectRatio: `${RATIO}` }} aria-hidden="true">
       <style>{CSS}</style>
 
       {/* soft light behind the robot */}
@@ -150,7 +169,7 @@ export default function RobotAssessor({ progress, answered, total, label, mode =
               mixBlendMode: "screen",
             }}
           >
-            <div className="rba-scan absolute inset-x-0" style={{ height: "14%" }}>
+            <div className="rba-scan absolute inset-x-0 top-0" style={{ height: "14%" }}>
               <div className="h-full w-full" style={{ background: "linear-gradient(180deg, transparent, rgba(45,212,191,.22) 75%, rgba(94,234,212,.55))" }} />
               <div className="w-full" style={{ height: ".3cqw", background: "#a7f3e8", boxShadow: "0 0 1.6cqw .4cqw rgba(45,212,191,.85)" }} />
             </div>

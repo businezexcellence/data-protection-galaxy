@@ -266,6 +266,10 @@ interface Props {
   className?: string;
   /** called when a flight starts (e.g. to fade the hero text) */
   onTravelStart?: () => void;
+  /** called once the first frame is on screen (to fade the scene in over a poster) */
+  onReady?: () => void;
+  /** called when the device cannot run the scene smoothly (or has no WebGL2) */
+  onGiveUp?: () => void;
 }
 
 type V3 = [number, number, number];
@@ -278,7 +282,7 @@ const norm = (a: V3): V3 => mul(a, 1 / Math.hypot(a[0], a[1], a[2]));
 const lerp3 = (a: V3, b: V3, t: number): V3 => add(a, mul(sub(b, a), t));
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-export default function SpaceScene({ bodies, fallback, className = "", onTravelStart }: Props) {
+export default function SpaceScene({ bodies, fallback, className = "", onTravelStart, onReady, onGiveUp }: Props) {
   const router = useRouter();
   const routerRef = useRef(router);
   routerRef.current = router;
@@ -291,6 +295,10 @@ export default function SpaceScene({ bodies, fallback, className = "", onTravelS
   const [travelling, setTravelling] = useState<string | null>(null);
   const travelCb = useRef(onTravelStart);
   travelCb.current = onTravelStart;
+  const readyCb = useRef(onReady);
+  readyCb.current = onReady;
+  const giveUpCb = useRef(onGiveUp);
+  giveUpCb.current = onGiveUp;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -298,11 +306,13 @@ export default function SpaceScene({ bodies, fallback, className = "", onTravelS
     if (!canvas || !box) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setMode("fallback");
+      giveUpCb.current?.();
       return;
     }
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
     if (!gl) {
       setMode("fallback");
+      giveUpCb.current?.();
       return;
     }
     const compile = (type: number, src: string) => {
@@ -322,6 +332,7 @@ export default function SpaceScene({ bodies, fallback, className = "", onTravelS
     } catch (err) {
       console.warn("SpaceScene: falling back", err);
       setMode("fallback");
+      giveUpCb.current?.();
       return;
     }
     setMode("gl");
@@ -343,12 +354,15 @@ export default function SpaceScene({ bodies, fallback, className = "", onTravelS
     gl.uniform3fv(uAtm, atm);
 
     // ---- resolution that adapts to the device ----
-    let scale = window.innerWidth < 700 ? 0.5 : 0.7;
+    // (rendered below screen resolution and scaled up: the scene is soft anyway,
+    // and this keeps the graphics card work small)
+    let scale = 0.6;
+    const MIN_SCALE = 0.4;
     let W = 0, H = 0;
     const resize = () => {
       W = box.clientWidth;
       H = box.clientHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       canvas.width = Math.max(2, Math.round(W * dpr * scale));
       canvas.height = Math.max(2, Math.round(H * dpr * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -400,16 +414,30 @@ export default function SpaceScene({ bodies, fallback, className = "", onTravelS
     let last = performance.now();
     let visible = true;
     let slowFrames = 0;
-    const FLIGHT = 2600;
+    let drawn = 0;
+    let gaveUp = false;
+    const FLIGHT = 1500; // short flight: the topic page opens quickly
+    const FRAME_MS = 1000 / 30; // 30 fps is smooth for a slow drift and halves the work
 
     const frame = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
-      // lower the resolution if the device struggles
-      if (now - last > 40) {
-        if (++slowFrames > 20 && scale > 0.35) {
-          scale = Math.max(0.35, scale - 0.1);
+      raf = visible && !document.hidden && !gaveUp ? requestAnimationFrame(frame) : 0;
+      if (now - last < FRAME_MS - 2 && !flight) return; // frame cap (full speed only while flying)
+      const gap = now - last;
+      const dt = Math.min(gap / 1000, 0.06);
+      // lower the resolution if the device struggles; if it still struggles, stop
+      if (drawn > 3 && gap > 55) {
+        if (++slowFrames > 12) {
           slowFrames = 0;
-          resize();
+          if (scale > MIN_SCALE) {
+            scale = Math.max(MIN_SCALE, scale - 0.1);
+            resize();
+          } else if (!flight) {
+            gaveUp = true;
+            cancelAnimationFrame(raf);
+            raf = 0;
+            giveUpCb.current?.();
+            return;
+          }
         }
       } else slowFrames = Math.max(0, slowFrames - 1);
       last = now;
@@ -442,7 +470,7 @@ export default function SpaceScene({ bodies, fallback, className = "", onTravelS
         if (k >= 1 && !arrived) {
           arrived = true;
           if (fadeRef.current) fadeRef.current.style.opacity = "1";
-          setTimeout(() => routerRef.current.push(b.path), 650);
+          setTimeout(() => routerRef.current.push(b.path), 180);
         }
       } else {
         warp *= 0.9;
@@ -504,10 +532,10 @@ export default function SpaceScene({ bodies, fallback, className = "", onTravelS
         }
       });
 
-      raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+      if (++drawn === 2) readyCb.current?.();
     };
     const start = () => {
-      if (raf) return;
+      if (raf || gaveUp) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -587,7 +615,7 @@ export default function SpaceScene({ bodies, fallback, className = "", onTravelS
           </p>
         </div>
       )}
-      <div ref={fadeRef} className="pointer-events-none absolute inset-0 z-[1200] bg-[#03100d] opacity-0 transition-opacity duration-500" />
+      <div ref={fadeRef} className="pointer-events-none absolute inset-0 z-[1200] bg-[#03100d] opacity-0 transition-opacity duration-200" />
     </div>
   );
 }
