@@ -673,9 +673,7 @@ export default function PenaltiesPage() {
               >
                 <summary className="flex items-center justify-between cursor-pointer list-none">
                   <span className="text-white font-medium pr-4">{faq.q}</span>
-                  <span className="text-red-400 group-open:rotate-45 transition-transform text-xl flex-shrink-0">
-                    +
-                  </span>
+                  <span aria-hidden="true" className="relative h-4 w-4 flex-shrink-0 transition-transform group-open:rotate-45 before:absolute before:left-0 before:top-1/2 before:h-0.5 before:w-4 before:-translate-y-1/2 before:rounded before:bg-red-400 after:absolute after:left-1/2 after:top-0 after:h-4 after:w-0.5 after:-translate-x-1/2 after:rounded after:bg-red-400" />
                 </summary>
                 <p className="text-gray-300 text-sm leading-relaxed mt-3 pt-3 border-t border-white/10">
                   {faq.a}

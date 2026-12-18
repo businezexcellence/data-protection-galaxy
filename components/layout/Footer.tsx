@@ -126,7 +126,7 @@ export function Footer() {
               <li><Link href="/privacy-policy" className={linkClass}>Privacy Policy</Link></li>
               <li><Link href="/consent-notice" className={linkClass}>Consent Notice</Link></li>
               <li><Link href="/grievance-redressal" className={linkClass}>Grievance Redressal</Link></li>
-              <li><Link href="/data-principal-rights" className={linkClass}>Data Principal Rights</Link></li>
+              <li><Link href="/data-principal-rights" className={linkClass}>Make a Rights Request</Link></li>
               <li><Link href="/consent-dashboard" className={linkClass}>Consent Dashboard</Link></li>
               <li><Link href="/terms" className={linkClass}>Terms of Use</Link></li>
               <li><Link href="/disclaimer" className={linkClass}>Disclaimer</Link></li>

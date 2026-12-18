@@ -30,7 +30,7 @@ export default function DataPrincipalRightsPage() {
         <div className="bg-white/10 border border-white/20 rounded-2xl backdrop-blur-md p-8">
           <div className="flex items-center gap-3 mb-6">
             <Shield className="w-8 h-8 text-cyan-400" />
-            <h1 className="text-3xl font-bold text-white">Data Principal Rights</h1>
+            <h1 className="text-3xl font-bold text-white">Data Principal Rights Request</h1>
           </div>
 
           <p className="text-gray-300 text-sm leading-relaxed mb-8">
