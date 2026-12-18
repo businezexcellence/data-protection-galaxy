@@ -745,3 +745,18 @@ body {
 }
 /* off screen: the browser can skip drawing the hero planet layers entirely */
 [data-offscreen] .lg-drift { visibility: hidden; }
+
+/* ===== Insight page (transform / opacity only) ===== */
+.lg-sun-spin { animation: lg-spin 160s linear infinite; }
+.lg-sun-pulse { animation: lg-aura 6s ease-in-out infinite; }
+.lg-float { animation: lg-float 9s ease-in-out infinite; }
+.lg-float-slow { animation: lg-float 16s ease-in-out infinite; }
+.lg-float-fast { animation: lg-float 6s ease-in-out infinite; }
+@keyframes lg-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3%, 0); }
+}
+[data-offscreen] .lg-sun-spin, [data-offscreen] .lg-sun-pulse, [data-offscreen] .lg-float, [data-offscreen] .lg-float-slow, [data-offscreen] .lg-float-fast { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .lg-sun-spin, .lg-sun-pulse, .lg-float, .lg-float-slow, .lg-float-fast { animation: none; }
+}
