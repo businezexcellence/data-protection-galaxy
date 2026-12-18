@@ -13,6 +13,7 @@ import GalaxyOrbit from "@/components/galaxy/GalaxyOrbit";
 import GalaxySpiral, { GalaxyDisk } from "@/components/galaxy/GalaxySpiral";
 import Planet, { type PlanetKind } from "@/components/galaxy/Planet";
 import WarpOverlay, { warpOnClick } from "@/components/galaxy/WarpTravel";
+import SpaceScene, { type SceneBody } from "@/components/galaxy/SpaceScene";
 
 // ===== PLANET DATA (same) =====
 const planets = [
@@ -166,6 +167,18 @@ const PLANET_KIND: Record<string, PlanetKind> = {
   provisions: "star",
 };
 
+// ===== THE 3D STAR SYSTEM IN THE HERO (the sun in the middle is the DPDP Act) =====
+const SCENE_BODIES: SceneBody[] = [
+  { id: "penalties", name: "Penalties & Offences", path: "/penalties", type: "lava", radius: 0.45, orbit: 3.6, speed: 0.06, phase: 0.4, tilt: 0.2 },
+  { id: "provisions", name: "Key Provisions Overview", path: "/provisions", type: "star", radius: 0.5, orbit: 5.4, speed: 0.036, phase: 2.6, incl: 0.12 },
+  { id: "resources", name: "Resources", path: "/resources", type: "moon", radius: 0.36, orbit: 7.0, speed: 0.028, phase: 4.4, tilt: 0.1 },
+  { id: "rights", name: "Rights of Data Principals", path: "/rights", type: "earth", radius: 0.58, orbit: 8.4, speed: 0.022, phase: 1.2, tilt: 0.41 },
+  { id: "lawful-processing", name: "Lawful Processing of Data", path: "/lawful-processing", type: "verdant", radius: 0.52, orbit: 9.8, speed: 0.016, phase: 3.5, tilt: -0.3 },
+  { id: "obligations", name: "Obligations of Data Fiduciaries", path: "/obligations", type: "gas", radius: 1.05, orbit: 11.6, speed: 0.012, phase: 5.4, tilt: 0.05 },
+  { id: "board", name: "Data Protection Board", path: "/board", type: "ringed", radius: 0.78, orbit: 13.6, speed: 0.009, phase: 0.2, tilt: -0.45 },
+  { id: "cross-border", name: "Cross Border Transfer", path: "/cross-border", type: "ice", radius: 0.62, orbit: 15.4, speed: 0.007, phase: 2.0, tilt: 0.5 },
+];
+
 // ===== CATEGORIES =====
 const categories = [
   "All",
@@ -187,6 +200,7 @@ export default function Galaxy() {
   const containerRef = useRef<HTMLDivElement>(null);
   const topicsRef = useRef<HTMLElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
+  const [travelling, setTravelling] = useState(false);
 
   // depth: the galaxy and its planets drift a little against the stars as the mouse moves
   const onHeroMove = (e: React.PointerEvent<HTMLElement>) => {
@@ -227,20 +241,51 @@ export default function Galaxy() {
     <main className="min-h-screen text-white relative overflow-hidden pb-16">
       {/* ===== HERO: rotating galaxy with the topic planets ===== */}
       <WarpOverlay />
-      <section
-        className="relative isolate px-4 pt-28 md:pt-32 pb-6 min-h-[92vh] flex flex-col"
-        onPointerMove={onHeroMove}
-        onPointerLeave={onHeroLeave}
-      >
-        <GalaxySpiral className="-z-10" />
+      <section className="relative isolate min-h-[100svh] overflow-hidden">
+        {/* Real-time 3D space (WebGL). Without WebGL it shows the 2D galaxy instead. */}
+        <div className="absolute inset-0 -z-0">
+          <SpaceScene
+            bodies={SCENE_BODIES}
+            onTravelStart={() => setTravelling(true)}
+            fallback={
+              <div
+                className="absolute inset-0"
+                onPointerMove={onHeroMove}
+                onPointerLeave={onHeroLeave}
+              >
+                <GalaxySpiral className="-z-10" />
+                <div className="absolute inset-x-0 bottom-4 px-4">
+                  {/* Interactive galaxy: every planet links to its topic */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.94 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 1, delay: 0.25 }}
+                    className="relative z-0 mt-2"
+                  >
+                    <div ref={parallaxRef} className="transition-transform duration-700 ease-out">
+                    <GalaxyOrbit
+                      core="glass"
+                      background={<GalaxyDisk size="max(115%, 560px)" />}
+                      planets={orbitPlanets}
+                      className="mx-auto w-full max-w-5xl"
+                    />
+                    </div>
+                    <p className="relative z-20 text-center text-xs text-gray-200 -mt-1 drop-shadow">Click a planet to open the topic. Hover over the galaxy to pause it.</p>
+                  </motion.div>
+                </div>
+              </div>
+            }
+          />
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#03100d]" />
 
-        <div className="max-w-7xl mx-auto w-full relative z-10">
+        <div className="relative z-20 max-w-7xl mx-auto w-full px-4 pt-28 md:pt-32 pointer-events-none">
           {/* Header */}
           <motion.div 
             initial={{ y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative z-20 text-center"
+            className={`relative z-20 text-center pointer-events-none transition-opacity duration-500 ${travelling ? "opacity-0" : "opacity-100"}`}
           >
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-semibold text-cyan-300 mb-5">
               <Orbit className="w-4 h-4" />
@@ -258,12 +303,14 @@ export default function Galaxy() {
             <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 href="#topics"
+                style={{ pointerEvents: "auto" }}
                 className="inline-flex items-center gap-2 px-6 min-h-[46px] rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#032b25] font-semibold shadow-lg shadow-cyan-500/30 hover:brightness-110 transition"
               >
                 <Satellite className="w-4 h-4" /> Browse all topics
               </a>
               <Link
                 href="/scorecard"
+                style={{ pointerEvents: "auto" }}
                 className="inline-flex items-center gap-2 px-6 min-h-[46px] rounded-full border border-white/25 bg-white/10 backdrop-blur-sm text-white font-medium hover:bg-white/20 transition"
               >
                 Take the free DPDPA assessment <ChevronRight className="w-4 h-4" />
@@ -271,24 +318,10 @@ export default function Galaxy() {
             </div>
           </motion.div>
 
-          {/* Interactive galaxy: every planet links to its topic */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.25 }}
-            className="relative z-0 mt-2"
-          >
-            <div ref={parallaxRef} className="transition-transform duration-700 ease-out">
-            <GalaxyOrbit
-              core="glass"
-              background={<GalaxyDisk size="max(115%, 560px)" />}
-              planets={orbitPlanets}
-              className="mx-auto w-full max-w-5xl"
-            />
-            </div>
-            <p className="relative z-20 text-center text-xs text-gray-200 -mt-1 drop-shadow">Click a planet to open the topic. Hover over the galaxy to pause it.</p>
-          </motion.div>
         </div>
+        <p className={`pointer-events-none absolute inset-x-0 bottom-6 z-20 text-center text-xs text-gray-200 drop-shadow transition-opacity ${travelling ? "opacity-0" : "opacity-100"}`}>
+          Click or tap a planet to travel there.
+        </p>
       </section>
 
       {/* ===== TOPICS ===== */}
