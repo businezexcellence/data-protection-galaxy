@@ -210,64 +210,102 @@ export default function Galaxy() {
 
   return (
     <main className="min-h-screen text-white relative overflow-x-clip pb-16">
-      {/* ===== HERO: deep space (one light picture, nothing running) ===== */}
-      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-24 pb-20">
-        <picture>
-          <source media="(max-width: 699px)" srcSet="/images/galaxy/nebula-mobile-500.webp 500w, /images/galaxy/nebula-mobile-780.webp 780w" sizes="100vw" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/galaxy/nebula-1280.webp"
-            srcSet="/images/galaxy/nebula-1280.webp 1280w, /images/galaxy/nebula-1920.webp 1920w"
-            sizes="100vw"
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 -z-10 h-full w-full object-cover"
-          />
-        </picture>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-[#020a09]" />
+      {/* ===== HERO: editorial layout over the site's space background =====
+          Left: heading, intro and actions, then a numbered index of the 8 topics.
+          Right: a large HD planet (our own render) with its aura, drifting slowly.
+          No background of its own, so it blends with the rest of the site. */}
+      <section className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden pt-28 pb-24 md:block md:pt-32">
+        {/* the planet */}
+        <div className="pointer-events-none absolute -right-[22vw] top-[6svh] -z-10 w-[78vw] opacity-45 md:-right-[4vw] md:top-1/2 md:w-[min(62vw,980px)] md:-translate-y-1/2 md:opacity-95">
+          <div className="lg-drift">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/planets/big/saturn.webp"
+              srcSet="/images/planets/big/saturn-520.webp 520w, /images/planets/big/saturn.webp 900w"
+              sizes="(min-width: 768px) 56vw, 78vw"
+              alt=""
+              width={900}
+              height={900}
+              fetchPriority="high"
+              decoding="async"
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
+        {/* soft shade on the text side so the heading always reads well */}
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#020a09]/70 via-[#020a09]/25 to-transparent" />
 
-        <div className="relative z-20 max-w-7xl mx-auto w-full px-4">
-          {/* Header */}
-          <motion.div 
-            initial={{ y: -30 }}
+        <div className="relative z-20 mx-auto w-full max-w-7xl px-5 md:px-8">
+          <motion.div
+            initial={{ y: -24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative z-20 text-center"
+            className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-sm font-semibold text-cyan-300 mb-5">
-              <Orbit className="w-4 h-4" />
-              Galaxy Explorer
+            <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-cyan-200/80">
+              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1.5 font-semibold text-cyan-200">
+                <Orbit className="h-3.5 w-3.5" />
+                Galaxy Explorer
+              </span>
+              <span className="h-px w-10 bg-cyan-200/40" aria-hidden="true" />
+              <span className="font-mono text-white/60">{String(planets.length).padStart(2, "0")} Topics</span>
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold text-white drop-shadow-2xl mb-4 tracking-tight">
-              Explore the Universe
-              <span className="block mt-2 text-2xl md:text-4xl font-semibold bg-gradient-to-r from-cyan-300 via-emerald-200 to-violet-300 bg-clip-text text-transparent">
-                of DPDP Act 2023 Topics
+
+            <h1 className="mt-7 text-[13vw] font-bold leading-[0.92] tracking-[-0.03em] text-white drop-shadow-2xl sm:text-7xl lg:text-[6.5rem]">
+              Explore the
+              <br />
+              Universe
+              <span className="mt-4 block text-2xl font-semibold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+                <span className="bg-gradient-to-r from-cyan-300 via-emerald-200 to-violet-300 bg-clip-text text-transparent">of DPDP Act 2023 Topics</span>
               </span>
             </h1>
-            <p className="text-gray-200 text-lg max-w-2xl mx-auto drop-shadow-lg">
-              Navigate through the galaxy of data protection — each planet holds essential knowledge
-            </p>
-            <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+
+            <div className="mt-7 flex max-w-xl gap-4">
+              <span className="mt-1.5 h-12 w-px shrink-0 bg-gradient-to-b from-cyan-300 to-transparent" aria-hidden="true" />
+              <p className="text-base text-gray-200 drop-shadow md:text-lg">
+                Navigate through the galaxy of data protection — each planet holds essential knowledge
+              </p>
+            </div>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a
                 href="#topics"
-                className="inline-flex items-center gap-2 px-6 min-h-[46px] rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#032b25] font-semibold shadow-lg shadow-cyan-500/30 hover:brightness-110 transition"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 px-7 font-semibold text-[#032b25] shadow-lg shadow-cyan-500/30 transition hover:brightness-110"
               >
-                <Satellite className="w-4 h-4" /> Browse all topics
+                <Satellite className="h-4 w-4" /> Browse all topics
               </a>
               <Link
                 href="/scorecard"
-                className="inline-flex items-center gap-2 px-6 min-h-[46px] rounded-full border border-white/25 bg-white/10 backdrop-blur-sm text-white font-medium hover:bg-white/20 transition"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 font-medium text-white transition hover:bg-white/15"
               >
-                Take the free DPDPA assessment <ChevronRight className="w-4 h-4" />
+                Take the free DPDPA assessment <ChevronRight className="h-4 w-4" />
               </Link>
             </div>
           </motion.div>
 
+          {/* numbered index of the topics */}
+          <nav aria-label="DPDP Act topics" className="mt-12 hidden max-w-3xl border-t border-white/10 pt-5 md:block">
+            <ol className="grid grid-cols-2 gap-x-10 gap-y-1">
+              {planets.map((pl, i) => (
+                <li key={pl.id}>
+                  <Link
+                    href={pl.path}
+                    className="group flex items-center gap-4 rounded-lg py-1.5 text-sm text-gray-300 transition-colors hover:text-white"
+                  >
+                    <span className="font-mono text-xs text-cyan-300/70 group-hover:text-cyan-200">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="h-px w-4 bg-white/20 transition-all group-hover:w-8 group-hover:bg-cyan-300" aria-hidden="true" />
+                    {pl.name}
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
-        <p className="pointer-events-none absolute inset-x-0 bottom-6 z-20 text-center text-xs uppercase tracking-[0.3em] text-white/60">
-          Scroll to travel <span aria-hidden="true" className="ml-1">↓</span>
-        </p>
+
+        <div className="pointer-events-none absolute bottom-8 left-5 z-20 flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-white/60 md:left-8">
+          <span className="lg-scrollcue relative h-10 w-px overflow-hidden bg-white/20" aria-hidden="true" />
+          Scroll to travel
+        </div>
       </section>
 
       {/* ===== SCROLL JOURNEY: fly past each topic planet ===== */}

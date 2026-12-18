@@ -74,8 +74,7 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
       // the star system from the hero: we fly into it, it grows and fades
       const k = smooth((s + INTRO) / INTRO);
       if (posterRef.current) {
-        posterRef.current.style.transform = `scale(${(1 + k * 0.9).toFixed(3)})`;
-        posterRef.current.style.opacity = (1 - k * 0.55).toFixed(3);
+        posterRef.current.style.transform = `scale(${(1 + k * 0.7).toFixed(3)})`;
       }
       // two star layers zooming toward the camera, crossfading: endless flight
       starRefs.current.forEach((el, j) => {
@@ -96,6 +95,7 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
         if (t > -2.2 && !loaded.has(i)) {
           const img = imgRefs.current[i];
           if (img && img.dataset.src) {
+            if (img.dataset.srcset) img.srcset = img.dataset.srcset;
             img.src = img.dataset.src;
             loaded.add(i);
           }
@@ -206,17 +206,12 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
       className="relative"
       style={{ height: `${Math.round((N + 1.3) * 75)}svh` }}
     >
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#020a09]">
-        {/* the same deep space as the hero, which we fly into */}
-        <div ref={posterRef} className="absolute inset-0 will-change-transform" style={{ transformOrigin: "50% 50%" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/galaxy/nebula-1280.webp"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        {/* the site's own space background (same picture and shade as the fixed page
+            background, so the journey starts seamlessly), which we fly into */}
+        <div ref={posterRef} className="absolute inset-0 overflow-hidden will-change-transform" style={{ transformOrigin: "50% 50%" }}>
+          <div className="site-bg__photo absolute inset-0" />
+          <div className="site-bg__shade absolute inset-0" />
         </div>
         {/* stars rushing toward the camera */}
         {["/images/galaxy/stars-a.webp", "/images/galaxy/stars-b.webp"].map((src, j) => (
@@ -229,7 +224,7 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
             style={{ backgroundImage: `url(${src})`, backgroundSize: j ? "380px" : "512px" }}
           />
         ))}
-        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 35%, rgba(2,10,9,.85) 100%)" }} />
+        <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 45%, rgba(2,10,9,.4) 100%)" }} />
 
         {/* the topic planets */}
         {stops.map((st, i) => (
@@ -247,9 +242,11 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
                   imgRefs.current[i] = el;
                 }}
                 data-src={`/images/planets/big/${st.kind}.webp`}
+                data-srcset={`/images/planets/big/${st.kind}-520.webp 520w, /images/planets/big/${st.kind}.webp 900w`}
+                sizes="(min-width: 768px) 48vw, 78vw"
                 alt=""
-                width={560}
-                height={560}
+                width={900}
+                height={900}
                 decoding="async"
                 className="h-full w-full"
               />
@@ -269,10 +266,20 @@ export default function GalaxyJourney({ stops }: { stops: JourneyStop[] }) {
             }`}
             style={{ visibility: "hidden", pointerEvents: "none" }}
           >
-            <div className="mx-auto max-w-md text-center md:mx-0 md:text-left">
-              <p className="text-xs uppercase tracking-[0.3em] text-cyan-300/80">{st.category}</p>
-              <h3 className="mt-3 text-3xl font-semibold leading-tight text-white drop-shadow-lg md:text-5xl">{st.name}</h3>
-              <p className="mt-4 text-base text-gray-200 drop-shadow md:text-lg">{st.description}</p>
+            <div className="relative mx-auto max-w-md text-center md:mx-0 md:text-left">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 select-none font-mono text-[5.5rem] font-bold leading-none text-transparent md:-left-3 md:-top-20 md:translate-x-0 md:text-[9rem]"
+                style={{ WebkitTextStroke: "1px rgba(94,234,212,.28)" }}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="relative flex items-center justify-center gap-3 md:justify-start">
+                <span className="h-px w-8 bg-cyan-300/60" aria-hidden="true" />
+                <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-200/90">{st.category}</p>
+              </div>
+              <h3 className="relative mt-4 text-3xl font-bold leading-[1.05] tracking-tight text-white drop-shadow-lg md:text-6xl">{st.name}</h3>
+              <p className="relative mt-5 text-base text-gray-200 drop-shadow md:text-lg">{st.description}</p>
               <Link
                 href={st.path}
                 className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-300/10 px-6 text-sm font-medium text-cyan-100 transition-colors hover:bg-cyan-300/20"

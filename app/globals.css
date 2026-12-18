@@ -701,3 +701,27 @@ body {
   .country-lead::first-letter { float: none; font-size: inherit; margin: 0; color: inherit; }
   .country-guide > h2::before { color: #0a6648 !important; }
 }
+
+/* ===== Galaxy page hero (only transform/opacity: runs on the graphics card) ===== */
+.lg-drift { animation: lg-drift 14s ease-in-out infinite; will-change: transform; }
+@keyframes lg-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(-1.2%, 2%, 0) rotate(-2deg); }
+}
+.lg-scrollcue::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 40%;
+  background: linear-gradient(to bottom, transparent, #5eead4);
+  animation: lg-scrollcue 1.8s ease-in-out infinite;
+}
+@keyframes lg-scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(260%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-drift, .lg-scrollcue::after { animation: none; }
+}
