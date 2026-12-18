@@ -316,6 +316,21 @@ const sections = [
             knowledge-base snippets. Processing may occur outside India.
           </li>
           <li>
+            <strong>Google LLC (Google Translate website translator):</strong>{" "}
+            Our website offers a language menu that translates pages with
+            Google Translate. The translation script is loaded from Google only
+            when you choose a language other than English; until then, nothing
+            is sent to Google for translation. Once you choose a language, the
+            text of the pages you view is sent to Google to be translated, and
+            Google receives the technical data that any browser sends when it
+            loads a script, such as your IP address and browser information.
+            Our website does not send your name, email address or form entries
+            to Google on its own; only the text displayed on the page is
+            translated. Please do not use the translation feature while a page
+            shows personal information you do not want shared with Google. Translations are machine-generated; the English text is the
+            official version. Processing may occur outside India.
+          </li>
+          <li>
             <strong>Resend, Inc. (Resend outbound email and Resend Inbound):</strong>{" "}
             We use Resend to deliver transactional emails — such as responses
             to your contact requests, generated documents and assessment
@@ -577,6 +592,14 @@ const sections = [
             </ul>
           </li>
           <li>
+            <strong>Language Preference Cookie:</strong> <code>googtrans</code>{" "}
+            — set only when you choose a language from our language menu. It
+            records the language you picked so pages stay translated as you
+            move around the website, and it lasts up to one year. Choosing
+            English from the language menu deletes it. This cookie is not used
+            for analytics or advertising.
+          </li>
+          <li>
             <strong>Analytics Cookies:</strong> Google Analytics cookies (e.g.,{" "}
             <code>_ga</code>, <code>_gid</code>, <code>_gat</code>,{" "}
             <code>_gac_*</code>) that help us understand how visitors use the
@@ -643,7 +666,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mb-8 border-b border-white/10 pb-6 text-sm text-gray-400">
-            <strong>Last Updated:</strong> 27 October 2026
+            <strong>Last Updated:</strong> 18 December 2026
           </p>
 
           <div className="space-y-8 text-sm leading-relaxed text-gray-300">
