@@ -1,19 +1,11 @@
 import { renderToBuffer } from '@react-pdf/renderer';
 import { PDFDocument } from '@/components/generator/PDFDocument';
+import type { GeneratedDoc } from '@/lib/generator/types';
 
-export async function generatePDF(tool: string, type: string, formData: any, content: string) {
+// Renders a generated document to a PDF buffer on the server (emailed copy).
+export async function generatePDF(doc: GeneratedDoc) {
   try {
-    // ===== RENDER TO BUFFER (Server-side) =====
-    const pdfBuffer = await renderToBuffer(
-      PDFDocument({
-        tool,
-        type,
-        formData,
-        generatedContent: content,
-      })
-    );
-    
-    return pdfBuffer;
+    return await renderToBuffer(PDFDocument({ doc }));
   } catch (error) {
     console.error('PDF generation error:', error);
     throw error;
