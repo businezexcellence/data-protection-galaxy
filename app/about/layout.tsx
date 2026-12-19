@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/constants";
-import { ORG_ID } from "@/lib/seo";
+import { ORG_ID, authorId } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About Legal Galaxy | DPDP Act Experts in India",
@@ -24,6 +24,13 @@ const aboutSchema = {
     name: "Legal Galaxy",
     legalName: "Businezexcellence StartX LLP",
     url: SITE_URL,
+    foundingDate: "2021",
+    founder: { "@type": "Person", "@id": authorId("shilpi-kulshrestha"), name: "Shilpi Kulshrestha" },
+    employee: [
+      { "@type": "Person", "@id": authorId("shilpi-kulshrestha"), name: "Shilpi Kulshrestha", jobTitle: "Founder Partner" },
+      { "@type": "Person", "@id": authorId("vaibhav-pasrija"), name: "Vaibhav Pasrija", jobTitle: "Partner" },
+      { "@type": "Person", "@id": authorId("rojalin-panda"), name: "Rojalin Panda", jobTitle: "Executive, Legal and Corporate Affairs" },
+    ],
   },
 };
 

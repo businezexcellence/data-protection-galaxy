@@ -1,6 +1,8 @@
 
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/constants";
+import { ORG_ID } from "@/lib/seo";
+import { CONTACT_FAQS } from "./faqs";
 
 export const metadata: Metadata = {
   title: "Contact Legal Galaxy | DPDP & AI Governance Experts",
@@ -30,14 +32,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/contact`,
     siteName: "Legal Galaxy",
     type: "website",
-    images: [
-      {
-        url: "/images/contact-og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Legal Galaxy - Privacy & AI Governance",
-      },
-    ],
+    // preview image comes from app/contact/opengraph-image.tsx
   },
 
   twitter: {
@@ -48,10 +43,49 @@ export const metadata: Metadata = {
   },
 };
 
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Legal Galaxy",
+  url: `${SITE_URL}/contact`,
+  mainEntity: {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: "Legal Galaxy",
+    legalName: "Businezexcellence StartX LLP",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+91-8800138008",
+      email: "shilpi.kulshrestha@businezexcellence.com",
+      contactType: "customer service",
+      areaServed: "IN",
+      availableLanguage: ["English", "Hindi"],
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "10:00",
+        closes: "18:00",
+      },
+    },
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: CONTACT_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
 export default function ContactLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      {children}
+    </>
+  );
 }
