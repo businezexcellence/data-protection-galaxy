@@ -8,6 +8,8 @@ import { getGuideIcon } from "@/data/guide-icons";
 import { SITE_URL } from "@/lib/constants";
 import { ORG_REF, WEBSITE_ID } from "@/lib/seo";
 import "./guide-article.css";
+import "./guide-book.css";
+import { BookCover } from "@/components/guides/BookCover";
 
 const DESCRIPTION =
   "Free in-depth guides to India's DPDP Act 2023, the GDPR, CCPA/CPRA, cross-border transfers, DPIAs and the DPO role — with official sources.";
@@ -89,11 +91,11 @@ export default function GuidesPage() {
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 pb-24 pt-24 sm:px-6 lg:px-8 lg:pt-28">
         <nav aria-label="Breadcrumb" className="mb-8">
-          <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-gray-500">
+          <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-gray-400">
             <li><Link href="/" className="transition hover:text-white">Home</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-gray-700" /></li>
+            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-gray-600" /></li>
             <li><Link href="/resources" className="transition hover:text-white">Resources</Link></li>
-            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-gray-700" /></li>
+            <li aria-hidden="true"><ChevronRight className="h-3.5 w-3.5 text-gray-600" /></li>
             <li className="text-gray-300" aria-current="page">Guides</li>
           </ol>
         </nav>
@@ -122,7 +124,7 @@ export default function GuidesPage() {
                   <Icon className="h-4 w-4" />
                 </span>
                 <div>
-                  <dt className="text-[12px] text-gray-500">{k}</dt>
+                  <dt className="text-[12px] text-gray-400">{k}</dt>
                   <dd className="text-[15px] font-semibold text-white">{v}</dd>
                 </div>
               </div>
@@ -130,33 +132,44 @@ export default function GuidesPage() {
           </dl>
         </header>
 
-        {/* ===== FEATURED ===== */}
+        {/* ===== FEATURED ===== a book face-up on the desk */}
         <section aria-labelledby="featured-guide" className="mt-14">
-          <h2 id="featured-guide" className="text-[12px] font-bold uppercase tracking-[0.16em] text-gray-500">
+          <h2 id="featured-guide" className="text-[12px] font-bold uppercase tracking-[0.16em] text-gray-400">
             Start here
           </h2>
           <Link
             href={`/resources/guides/${featured.slug}`}
-            className="group mt-4 grid gap-8 overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-blue-600/[0.12] via-white/[0.02] to-cyan-500/[0.06] p-7 transition hover:border-cyan-400/30 sm:p-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]"
+            className="lg-bookcard group mt-5 grid items-center gap-8 rounded-3xl border border-white/[0.08] bg-black/30 p-6 transition hover:border-emerald-400/30 sm:p-10 md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[250px_minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10"
           >
+            <div className="mx-auto w-[180px] sm:w-[220px] md:w-full">
+              <BookCover
+                slug={featured.slug}
+                title={featured.title}
+                category={featured.category}
+                readTime={featured.readTime}
+                number={1}
+                titleAs="h3"
+                priority
+              />
+            </div>
             <div>
               <span className={`inline-flex items-center gap-2 rounded-full bg-gradient-to-r ${featured.categoryColor} px-3 py-1 text-xs font-semibold text-white`}>
                 <FeaturedIcon className="h-3.5 w-3.5" /> {featured.category}
               </span>
-              <h3 className="lg-serif mt-5 text-3xl font-semibold leading-tight text-white sm:text-[2.4rem]">
+              <p className="lg-serif mt-5 text-3xl font-semibold leading-tight text-white sm:text-[2.2rem]" aria-hidden="true">
                 {featured.title}
-              </h3>
-              <p className="mt-4 line-clamp-4 text-[15.5px] leading-7 text-gray-400">{featured.excerpt}</p>
-              <div className="mt-6 flex flex-wrap items-center gap-5 text-[13px] text-gray-500">
+              </p>
+              <p className="mt-4 line-clamp-4 text-[15.5px] leading-7 text-gray-300">{featured.excerpt}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-5 text-[13px] text-gray-400">
                 <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {featured.readTime}</span>
                 <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> Updated {featured.lastUpdated}</span>
               </div>
               <span className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black transition group-hover:-translate-y-0.5">
-                Read the complete guide <ArrowRight className="h-4 w-4" />
+                <BookOpen className="h-4 w-4" /> Open the complete guide <ArrowRight className="h-4 w-4" />
               </span>
             </div>
-            <div className="rounded-2xl border border-white/[0.07] bg-black/30 p-6">
-              <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-cyan-300">What you will learn</p>
+            <div className="rounded-2xl border border-white/[0.07] bg-black/30 p-6 md:col-span-2 lg:col-span-1">
+              <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-emerald-300">What you will learn</p>
               <ul className="mt-4 space-y-3">
                 {featured.keyTakeaways.slice(0, 5).map((t) => (
                   <li key={t} className="flex gap-3 text-[14px] leading-6 text-gray-300">
@@ -169,46 +182,39 @@ export default function GuidesPage() {
           </Link>
         </section>
 
-        {/* ===== ALL GUIDES ===== */}
+        {/* ===== ALL GUIDES ===== books standing on shelves */}
         <section aria-labelledby="all-guides" className="mt-16">
           <div className="flex items-end justify-between gap-4">
             <h2 id="all-guides" className="lg-serif text-[1.9rem] font-semibold text-white">All guides</h2>
-            <p className="text-[13px] text-gray-500">{guidesData.length} guides · updated regularly</p>
+            <p className="text-[13px] text-gray-400">{guidesData.length} guides · updated regularly</p>
           </div>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((g) => {
-              const GIcon = getGuideIcon(g.categoryIcon);
-              return (
-                <li key={g.slug}>
-                  <Link
-                    href={`/resources/guides/${g.slug}`}
-                    className="group flex h-full flex-col rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 transition hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-white/[0.045] hover:shadow-2xl hover:shadow-cyan-500/[0.07]"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
-                        <span className={`flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br ${g.categoryColor}`}>
-                          <GIcon className="h-4 w-4 text-white" />
-                        </span>
-                        {g.category}
-                      </span>
-                      <span className="flex items-center gap-1 text-[12px] text-gray-500">
-                        <Clock className="h-3.5 w-3.5" /> {g.readTime}
-                      </span>
-                    </div>
-                    <h3 className="lg-serif mt-5 text-[1.4rem] font-semibold leading-snug text-white">{g.title}</h3>
-                    <p className="mt-3 line-clamp-4 text-[14.5px] leading-6 text-gray-400">{g.excerpt}</p>
-                    <div className="mt-auto flex items-center justify-between border-t border-white/[0.07] pt-4 text-[12.5px]">
-                      <span className="text-gray-500">
-                        {g.sources?.length ? `${g.sources.length} sources · ` : ""}Updated {g.lastUpdated}
-                      </span>
-                      <span className="flex items-center gap-1 font-semibold text-blue-300 transition group-hover:text-cyan-300">
-                        Read <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-12 sm:gap-x-8 lg:grid-cols-3 lg:gap-x-10">
+            {rest.map((g, i) => (
+              <li key={g.slug}>
+                <Link href={`/resources/guides/${g.slug}`} className="lg-bookcard group block rounded-xl focus-visible:outline-none">
+                  <div className="mx-auto w-[82%] max-w-[230px]">
+                    <BookCover
+                      slug={g.slug}
+                      title={g.title}
+                      category={g.category}
+                      readTime={g.readTime}
+                      number={i + 2}
+                      titleAs="h3"
+                    />
+                  </div>
+                  <div className="lg-shelf -mx-2.5 sm:-mx-4 lg:-mx-5" aria-hidden="true" />
+                  <p className="mt-5 line-clamp-4 text-[13.5px] leading-6 text-gray-300 sm:text-[14.5px]">{g.excerpt}</p>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+                    <span className="text-gray-400">
+                      {g.sources?.length ? `${g.sources.length} sources · ` : ""}Updated {g.lastUpdated}
+                    </span>
+                    <span className="flex items-center gap-1 font-semibold text-emerald-300 transition group-hover:text-cyan-300">
+                      Open book <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
           </ul>
         </section>
 
@@ -222,7 +228,7 @@ export default function GuidesPage() {
             {PATHS.map((p) => (
               <div key={p.title} className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6">
                 <h3 className="text-[16px] font-semibold text-white">{p.title}</h3>
-                <p className="mt-1.5 text-[13.5px] leading-6 text-gray-500">{p.text}</p>
+                <p className="mt-1.5 text-[13.5px] leading-6 text-gray-400">{p.text}</p>
                 <ol className="mt-5 space-y-2">
                   {p.slugs.map((s, i) => {
                     const g = bySlug.get(s);
@@ -237,7 +243,7 @@ export default function GuidesPage() {
                             {i + 1}
                           </span>
                           <span className="flex-1">{g.title}</span>
-                          <ArrowRight className="h-4 w-4 text-gray-600 transition group-hover:translate-x-0.5 group-hover:text-cyan-300" />
+                          <ArrowRight className="h-4 w-4 text-gray-500 transition group-hover:translate-x-0.5 group-hover:text-cyan-300" />
                         </Link>
                       </li>
                     );

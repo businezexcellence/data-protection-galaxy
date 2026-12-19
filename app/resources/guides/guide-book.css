@@ -1,0 +1,421 @@
+/* =========================================================
+   Legal Galaxy — guides as books
+   1. .lg-book   : hardback cover (shelf + guide page hero)
+   2. .lg-shelf  : the shelf plank the books stand on
+   3. .lg-paper  : the printed page the guide is read on
+   4. .lg-leaf   : page-turn animation in "Read as a book" mode
+   Everything is CSS only and animates transform/opacity, so it stays fast.
+   ========================================================= */
+
+@layer components {
+  /* ---------- 1. book cover ---------- */
+  .lg-book {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    container-type: inline-size;
+    perspective: 1400px;
+  }
+  .lg-book__pages {
+    position: absolute;
+    inset: 1.6% -2.6% 1.6% 4%;
+    border-radius: 0 4px 4px 0;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 12%),
+      repeating-linear-gradient(90deg, #f6f1e4 0 1px, #ddd3bd 1px 2px);
+    box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.7);
+  }
+  .lg-book__cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 9% 9% 8% 16%;
+    border-radius: 3px 7px 7px 3px;
+    color: #fff;
+    background:
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 2px, rgba(0, 0, 0, 0.03) 2px 4px),
+      radial-gradient(120% 80% at 80% 10%, rgba(255, 255, 255, 0.14), transparent 55%),
+      linear-gradient(160deg, var(--c1), var(--c2));
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+      inset -6px 0 12px -6px rgba(0, 0, 0, 0.5),
+      0 22px 40px -14px rgba(0, 0, 0, 0.8);
+    transform-origin: left center;
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .lg-book__spine {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 10%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.14) 55%, rgba(0, 0, 0, 0.35) 92%, rgba(255, 255, 255, 0.08));
+  }
+  .lg-book__planet {
+    position: absolute;
+    right: -24%;
+    bottom: 11%;
+    width: 74%;
+    height: auto;
+    opacity: 0.92;
+    pointer-events: none;
+  }
+  .lg-book__top {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5em;
+    font-size: max(9px, 4.2cqw);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--foil);
+  }
+  .lg-book__rule {
+    position: relative;
+    display: block;
+    width: 34%;
+    height: 2px;
+    margin: 9% 0 7%;
+    background: var(--foil);
+    opacity: 0.8;
+  }
+  .lg-book__title {
+    position: relative;
+    margin: 0;
+    font-family: var(--font-guide-serif, "Source Serif 4"), Georgia, serif;
+    font-size: 10.6cqw;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    overflow-wrap: break-word;
+  }
+  .lg-book__cat {
+    position: relative;
+    margin: 6% 0 0;
+    font-size: max(10px, 4.6cqw);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .lg-book__foot {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5em;
+    margin-top: auto;
+    padding-top: 4%;
+    border-top: 1px solid color-mix(in srgb, var(--foil) 45%, transparent);
+    font-size: max(9px, 4cqw);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--foil);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  }
+
+  .lg-book__top,
+  .lg-book__foot { white-space: nowrap; }
+  /* small covers (phones): keep only the number and the read time */
+  @container (max-width: 180px) {
+    .lg-book__top span:first-child,
+    .lg-book__foot span:first-child { display: none; }
+    .lg-book__foot { justify-content: flex-end; }
+  }
+
+  /* the cover opens a little on hover / keyboard focus, showing the pages */
+  .lg-bookcard:hover .lg-book__cover,
+  .lg-bookcard:focus-visible .lg-book__cover {
+    transform: rotateY(-26deg);
+  }
+  .lg-book--hero:hover .lg-book__cover {
+    transform: rotateY(-14deg);
+  }
+
+  /* ---------- 2. shelf ---------- */
+  .lg-shelf {
+    position: relative;
+    height: 16px;
+    margin-top: -2px;
+    background: linear-gradient(180deg, #2f3f3b 0%, #1a2624 45%, #0c1312 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 18px 26px -8px rgba(0, 0, 0, 0.75);
+  }
+  .lg-shelf::before {
+    content: "";
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    top: -10px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
+  }
+
+  /* ---------- 4. page turn ---------- */
+  .lg-leaf {
+    position: fixed;
+    z-index: 45;
+    pointer-events: none;
+    border-radius: 3px 8px 8px 3px;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 30px, rgba(60, 45, 20, 0.07) 30px 32px) 64px 72px / calc(100% - 128px) calc(100% - 144px) no-repeat,
+      linear-gradient(90deg, #e6dcc6 0%, #f7f2e7 18%, #fbf8f0 70%, #ece3cf 100%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+  .lg-leaf::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.25));
+    opacity: 0;
+    animation: lgLeafShade 0.62s ease-in forwards;
+  }
+  .lg-leaf--next {
+    transform-origin: left center;
+    animation: lgLeafNext 0.62s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+  }
+  .lg-leaf--prev {
+    transform-origin: right center;
+    animation: lgLeafPrev 0.62s cubic-bezier(0.45, 0.05, 0.3, 1) forwards;
+  }
+  @keyframes lgLeafNext {
+    from { transform: perspective(2200px) rotateY(0deg); }
+    to { transform: perspective(2200px) rotateY(-180deg); }
+  }
+  @keyframes lgLeafPrev {
+    from { transform: perspective(2200px) rotateY(0deg); }
+    to { transform: perspective(2200px) rotateY(180deg); }
+  }
+  @keyframes lgLeafShade {
+    to { opacity: 1; }
+  }
+
+  /* "Read as a book": chapters that are not on the open page */
+  .lg-bookmode [data-book-off] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lg-book__cover { transition: none; }
+    .lg-bookcard:hover .lg-book__cover,
+    .lg-book--hero:hover .lg-book__cover { transform: none; }
+    .lg-leaf { display: none; }
+  }
+}
+
+/* ---------- 3. the printed page ----------
+   Not in a layer on purpose: it has to win over the dark-theme colours
+   written into the guide HTML (Tailwind utilities such as text-white). */
+.lg-paper {
+  --lg-ink: #16191d;
+  --lg-body: #2a2f35;
+  --lg-muted: #59616c;
+  --lg-faint: #636b76;
+  --lg-line: rgba(70, 52, 20, 0.16);
+  --lg-panel: rgba(110, 85, 35, 0.05);
+  --lg-accent: #0f766e;
+  --lg-accent-2: #047857;
+  --lg-link: #0b6b5f;
+  position: relative;
+  color: var(--lg-body);
+  background:
+    radial-gradient(140% 90% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+    #f6f0e2;
+  border-radius: 4px 10px 10px 4px;
+  padding: 24px 16px 36px 22px;
+  box-shadow:
+    1px 1px 0 #e7dfcb,
+    3px 3px 0 #f2ebdb,
+    4px 4px 0 #ddd3bc,
+    6px 6px 0 #efe7d5,
+    7px 7px 0 #d7ccb3,
+    0 30px 70px -20px rgba(0, 0, 0, 0.7);
+}
+.lg-paper::before {
+  /* the inner margin by the spine */
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(90deg, rgba(70, 48, 12, 0.2), rgba(70, 48, 12, 0.05) 55%, rgba(70, 48, 12, 0));
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .lg-paper {
+    padding: 56px 64px 64px 76px;
+  }
+}
+.lg-paper ::selection {
+  background: rgba(15, 118, 110, 0.22);
+  color: #0b0d10;
+}
+
+/* body text: book serif, comfortable measure */
+.lg-paper .lg-article {
+  font-family: var(--font-guide-serif, "Source Serif 4"), Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--lg-body);
+  counter-reset: lgch;
+}
+@media (min-width: 640px) {
+  .lg-paper .lg-article {
+    font-size: 1.1875rem;
+  }
+}
+.lg-paper .lg-article .lg-lead { color: #1f2328; }
+.lg-paper .lg-article > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.1em 0 0;
+  font-size: 3.4em;
+  line-height: 0.85;
+  font-weight: 700;
+  color: var(--lg-accent);
+}
+
+/* chapters */
+.lg-paper .lg-article h2:not(.not-prose *) {
+  counter-increment: lgch;
+  color: var(--lg-ink);
+  border-top-color: var(--lg-line);
+}
+.lg-paper .lg-article h2:not(.not-prose *)::before {
+  content: "Chapter " counter(lgch);
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  margin-bottom: 0.45rem;
+  border-radius: 0;
+  background: none;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lg-accent);
+}
+/* in book mode every chapter starts its own page, so no divider line above it */
+.lg-paper.lg-bookmode .lg-article h2:not(.not-prose *) {
+  margin-top: 0.4rem;
+  padding-top: 0;
+  border-top: 0;
+}
+.lg-paper .lg-article h3:not(.not-prose *),
+.lg-paper .lg-article h4:not(.not-prose *),
+.lg-paper .lg-article strong { color: var(--lg-ink); }
+.lg-paper .lg-article em { color: inherit; }
+.lg-paper .lg-article a:not(.not-prose *):not(.lg-cite a) {
+  color: var(--lg-link);
+  text-decoration-color: rgba(11, 107, 95, 0.4);
+}
+.lg-paper .lg-article a:not(.not-prose *):not(.lg-cite a):hover { color: #064e3b; }
+.lg-paper .lg-article ul:not(.not-prose *):not(.lg-checklist) > li::before {
+  background: var(--lg-accent);
+  box-shadow: none;
+}
+.lg-paper .lg-article blockquote:not(.not-prose *) { color: var(--lg-body); }
+.lg-paper .lg-article code:not(.not-prose *) {
+  background: rgba(70, 52, 20, 0.08);
+  color: #0f5f57;
+}
+.lg-paper .lg-article pre:not(.not-prose *) { background: rgba(70, 52, 20, 0.05); }
+.lg-paper .lg-cite a {
+  color: #0f5f57;
+  background: rgba(15, 118, 110, 0.12);
+}
+.lg-paper .lg-cite a:hover {
+  color: #fff;
+  background: #0f766e;
+}
+
+/* callouts with ink-strength colours */
+.lg-paper .lg-callout { --c: #0f766e; background: color-mix(in srgb, var(--c) 7%, #fbf8ef); }
+.lg-paper .lg-callout--tip { --c: #4d7c0f; }
+.lg-paper .lg-callout--warn { --c: #b45309; }
+.lg-paper .lg-callout--key { --c: #047857; }
+
+/* tables */
+.lg-paper .lg-table-wrap { background: rgba(255, 255, 255, 0.45); }
+.lg-paper .lg-table-wrap thead th {
+  color: var(--lg-ink);
+  background: rgba(70, 52, 20, 0.07);
+}
+.lg-paper .lg-table-wrap tbody th { color: var(--lg-ink); }
+.lg-paper .lg-table-wrap tbody td { color: #353b42; }
+.lg-paper .lg-table-wrap tbody th,
+.lg-paper .lg-table-wrap tbody td { border-top-color: rgba(70, 52, 20, 0.1); }
+.lg-paper .lg-table-wrap tbody tr:nth-child(even) { background: rgba(70, 52, 20, 0.035); }
+.lg-paper .lg-table-wrap tbody tr:hover { background: rgba(15, 118, 110, 0.06); }
+
+/* steps, sources, checklist markers */
+.lg-paper .lg-article .lg-steps > li::before {
+  color: #064e3b;
+  background: rgba(15, 118, 110, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.35);
+}
+.lg-paper .lg-article .lg-steps > li::after { background: linear-gradient(rgba(15, 118, 110, 0.3), rgba(15, 118, 110, 0.03)); }
+.lg-paper .lg-article ol.lg-sources > li::before { color: #0f5f57; }
+.lg-paper .lg-faq details[open],
+.lg-paper .lg-article .lg-faq-list details[open] {
+  border-color: rgba(15, 118, 110, 0.35);
+  background: rgba(15, 118, 110, 0.05);
+}
+
+/* dark-theme utility classes written into older guide HTML */
+.lg-paper .text-white,
+.lg-paper .text-gray-100,
+.lg-paper .text-gray-200 { color: var(--lg-ink); }
+.lg-paper .text-gray-300 { color: #353b42; }
+.lg-paper .text-gray-400 { color: #48505a; }
+.lg-paper .text-gray-500,
+.lg-paper .text-gray-600 { color: #59616c; }
+.lg-paper .text-blue-300,
+.lg-paper .text-blue-400 { color: #1d4ed8; }
+.lg-paper .hover\:text-blue-300:hover { color: #1e3a8a; }
+.lg-paper .hover\:text-gray-200:hover,
+.lg-paper .hover\:text-white:hover { color: var(--lg-ink); }
+.lg-paper .text-gray-700 { color: #7a828c; }
+.lg-paper .group:hover .group-hover\:text-gray-500 { color: #48505a; }
+.lg-paper .hover\:border-white\/20:hover { border-color: rgba(70, 52, 20, 0.3); }
+.lg-paper .text-cyan-300,
+.lg-paper .text-cyan-400 { color: #0e7490; }
+.lg-paper .text-green-400,
+.lg-paper .text-emerald-400 { color: #15803d; }
+.lg-paper .text-yellow-400 { color: #a16207; }
+.lg-paper .text-red-400 { color: #b91c1c; }
+.lg-paper .border-white\/10,
+.lg-paper .border-white\/\[0\.06\],
+.lg-paper .border-white\/\[0\.07\],
+.lg-paper .border-white\/\[0\.08\] { border-color: rgba(70, 52, 20, 0.16); }
+.lg-paper .bg-white\/\[0\.015\],
+.lg-paper .bg-white\/\[0\.02\],
+.lg-paper .bg-white\/\[0\.03\],
+.lg-paper .bg-black\/20 { background-color: rgba(110, 85, 35, 0.05); }
+.lg-paper .bg-white\/\[0\.05\] { background-color: rgba(110, 85, 35, 0.07); }
+.lg-paper .hover\:bg-white\/\[0\.06\]:hover { background-color: rgba(110, 85, 35, 0.09); }
+.lg-paper .bg-blue-500\/5 { background-color: rgba(29, 78, 216, 0.06); }
+.lg-paper .bg-blue-500\/10 { background-color: rgba(29, 78, 216, 0.1); }
+.lg-paper .border-blue-500\/20 { border-color: rgba(29, 78, 216, 0.25); }
+.lg-paper .bg-green-500\/5 { background-color: rgba(21, 128, 61, 0.07); }
+.lg-paper .border-green-500\/20 { border-color: rgba(21, 128, 61, 0.28); }
+.lg-paper .bg-yellow-500\/5 { background-color: rgba(161, 98, 7, 0.07); }
+.lg-paper .border-yellow-500\/20 { border-color: rgba(161, 98, 7, 0.3); }
+
+@media print {
+  .lg-paper {
+    background: #fff !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .lg-paper::before { display: none; }
+}
