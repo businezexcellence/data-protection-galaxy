@@ -41,6 +41,8 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error('generator-pdf error:', error);
-    return NextResponse.json({ success: false, message: 'Could not create the PDF' }, { status: 500 });
+    // the short reason helps diagnose hosting problems from the browser console
+    const detail = error instanceof Error ? error.message.slice(0, 300) : String(error).slice(0, 300);
+    return NextResponse.json({ success: false, message: 'Could not create the PDF', detail }, { status: 500 });
   }
 }

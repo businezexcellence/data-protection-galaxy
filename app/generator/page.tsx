@@ -306,12 +306,17 @@ export default function GeneratorPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ tool: toolId, formData: data }),
       });
-      if (!res.ok) throw new Error(`PDF request failed: ${res.status}`);
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        throw new Error(`PDF request failed: ${res.status}${j.detail ? ` (${j.detail})` : ""}`);
+      }
       download(await res.blob(), `${fileBase(doc)}.pdf`);
       say("PDF downloaded");
     } catch (err) {
       console.error(err);
-      say("Could not create the PDF. Please try Word or Print instead.");
+      // fall back to the browser's own PDF: the print dialog with "Save as PDF"
+      say('Opening the print window: choose "Save as PDF" to save it.');
+      printDoc();
     }
     setBusy("");
   }
@@ -366,7 +371,10 @@ export default function GeneratorPage() {
       if (res.ok && json.success) {
         setSent(true);
         setConsent(false);
-      } else setSendError(json.message || "Something went wrong. Please try again.");
+      } else {
+        if (json.detail) console.error("Email error:", json.detail);
+        setSendError(json.message || "Something went wrong. Please try again.");
+      }
     } catch {
       setSendError("Could not send the email. Please check your connection and try again.");
     }

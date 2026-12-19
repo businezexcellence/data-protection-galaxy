@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     //   { protocol: 'https', hostname: 'images.example.com' },
     // ],
   },
+  // PDF library runs from node_modules on the server (recommended for @react-pdf/renderer on Vercel)
+  serverExternalPackages: ['@react-pdf/renderer'],
   transpilePackages: ['three', '@react-three/fiber', '@react-three/drei'],
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],

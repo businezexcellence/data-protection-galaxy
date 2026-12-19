@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { generatePDF } from '@/app/lib/pdf-generator';
 import { buildDocument } from '@/lib/generator/build';
-import { fileBase } from '@/lib/generator/render';
+import { fileBase, toHtml } from '@/lib/generator/render';
 import { getTool } from '@/lib/generator/tools';
 
 function getResend() {
@@ -365,9 +365,17 @@ try {
     }
 
     // ===== BUILD THE DOCUMENT AND ITS PDF =====
+    // If the PDF cannot be made on this server, the email still goes out
+    // with the document as a Word file, so the user always gets it.
     const doc = buildDocument(tool, formData || {});
-    const pdfBuffer = await generatePDF(doc);
-    const pdfBase64 = pdfBuffer.toString('base64');
+    let attachment: { filename: string; content: string };
+    try {
+      const pdfBuffer = await generatePDF(doc);
+      attachment = { filename: `${fileBase(doc)}.pdf`, content: Buffer.from(pdfBuffer).toString('base64') };
+    } catch (pdfError) {
+      console.error('Generator PDF failed, sending Word file instead:', pdfError);
+      attachment = { filename: `${fileBase(doc)}.doc`, content: Buffer.from('\ufeff' + toHtml(doc, true), 'utf8').toString('base64') };
+    }
 
     // ===== SEND EMAIL =====
     const resend = getResend();
@@ -462,12 +470,7 @@ BusinezExcellence StartX LLP
 © ${new Date().getFullYear()} Legal Galaxy. All rights reserved.
 This document is for informational purposes and does not constitute legal advice.
 `,
-      attachments: [
-        {
-          filename: `${fileBase(doc)}.pdf`,
-          content: pdfBase64,
-        },
-      ],
+      attachments: [attachment],
     });
 
     if (error) {
@@ -507,8 +510,9 @@ This document is for informational purposes and does not constitute legal advice
     });
   } catch (error) {
     console.error('Error:', error);
+    const detail = error instanceof Error ? error.message.slice(0, 300) : String(error).slice(0, 300);
     return NextResponse.json(
-      { success: false, message: 'Server error' },
+      { success: false, message: 'Server error', detail },
       { status: 500 }
     );
   }
