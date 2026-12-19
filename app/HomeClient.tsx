@@ -402,7 +402,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               </p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
-            <HomePhoto photo={homePhotos.quickAnswers} width={900} className="lg:col-span-2 h-56 sm:h-72 lg:h-[440px] rounded-2xl border border-white/10" />
+            <HomePhoto photo={homePhotos.quickAnswers} width={900} sizes="(min-width: 1024px) 60vw, 100vw" className="lg:col-span-2 h-56 sm:h-72 lg:h-[440px] rounded-2xl border border-white/10" />
             <div className="grid gap-3 lg:col-span-3">
               {HOME_FAQS.map((item, i) => (
                 <details
@@ -461,7 +461,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 ))}
               </div>
              </div>
-              <HomePhoto photo={homePhotos.generator} width={700} className="h-44 md:h-auto md:min-h-[170px] md:w-72 flex-shrink-0 rounded-xl border border-white/10" />
+              <HomePhoto photo={homePhotos.generator} width={600} sizes="(min-width: 768px) 288px, 100vw" className="h-44 md:h-auto md:min-h-[170px] md:w-72 flex-shrink-0 rounded-xl border border-white/10" />
             </div>
           </motion.div>
 
@@ -497,7 +497,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                   className="group bg-white/5 border border-white/10 rounded-xl p-5 hover:bg-white/10 hover:border-cyan-500/30 transition-all overflow-hidden"
                 >
                   {insightPhotos[idx] && (
-                    <HomePhoto photo={insightPhotos[idx]} width={700} linked={false} className="-mx-5 -mt-5 mb-4 h-40 border-b border-white/10" />
+                    <HomePhoto photo={insightPhotos[idx]} width={640} sizes="(min-width: 768px) 30vw, 100vw" linked={false} className="-mx-5 -mt-5 mb-4 h-40 border-b border-white/10" />
                   )}
                   <div className="inline-block px-2 py-0.5 rounded-full bg-blue-500/20 border border-blue-500/30 text-xs text-blue-400 mb-3">
                     {insight.category}
@@ -549,7 +549,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                   className="group bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/15 hover:border-cyan-500/30 transition-all overflow-hidden flex flex-col sm:flex-row gap-5"
                 >
                   {guidePhotos[idx] && (
-                    <HomePhoto photo={guidePhotos[idx]} width={600} linked={false} className="-mx-6 -mt-6 h-40 sm:mx-0 sm:mt-0 sm:h-auto sm:w-40 flex-shrink-0 rounded-none sm:rounded-lg border-b sm:border border-white/10" />
+                    <HomePhoto photo={guidePhotos[idx]} width={600} sizes="(min-width: 640px) 160px, 100vw" linked={false} className="-mx-6 -mt-6 h-40 sm:mx-0 sm:mt-0 sm:h-auto sm:w-40 flex-shrink-0 rounded-none sm:rounded-lg border-b sm:border border-white/10" />
                   )}
                   <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between mb-3">
@@ -608,7 +608,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                   className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:bg-white/10 hover:border-cyan-500/30 transition-all overflow-hidden"
                 >
                   {caseStudyPhotos[idx] && (
-                    <HomePhoto photo={caseStudyPhotos[idx]} width={900} linked={false} className="-mx-6 -mt-6 mb-5 h-44 border-b border-white/10" />
+                    <HomePhoto photo={caseStudyPhotos[idx]} width={900} sizes="(min-width: 768px) 45vw, 100vw" linked={false} className="-mx-6 -mt-6 mb-5 h-44 border-b border-white/10" />
                   )}
                   <div className="flex items-center gap-2 mb-3">
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-blue-500/20 border border-blue-500/30 text-xs text-blue-400">
@@ -643,7 +643,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
 
               {/* Left - Text */}
               <div className="space-y-4">
-                <HomePhoto photo={homePhotos.bookDemo} width={900} className="h-48 sm:h-56 rounded-xl border border-white/10 mb-2" />
+                <HomePhoto photo={homePhotos.bookDemo} width={900} sizes="(min-width: 1024px) 45vw, 100vw" className="h-48 sm:h-56 rounded-xl border border-white/10 mb-2" />
                 <h2 className="text-2xl md:text-3xl font-bold text-white">
                   Free Talk to Our <span className="text-white/80">DPDP Act Experts</span>
                 </h2>
@@ -936,7 +936,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               </p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
-            <HomePhoto photo={homePhotos.whyLegalGalaxy} width={900} className="h-56 sm:h-72 lg:h-auto lg:min-h-[420px] rounded-xl border border-white/10" />
+            <HomePhoto photo={homePhotos.whyLegalGalaxy} width={900} sizes="(min-width: 1024px) 30vw, 100vw" className="h-56 sm:h-72 lg:h-auto lg:min-h-[420px] rounded-xl border border-white/10" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:col-span-2">
               {[
                 { icon: Shield, title: "Expert-Built Content", desc: "Created by corporate lawyers and privacy specialists with 10+ years of experience" },
@@ -981,7 +981,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 <Link key={idx} href={item.href} className="group w-full max-w-xs">
                   <div className="relative overflow-hidden bg-white/10 border border-white/20 rounded-xl p-6 pt-24 text-center hover:bg-white/15 transition-all hover:scale-105">
                     <div className="absolute inset-0">
-                      <HomePhoto photo={item.photo} width={600} linked={false} hideCredit className="h-full w-full" />
+                      <HomePhoto photo={item.photo} width={600} sizes="(min-width: 768px) 280px, 100vw" linked={false} hideCredit className="h-full w-full" />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/10" />
                     <p className="absolute top-1.5 right-2 z-10 text-[9px] text-white/60">Photo: {item.photo.photographer} / Unsplash</p>

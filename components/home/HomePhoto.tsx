@@ -31,7 +31,7 @@ export default function HomePhoto({
   sizes = "(min-width: 1024px) 40vw, 100vw",
 }: Props) {
   // offer a few file sizes so phones and small cards download less
-  const widths = [400, 700, 1000, 1400].filter((w) => w <= Math.max(width, 400) * 1.5);
+  const widths = [320, 480, 640, 960, 1280].filter((w) => w <= Math.max(width, 480) * 1.5);
   return (
     <figure className={`relative overflow-hidden bg-white/5 ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

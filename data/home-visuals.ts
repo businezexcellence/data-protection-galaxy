@@ -188,7 +188,7 @@ export function pickCardPhotos(items: { title: string; tag: string }[]): HomePho
 
 export function homePhotoSrc(photo: HomePhoto, width: number): string {
   if (!photo.src.startsWith("https://images.unsplash.com/")) return photo.src;
-  return `${photo.src}?w=${width}&q=80&auto=format&fit=crop`;
+  return `${photo.src}?w=${width}&q=60&auto=format&fit=crop`;
 }
 
 export function homeWithUtm(url: string): string {

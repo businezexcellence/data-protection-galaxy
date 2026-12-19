@@ -12,7 +12,9 @@ const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
   display: "swap",
-  preload: false,
+  // preloaded so the hero headline does not jump when the font arrives (CLS)
+  preload: true,
+  adjustFontFallback: true,
 });
 
 const geistMono = Geist_Mono({
