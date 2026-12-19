@@ -80,7 +80,7 @@ const InsightCard = ({ insight, index }: InsightCardProps) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: Math.min(index, 5) * 0.04 }}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#0a0f1f]/70 transition-colors duration-300 hover:border-fuchsia-300/40"
+      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#0a0f1f]/70 transition-colors duration-300 hover:border-emerald-300/40"
     >
       {/* the category planet, peeking in from the corner */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -95,13 +95,13 @@ const InsightCard = ({ insight, index }: InsightCardProps) => {
       />
       <Link href={`/insight/${insight.slug}`} className="relative flex h-full flex-col p-6 pt-7">
       {/* Category Tag */}
-      <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-xs font-semibold text-fuchsia-100">
+      <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-xs font-semibold text-emerald-100">
         <Icon className="w-3.5 h-3.5" />
         {insight.category}
       </div>
 
       {/* Title */}
-      <h3 className="mb-3 pr-16 text-lg font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-fuchsia-100">
+      <h3 className="mb-3 pr-16 text-lg font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-emerald-100">
         {insight.title}
       </h3>
 
@@ -169,7 +169,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }: PaginationProps) 
           onClick={() => onPageChange(page)}
           className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
             currentPage === page
-              ? "bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-fuchsia-500/30"
+              ? "bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-lg shadow-emerald-500/25"
               : "text-gray-400 hover:text-white hover:bg-white/10"
           }`}
         >
@@ -241,21 +241,21 @@ const HeroPlanets = () => {
   return (
     <div ref={ref} className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       {/* big magenta giant, far right */}
-      <div data-depth="0.12" className="absolute -right-[30vw] top-[8svh] w-[95vw] opacity-50 md:-right-[10vw] md:top-[10svh] md:w-[min(54vw,900px)] md:opacity-100">
+      <div data-depth="0.12" className="absolute -right-[38vw] top-16 w-[80vw] opacity-40 md:-right-[8vw] md:-top-[6vw] md:w-[min(36vw,560px)] md:opacity-90">
         <div className="lg-float-slow">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img {...planetSrc("magenta")} sizes="(min-width: 768px) 54vw, 95vw" alt="" width={1000} height={1000} fetchPriority="high" decoding="async" className="h-auto w-full" />
+          <img {...planetSrc("magenta")} sizes="(min-width: 768px) 36vw, 80vw" alt="" width={1000} height={1000} fetchPriority="high" decoding="async" className="h-auto w-full" />
         </div>
       </div>
       {/* neon ringed planet, nearer */}
-      <div data-depth="0.3" className="absolute right-[38vw] top-[58svh] hidden w-[min(22vw,360px)] md:block">
+      <div data-depth="0.3" className="absolute right-[27vw] top-[150px] hidden w-[min(12vw,190px)] lg:block">
         <div className="lg-float">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img {...planetSrc("neon")} sizes="22vw" alt="" width={1000} height={1000} decoding="async" className="h-auto w-full" />
+          <img {...planetSrc("neon")} sizes="12vw" alt="" width={1000} height={1000} decoding="async" className="h-auto w-full" />
         </div>
       </div>
       {/* small mint moon, nearest */}
-      <div data-depth="0.5" className="absolute right-[6vw] top-[66svh] w-[22vw] md:right-[30vw] md:top-[16svh] md:w-[min(8vw,130px)]">
+      <div data-depth="0.5" className="absolute right-[4vw] top-24 hidden w-[min(6vw,96px)] md:block md:right-[33vw]">
         <div className="lg-float-fast">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img {...planetSrc("mint")} sizes="(min-width: 768px) 8vw, 22vw" alt="" width={600} height={600} decoding="async" className="h-auto w-full" />
@@ -315,12 +315,12 @@ export default function InsightClient() {
 
   return (
     <main className="min-h-screen text-white relative overflow-x-clip pb-16">
-      {/* ===== HERO ===== (no background of its own: the site's space photo shows through) */}
-      <section className="relative isolate flex min-h-[100svh] flex-col justify-center px-4 pt-28 pb-20 md:pt-32">
+      {/* ===== HERO ===== compact, so the insight cards are visible straight away (the site's space photo shows through) */}
+      <section className="relative isolate overflow-hidden pt-24 pb-5 md:pt-28 md:pb-6">
         <HeroPlanets />
-        <div className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(60% 55% at 22% 50%, rgba(5,6,20,.55), transparent 75%)" }} />
-        <div className="max-w-7xl mx-auto w-full relative z-10">
-        <div className="flex items-start gap-4 mb-10">
+        <div className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(60% 80% at 22% 50%, rgba(5,6,20,.55), transparent 75%)" }} />
+        <div className="max-w-7xl mx-auto w-full relative z-10 px-4">
+        <div className="flex items-start gap-4 mb-4">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-gray-300 hover:text-white transition-colors group"
@@ -331,13 +331,13 @@ export default function InsightClient() {
         </div>
 
         <motion.div
-          initial={{ y: -30 }}
+          initial={{ y: -16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-fuchsia-300/30 bg-fuchsia-400/10 text-sm font-semibold text-fuchsia-100">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-emerald-300/30 bg-emerald-400/10 text-sm font-semibold text-emerald-100">
               <BookOpen className="w-4 h-4" />
               Latest Insights
             </div>
@@ -346,49 +346,25 @@ export default function InsightClient() {
               {insightsData.length} insights · {orbitStops.length} categories
             </span>
           </div>
-          <h1 className="mt-6 text-[22vw] font-bold leading-[0.9] tracking-[-0.04em] text-white drop-shadow-2xl sm:text-8xl lg:text-[9rem]">
+          <h1 className="mt-3 text-5xl font-bold leading-none tracking-[-0.03em] text-white drop-shadow-2xl md:text-6xl">
             Insights
           </h1>
-          <div className="mt-6 flex gap-4">
-            <span className="mt-1.5 h-14 w-px shrink-0 bg-gradient-to-b from-fuchsia-300 to-transparent" aria-hidden="true" />
-            <p className="text-gray-200 text-lg drop-shadow-lg">
-              In-depth analysis and practical guidance on India&apos;s Digital Personal Data Protection Act,
-              GDPR, cross-border transfers and global privacy law &mdash; from the data-privacy team at Legal Galaxy.
-            </p>
-          </div>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#all-insights-grid"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-500 px-7 font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:brightness-110"
-            >
-              Browse all insights
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-7 font-medium text-white transition hover:bg-white/15"
-            >
-              Message Us
-            </Link>
-          </div>
+          <p className="mt-3 text-gray-200 text-base md:text-lg drop-shadow-lg">
+            In-depth analysis and practical guidance on India&apos;s Digital Personal Data Protection Act,
+            GDPR, cross-border transfers and global privacy law &mdash; from the data-privacy team at Legal Galaxy.
+          </p>
         </motion.div>
-        </div>
-        <div className="pointer-events-none absolute bottom-8 left-5 z-20 flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-white/60 md:left-8">
-          <span className="lg-scrollcue relative h-10 w-px overflow-hidden bg-white/20" aria-hidden="true" />
-          Scroll through the categories
         </div>
       </section>
 
-      {/* ===== CATEGORY ORBIT (scroll animation) ===== */}
-      <CategoryOrbit stops={orbitStops} onPick={pickFromOrbit} />
-
       {/* ===== ALL INSIGHTS ===== */}
-      <div id="all-insights-grid" ref={gridRef} className="max-w-7xl mx-auto relative z-10 px-4 pt-16 scroll-mt-24">
+      <div id="all-insights-grid" ref={gridRef} className="max-w-7xl mx-auto relative z-10 px-4 pt-2 scroll-mt-24">
         {/* ===== CATEGORY FILTERS ===== */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-wrap gap-2 mb-10"
+          className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
         >
           {categories.map((category) => {
             const isActive = selectedCategory === category.id;
@@ -398,9 +374,9 @@ export default function InsightClient() {
                 key={category.id}
                 onClick={() => handleCategoryChange(category.id)}
                 aria-pressed={isActive}
-                className={`inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full text-sm font-medium transition-all ${
+                className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap pl-1.5 pr-4 py-1.5 rounded-full text-sm font-medium transition-all ${
                   isActive
-                    ? "bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white shadow-lg shadow-fuchsia-500/30"
+                    ? "bg-gradient-to-r from-cyan-500 to-emerald-500 text-white shadow-lg shadow-emerald-500/25"
                     : "bg-black/35 border border-white/15 text-gray-300 hover:text-white hover:bg-white/10"
                 }`}
               >
@@ -444,6 +420,12 @@ export default function InsightClient() {
           />
         )}
 
+      </div>
+
+      {/* ===== CATEGORY ORBIT (scroll animation), after the articles ===== */}
+      <CategoryOrbit stops={orbitStops} onPick={pickFromOrbit} />
+
+      <div className="max-w-7xl mx-auto relative z-10 px-4">
         {/* ===== CTA / MESSAGE US ===== */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -455,7 +437,7 @@ export default function InsightClient() {
             <span className="text-gray-200">Have questions about data protection?</span>
             <Link
               href="/contact"
-              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white font-medium hover:scale-105 transition-all shadow-lg shadow-fuchsia-500/30"
+              className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 text-white font-medium hover:scale-105 transition-all shadow-lg shadow-emerald-500/25"
             >
               Message Us
             </Link>

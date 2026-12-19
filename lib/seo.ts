@@ -8,6 +8,13 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const authorId = (slug: string) => `${SITE_URL}/authors/${slug}#person`;
 
 /** Square PNG logo (Google needs at least 112x112). */
+/** Legal review: every guide, insight and law page is reviewed by Shilpi Kulshrestha (CS, LLB). */
+export const REVIEWER_REF = {
+  "@type": "Person",
+  "@id": authorId("shilpi-kulshrestha"),
+  name: "Shilpi Kulshrestha",
+  url: `${SITE_URL}/authors/shilpi-kulshrestha`,
+} as const;
 export const LOGO_URL = `${SITE_URL}/images/logo.png`;
 
 /** Reference to the site's Organization entity (use as publisher / provider). */

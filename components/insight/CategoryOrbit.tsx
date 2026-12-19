@@ -136,8 +136,8 @@ export default function CategoryOrbit({ stops, onPick }: { stops: OrbitStop[]; o
   const Card = ({ st, i }: { st: OrbitStop; i: number }) => (
     <div className="max-w-md">
       <div className="flex items-center gap-3">
-        <span className="h-px w-8 bg-fuchsia-300/70" aria-hidden="true" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-fuchsia-200/90">
+        <span className="h-px w-8 bg-emerald-300/70" aria-hidden="true" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-emerald-200/90">
           {String(i + 1).padStart(2, "0")} · {st.count} {st.count === 1 ? "insight" : "insights"}
         </span>
       </div>
@@ -145,7 +145,7 @@ export default function CategoryOrbit({ stops, onPick }: { stops: OrbitStop[]; o
       <ul className="mt-6 space-y-3">
         {st.latest.map((a) => (
           <li key={a.slug}>
-            <Link href={`/insight/${a.slug}`} className="group block rounded-xl border border-white/10 bg-black/30 px-4 py-3 transition-colors hover:border-fuchsia-300/40 hover:bg-black/45">
+            <Link href={`/insight/${a.slug}`} className="group block rounded-xl border border-white/10 bg-black/30 px-4 py-3 transition-colors hover:border-emerald-300/40 hover:bg-black/45">
               <span className="line-clamp-2 text-sm font-medium text-gray-100 group-hover:text-white md:text-base">{a.title}</span>
               <span className="mt-1 block text-xs text-gray-400">{a.date}</span>
             </Link>
@@ -155,7 +155,7 @@ export default function CategoryOrbit({ stops, onPick }: { stops: OrbitStop[]; o
       <button
         type="button"
         onClick={() => onPick(st.id)}
-        className="mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-500 px-6 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition hover:brightness-110"
+        className="mt-6 inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 px-6 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:brightness-110"
       >
         Show {st.label} insights <span aria-hidden="true">→</span>
       </button>
@@ -229,7 +229,7 @@ export default function CategoryOrbit({ stops, onPick }: { stops: OrbitStop[]; o
           </span>
         </div>
         <div className="pointer-events-none absolute right-5 top-1/2 z-40 h-40 w-px -translate-y-1/2 bg-white/15 md:right-8">
-          <div ref={barRef} className="h-full w-full origin-top bg-gradient-to-b from-fuchsia-300 to-cyan-300" style={{ transform: "scaleY(0)" }} />
+          <div ref={barRef} className="h-full w-full origin-top bg-gradient-to-b from-emerald-300 to-cyan-300" style={{ transform: "scaleY(0)" }} />
         </div>
       </div>
     </section>
