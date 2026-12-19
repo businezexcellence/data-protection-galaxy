@@ -32,6 +32,7 @@ import type { Guide } from "@/data/guides";
 import "../guide-article.css";
 import { CourseLessonLinks } from "@/components/course/CourseLessonLinks";
 import type { CourseLessonLink } from "@/data/course-links";
+import { ReviewedBy } from "@/components/law/ReviewedBy";
 
 interface GuideClientProps {
   guide: Guide;
@@ -224,6 +225,7 @@ export default function GuideClient({ guide, relatedGuides, courseLessons = [] }
               <Calendar className="h-4 w-4 text-gray-600" />
               Updated <time>{guide.lastUpdated}</time>
             </span>
+            <ReviewedBy />
             <span className="flex items-center gap-1.5">
               <Clock className="h-4 w-4 text-gray-600" />
               {guide.readTime}

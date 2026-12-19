@@ -6,7 +6,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ProvisionPage } from "@/components/law/ProvisionPage";
 import { SITE_URL } from "@/lib/constants";
-import { ORG_ID, DPDP_ACT_SCHEMA, OFFICIAL_SOURCES } from "@/lib/seo";
+import { ORG_ID, DPDP_ACT_SCHEMA, OFFICIAL_SOURCES, REVIEWER_REF } from "@/lib/seo";
 import { SRC } from "@/data/guide-content/sources";
 import {
   ACT_SECTIONS,
@@ -125,7 +125,7 @@ export default async function SectionPage({ params }: PageProps) {
     dateModified: LAW_REVIEWED_ISO,
     inLanguage: "en-IN",
     image: `${url}/opengraph-image`,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url, reviewedBy: REVIEWER_REF },
     citation: sources.map((x) => ({ "@type": "CreativeWork", name: x.title, url: x.url })),
   };
 

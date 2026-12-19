@@ -5,7 +5,7 @@ import GuideClient from "./GuideClient";
 import { getCourseLessons } from "@/data/course-links";
 
 import { SITE_URL } from "@/lib/constants";
-import { ORG_ID, ORG_REF, DPDP_ACT_SCHEMA } from "@/lib/seo";
+import { ORG_ID, ORG_REF, DPDP_ACT_SCHEMA, REVIEWER_REF } from "@/lib/seo";
 
 // =========================================================
 // HELPERS
@@ -120,7 +120,7 @@ export default async function GuideDetailPage({
     publisher: { "@type": "Organization", "@id": ORG_ID, name: "Legal Galaxy", logo: { "@type": "ImageObject", url: `${SITE_URL}/images/logo.png` } },
     dateModified: modified,
     datePublished: modified,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url, reviewedBy: REVIEWER_REF },
     image: `${url}/opengraph-image`,
     articleSection: guide.category,
     wordCount: wordCount(guide.content),

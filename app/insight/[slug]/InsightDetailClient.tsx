@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import '@/app/resources/guides/guide-article.css';
 import { getAuthorByName } from '@/data/authors';
+import { ReviewedBy } from '@/components/law/ReviewedBy';
 import { CourseLessonLinks } from '@/components/course/CourseLessonLinks';
 import type { CourseLessonLink } from '@/data/course-links';
 
@@ -106,6 +107,7 @@ export function InsightDetailClient({ insight, relatedInsights, courseLessons = 
               Updated: {insight.updated}
             </span>
           )}
+          {!/shilpi/i.test(insight.author) && <ReviewedBy />}
           <span className="flex items-center gap-2">
             <Clock className="w-4 h-4" />
             {insight.readTime}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Calendar, FileText, Scale } from "lucide-react";
 import "@/app/resources/guides/guide-article.css";
+import { ReviewedBy } from "@/components/law/ReviewedBy";
 import { faqSection, sourcesSection } from "@/data/guide-content/html";
 import type { LawFaq, LawLink } from "@/data/dpdp-law";
 
@@ -115,6 +116,8 @@ ${sourcesSection(p.sources)}`;
           <span aria-hidden="true">·</span>
           <Calendar className="w-4 h-4 text-cyan-400" aria-hidden="true" />
           <span>Last reviewed {p.reviewed}</span>
+          <span aria-hidden="true">·</span>
+          <ReviewedBy />
         </p>
 
         <article className="lg-guide lg-article" dangerouslySetInnerHTML={{ __html: body }} />

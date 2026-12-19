@@ -7,7 +7,7 @@ import { InsightDetailClient } from './InsightDetailClient';
 import { getCourseLessons } from '@/data/course-links';
 
 import { SITE_URL } from '@/lib/constants';
-import { ORG_ID, authorId } from "@/lib/seo";
+import { ORG_ID, authorId, REVIEWER_REF } from "@/lib/seo";
 
 
 interface PageProps {
@@ -111,7 +111,7 @@ export default async function InsightDetailPage({ params }: PageProps) {
     articleSection: insight.category,
     inLanguage: 'en-IN',
     image: `${url}/opengraph-image`,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url, ...(isShilpi ? {} : { reviewedBy: REVIEWER_REF }) },
     ...(insight.sources?.length
       ? {
           citation: insight.sources.map((s) => ({
