@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
   },
   // PDF library runs from node_modules on the server (recommended for @react-pdf/renderer on Vercel)
   serverExternalPackages: ['@react-pdf/renderer'],
+  // pdfkit loads its built-in fonts (Helvetica etc.) by a runtime require that Vercel's
+  // file tracing misses, so ship those files with every API route that makes PDFs.
+  outputFileTracingIncludes: {
+    '/api/**/*': [
+      './node_modules/pdfkit/js/standard-fonts/**/*',
+      './node_modules/pdfkit/js/data/**/*',
+    ],
+  },
   transpilePackages: ['three', '@react-three/fiber', '@react-three/drei'],
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
