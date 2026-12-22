@@ -1,7 +1,9 @@
 // app/compare/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Scale, ArrowRight } from "lucide-react";
+import { ArrowLeft, Scale, ArrowRight, Map as MapIcon, BookOpen } from "lucide-react";
+import CountryCompare, { type CompareCountry } from "@/components/compare/CountryCompare";
+import { countries } from "@/data/countries";
 
 export const metadata: Metadata = {
   title: "Compare Global Data Protection Laws",
@@ -50,88 +52,155 @@ const comparisons = [
   }
 ];
 
+// Slim country list for the comparison tool (keeps the big profiles out of the browser bundle).
+const COMPARE_COUNTRIES: CompareCountry[] = countries
+  .map((c) => ({
+    id: c.id,
+    name: c.name,
+    flag: c.flag,
+    lawName: c.lawName,
+    authority: c.authority,
+    region: c.region,
+    level: c.level,
+    overview: "",
+    topics: c.topics.map((t) => ({ title: t.title, status: t.status })),
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const TOPIC_ORDER = [
+  "Data Protection Authority",
+  "Consent Requirements",
+  "Data Subject Rights",
+  "Children's Data",
+  "Breach Notification",
+  "Cross-Border Transfer",
+  "Data Localisation",
+  "DPO Requirements",
+  "Penalties & Enforcement",
+  "AI & Automated Decisions",
+  "Cookie/Tracking",
+  "Sector-Specific Rules",
+  "Government Data",
+  "Significant Data Fiduciary",
+];
+
+const card = "shadow-[0_4px_18px_-6px_rgba(0,0,0,.45)]";
+
 export default function CompareHubPage() {
   return (
-    <main className="min-h-screen text-white px-4 pt-28 md:pt-32 pb-16 relative overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
-      </div>
-
-      <div className="max-w-4xl mx-auto relative z-10">
-        <Link href="/" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8 group">
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+    <main className="relative min-h-screen px-4 pb-16 pt-28 text-white md:pt-32">
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <Link href="/" className="group mb-6 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white">
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           Back to Home
         </Link>
 
-        <div className="mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 text-xs font-medium text-blue-300 mb-4">
-            <Scale className="w-3 h-3" /> Global Comparisons
+        <header className="mb-8 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 text-[12px] font-medium text-teal-200">
+              <Scale className="h-3.5 w-3.5" /> Global Comparisons
+            </div>
+            <h1 className="mb-3 text-3xl font-bold md:text-[2.6rem] md:leading-tight">Compare Privacy Laws</h1>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-gray-300">
+              Understand the key differences between India&apos;s DPDP Act and other global data protection frameworks.
+            </p>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Compare Privacy Laws</h1>
-          <p className="text-lg text-gray-300">
-            Understand the key differences between India's DPDP Act and other global data protection frameworks.
-          </p>
-        </div>
-
-        <div className="grid gap-4">
-          {comparisons.map((comp, i) => (
-            <Link 
-              key={i} 
-              href={comp.href}
-              className="group bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all flex items-center justify-between"
-            >
-              <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <h2 className="text-xl font-semibold text-white group-hover:text-blue-400 transition-colors">
-                    {comp.title}
-                  </h2>
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                    {comp.tag}
-                  </span>
-                </div>
-                <p className="text-sm text-gray-400">{comp.desc}</p>
+          <dl className="grid grid-cols-3 gap-2 text-center sm:min-w-[340px]">
+            {[
+              [comparisons.length, "In-depth guides"],
+              [COMPARE_COUNTRIES.length, "Countries"],
+              [TOPIC_ORDER.length, "Topics"],
+            ].map(([n, l]) => (
+              <div key={l} className={`rounded-xl bg-white px-3 py-2.5 ${card}`}>
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{l}</dt>
+                <dd className="text-xl font-bold text-slate-900">{n}</dd>
               </div>
-              <ArrowRight className="w-5 h-5 text-gray-500 group-hover:text-blue-400 group-hover:translate-x-1 transition-all" />
-            </Link>
-          ))}
-        </div>
+            ))}
+          </dl>
+        </header>
+
+        {/* In-depth comparisons */}
+        <section aria-labelledby="in-depth" className="mb-14">
+          <h2 id="in-depth" className="mb-1 text-xl font-semibold md:text-2xl">In-depth comparisons</h2>
+          <p className="mb-4 text-[14px] text-gray-300">Side-by-side analysis of the DPDP Act against three major laws.</p>
+          <div className="grid gap-3.5 md:grid-cols-3">
+            {comparisons.map((comp) => (
+              <Link
+                key={comp.href}
+                href={comp.href}
+                className={`group flex flex-col rounded-xl bg-white p-5 text-slate-900 ring-teal-400/60 transition-shadow hover:ring-2 ${card}`}
+              >
+                <span className="mb-3 inline-block self-start rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-700 ring-1 ring-teal-600/20">
+                  {comp.tag}
+                </span>
+                <h3 className="text-lg font-bold group-hover:text-teal-800">{comp.title}</h3>
+                <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-slate-600">{comp.desc}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-teal-700">
+                  Read comparison <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* At-a-glance comparison: gives the hub real content and a quotable summary */}
-        <section aria-labelledby="at-a-glance" className="mt-14">
-          <h2 id="at-a-glance" className="text-2xl font-bold text-white">The four laws at a glance</h2>
-          <p className="mt-2 text-sm text-gray-400">
+        <section aria-labelledby="at-a-glance" className="mb-14">
+          <h2 id="at-a-glance" className="text-xl font-semibold md:text-2xl">The four laws at a glance</h2>
+          <p className="mt-1 text-[14px] text-gray-300">
             A short summary. Open each comparison for the detail, or read the{" "}
-            <Link href="/resources/guides/gdpr-vs-dpdpa" className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">GDPR vs DPDPA guide</Link>
+            <Link href="/resources/guides/gdpr-vs-dpdpa" className="font-medium text-teal-300 underline underline-offset-2 hover:text-teal-200">GDPR vs DPDPA guide</Link>
             {" "}and the{" "}
-            <Link href="/resources/guides/ccpa-cpra-overview" className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">CCPA/CPRA overview</Link>.
+            <Link href="/resources/guides/ccpa-cpra-overview" className="font-medium text-teal-300 underline underline-offset-2 hover:text-teal-200">CCPA/CPRA overview</Link>.
           </p>
-          <div className="mt-5 overflow-x-auto rounded-2xl border border-white/10 bg-black/40">
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-white/5 text-gray-200">
+          <div className={`mt-4 overflow-x-auto rounded-2xl bg-white ${card}`}>
+            <table className="w-full min-w-[760px] text-left text-[13px] text-slate-700">
+              <thead className="bg-slate-50 text-slate-900">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Topic</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">India — DPDP Act 2023</th>
+                  <th scope="col" className="bg-teal-50 px-4 py-3 font-semibold text-teal-900">India — DPDP Act 2023</th>
                   <th scope="col" className="px-4 py-3 font-semibold">EU — GDPR</th>
                   <th scope="col" className="px-4 py-3 font-semibold">California — CCPA/CPRA</th>
                   <th scope="col" className="px-4 py-3 font-semibold">China — PIPL</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-gray-300">
+              <tbody className="divide-y divide-slate-200">
                 {AT_A_GLANCE.map((row) => (
                   <tr key={row[0]}>
-                    <th scope="row" className="px-4 py-3 font-semibold text-white align-top">{row[0]}</th>
+                    <th scope="row" className="px-4 py-3 align-top font-semibold text-slate-900">{row[0]}</th>
                     {row.slice(1).map((cell, i) => (
-                      <td key={i} className="px-4 py-3 align-top">{cell}</td>
+                      <td key={i} className={`px-4 py-3 align-top ${i === 0 ? "bg-teal-50/50 font-medium text-slate-900" : ""}`}>{cell}</td>
                     ))}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-sm text-gray-400">
-            Looking for another country? Explore{" "}
-            <Link href="/map" className="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">90+ countries on the privacy map</Link>.
+        </section>
+
+        {/* Country comparison tool */}
+        <section aria-labelledby="any-country" className="mb-12">
+          <h2 id="any-country" className="text-xl font-semibold md:text-2xl">Compare any countries</h2>
+          <p className="mb-4 mt-1 text-[14px] text-gray-300">
+            Pick up to four of 90 countries and see which data protection topics each framework covers.
           </p>
+          <CountryCompare countries={COMPARE_COUNTRIES} topicOrder={TOPIC_ORDER} />
+        </section>
+
+        <section className={`grid gap-4 rounded-2xl bg-white p-6 text-slate-900 md:grid-cols-[1fr_auto] md:items-center ${card}`}>
+          <div>
+            <h2 className="mb-1 text-lg font-semibold">Looking for another country?</h2>
+            <p className="text-[14px] text-slate-600">
+              Explore <Link href="/map" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-800">90+ countries on the privacy map</Link>, or see how each country scores on our <Link href="/scorecard" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-800">Scoreboard</Link>.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link href="/map" className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700">
+              <MapIcon className="h-4 w-4" aria-hidden="true" /> Privacy map
+            </Link>
+            <Link href="/resources/guides/gdpr-vs-dpdpa" className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50">
+              <BookOpen className="h-4 w-4" aria-hidden="true" /> GDPR vs DPDPA guide
+            </Link>
+          </div>
         </section>
       </div>
     </main>
