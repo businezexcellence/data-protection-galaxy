@@ -55,16 +55,16 @@ export default function FAQsPage() {
               [byProvision, 'By provision'],
               [FAQ_CATEGORIES.length, 'Topics'],
             ].map(([n, l]) => (
-              <div key={l} className="rounded-xl border border-white/10 bg-slate-950/50 px-3 py-2.5 backdrop-blur-sm">
-                <dt className="text-[11px] uppercase tracking-wide text-gray-400">{l}</dt>
-                <dd className="text-xl font-bold text-white">{n}</dd>
+              <div key={l} className="rounded-xl bg-white px-3 py-2.5 shadow-[0_4px_18px_-6px_rgba(0,0,0,.45)]">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{l}</dt>
+                <dd className="text-xl font-bold text-slate-900">{n}</dd>
               </div>
             ))}
           </dl>
         </header>
 
-        <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-gray-400">
-          <span>Last checked against the official texts: {LAW_REVIEWED}</span>
+        <div className="mb-2 inline-flex flex-wrap items-center gap-x-4 gap-y-1 rounded-lg bg-white px-3 py-2 text-[12px] text-slate-600 shadow-[0_4px_18px_-6px_rgba(0,0,0,.45)] [&_a]:font-semibold [&_a]:text-teal-700 [&_a:hover]:text-teal-800 [&_svg]:text-teal-600">
+          <span>Last checked against the official texts: <span className="font-semibold text-slate-900">{LAW_REVIEWED}</span></span>
           <ReviewedBy />
         </div>
 
