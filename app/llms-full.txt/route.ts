@@ -4,7 +4,7 @@
 import { guidesData } from '@/data/guides'
 import { insightsData } from '@/data/insights'
 import { caseStudiesData } from '@/data/case-studies'
-import { DPDPA_FAQS } from '@/data/faqs'
+import { HUB_FAQS } from '@/data/faq-hub'
 import {
   RIGHTS_FAQS,
   OBLIGATIONS_FAQS,
@@ -58,7 +58,7 @@ Rules: ${OFFICIAL_SOURCES.rules.label} — ${OFFICIAL_SOURCES.rules.url}
 This content is for educational/informational purposes only and does not constitute legal advice.`)
 
   parts.push('# Frequently asked questions')
-  parts.push(faqBlock('General DPDP Act FAQs', `${SITE_URL}/resources/faqs`, DPDPA_FAQS))
+  parts.push(faqBlock('General DPDP Act FAQs', `${SITE_URL}/resources/faqs`, HUB_FAQS))
   parts.push(faqBlock('Rights of Data Principals', `${SITE_URL}/rights`, RIGHTS_FAQS))
   parts.push(faqBlock('Obligations of Data Fiduciaries', `${SITE_URL}/obligations`, OBLIGATIONS_FAQS))
   parts.push(faqBlock('Penalties', `${SITE_URL}/penalties`, PENALTIES_FAQS))

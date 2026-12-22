@@ -1,40 +1,94 @@
 import Link from 'next/link';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
-import { DPDPA_FAQS } from '@/data/faqs';
+import { ArrowLeft, MessageCircleQuestion, CalendarCheck, Mail } from 'lucide-react';
+import FaqHub, { type ProvisionT } from '@/components/faqs/FaqHub';
+import { FAQ_CATEGORIES } from '@/data/faq-hub';
+import { ACT_SECTIONS, RULES, LAW_REVIEWED, sectionHref, ruleHref } from '@/data/dpdp-law';
+import { ReviewedBy } from '@/components/law/ReviewedBy';
+
+const PROVISIONS: ProvisionT[] = [
+  ...ACT_SECTIONS.filter((s) => s.faqs.length > 0).map((s) => ({
+    id: `s-${s.n}`,
+    kind: 'Section' as const,
+    n: s.n,
+    title: s.heading,
+    href: sectionHref(s.n),
+    faqs: s.faqs,
+  })),
+  ...RULES.filter((r) => r.faqs.length > 0).map((r) => ({
+    id: `r-${r.n}`,
+    kind: 'Rule' as const,
+    n: r.n,
+    title: r.heading,
+    href: ruleHref(r.n),
+    faqs: r.faqs,
+  })),
+];
 
 export default function FAQsPage() {
-  return (
-    <main className="min-h-screen text-white px-4 pt-28 md:pt-32 pb-16 relative overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/home1.webp')" }}>
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
-        </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-      </div>
+  const core = FAQ_CATEGORIES.reduce((n, c) => n + c.faqs.length, 0);
+  const byProvision = PROVISIONS.reduce((n, p) => n + p.faqs.length, 0);
 
-      <div className="max-w-4xl mx-auto relative z-10">
-        <Link href="/resources" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-6 group">
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+  return (
+    <main className="relative min-h-screen px-4 pb-16 pt-28 text-white md:pt-32">
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <Link href="/resources" className="group mb-5 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white">
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           Back to Resources
         </Link>
 
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Frequently Asked Questions</h1>
-        <p className="text-gray-300 text-lg max-w-3xl mb-12">Frequently asked questions about the DPDP Act 2023.</p>
-
-        <div className="space-y-4">
-          {DPDPA_FAQS.map((faq) => (
-            <details key={faq.q} className="group bg-white/10 border border-white/20 rounded-2xl backdrop-blur-sm overflow-hidden">
-              <summary className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-white/5 transition-colors cursor-pointer list-none">
-                <h2 className="text-lg font-medium text-white">{faq.q}</h2>
-                <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0 ml-4 group-open:rotate-180 transition-transform" />
-              </summary>
-              <div className="px-6 pb-4">
-                <p className="text-gray-300 leading-relaxed">{faq.a}</p>
+        <header className="mb-4 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 text-[12px] font-medium text-teal-200">
+              <MessageCircleQuestion className="h-3.5 w-3.5" aria-hidden="true" />
+              DPDP Act 2023 &amp; DPDP Rules 2025
+            </p>
+            <h1 className="mb-3 text-3xl font-bold md:text-[2.6rem] md:leading-tight">Frequently Asked Questions</h1>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-gray-300">
+              Clear answers on India&apos;s Digital Personal Data Protection Act and Rules: who they cover, when they
+              apply, consent, rights, breaches, children&apos;s data, penalties and appeals. Each answer links to the
+              section or rule it comes from.
+            </p>
+          </div>
+          <dl className="grid grid-cols-3 gap-2 text-center sm:min-w-[340px]">
+            {[
+              [core, 'Key questions'],
+              [byProvision, 'By provision'],
+              [FAQ_CATEGORIES.length, 'Topics'],
+            ].map(([n, l]) => (
+              <div key={l} className="rounded-xl border border-white/10 bg-slate-950/50 px-3 py-2.5 backdrop-blur-sm">
+                <dt className="text-[11px] uppercase tracking-wide text-gray-400">{l}</dt>
+                <dd className="text-xl font-bold text-white">{n}</dd>
               </div>
-            </details>
-          ))}
+            ))}
+          </dl>
+        </header>
+
+        <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-gray-400">
+          <span>Last checked against the official texts: {LAW_REVIEWED}</span>
+          <ReviewedBy />
         </div>
+
+        <FaqHub categories={FAQ_CATEGORIES} provisions={PROVISIONS} />
+
+        <section className="mt-14 grid gap-4 rounded-2xl border border-white/10 bg-slate-950/55 p-6 backdrop-blur-sm md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <h2 className="mb-1 text-xl font-semibold">Still have a question?</h2>
+            <p className="max-w-2xl text-[14px] text-gray-300">
+              These answers are general information, not legal advice. For your organisation&apos;s specific situation,
+              speak to our data protection team.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link href="/contact" className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-sm font-medium text-white hover:bg-teal-400">
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              Ask our team
+            </Link>
+            <Link href="/resources/guidelines" className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10">
+              <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+              Official guidelines
+            </Link>
+          </div>
+        </section>
       </div>
     </main>
   );

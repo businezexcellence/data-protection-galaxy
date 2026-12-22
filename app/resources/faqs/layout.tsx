@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { DPDPA_FAQS } from "@/data/faqs";
-import { DPDP_ACT_SCHEMA } from "@/lib/seo";
+import { HUB_FAQS } from "@/data/faq-hub";
+import { DPDP_ACT_SCHEMA, REVIEWER_REF } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions — DPDP Act 2023",
+  title: "DPDP Act FAQs — DPDP Act 2023 and Rules 2025 Explained",
   description:
-  "Answers to the most common questions about DPDP Act 2023 — data principals, data fiduciaries, penalties, DPIAs, consent managers and more.",
+  "Clear answers on the DPDP Act 2023 and DPDP Rules 2025: enforcement dates, consent, notice, rights, breach reporting in 72 hours, children's data, penalties up to ₹250 crore and appeals.",
   alternates: {
     canonical: "/resources/faqs",
   },
   openGraph: {
     title: "Frequently Asked Questions — DPDP Act 2023 | Legal Galaxy",
     description:
-  "Answers to the most common questions about DPDP Act 2023 — data principals, data fiduciaries, penalties, DPIAs, consent managers and more.",
+  "Clear answers on the DPDP Act 2023 and DPDP Rules 2025: enforcement dates, consent, notice, rights, breach reporting in 72 hours, children's data, penalties up to ₹250 crore and appeals.",
     url: "/resources/faqs",
     type: "website",
     images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630, alt: "DPDP Act 2023 FAQs — Legal Galaxy" }],
@@ -20,13 +20,14 @@ export const metadata: Metadata = {
 };
 
 // ===== FAQPage JSON-LD Schema =====
-// Built from the same data the page shows (data/faqs.ts), so the schema can
+// Built from the same data the page shows (data/faq-hub.ts), so the schema can
 // never say something different from the visible answers.
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   about: DPDP_ACT_SCHEMA,
-  mainEntity: DPDPA_FAQS.map((faq) => ({
+  reviewedBy: REVIEWER_REF,
+  mainEntity: HUB_FAQS.map((faq) => ({
     "@type": "Question",
     name: faq.q,
     acceptedAnswer: {
