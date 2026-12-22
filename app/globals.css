@@ -778,7 +778,7 @@ html, body { top: 0 !important; }
 @keyframes lg-reveal {
   from {
     opacity: 0;
-    transform: translateY(48px) scale(0.985);
+    transform: translateY(90px) scale(0.95);
   }
   to {
     opacity: 1;
@@ -790,8 +790,35 @@ html, body { top: 0 !important; }
     .lg-reveal {
       animation: lg-reveal linear both;
       animation-timeline: view();
-      /* finishes 240px after the top edge enters, whatever the section height */
-      animation-range: entry 0% entry 240px;
+      /* finishes 340px after the top edge enters, whatever the section height */
+      animation-range: entry 0% entry 340px;
+    }
+  }
+}
+
+/* Cards inside a grid rise one after another (small stagger), same pure-CSS technique */
+@keyframes lg-reveal-card {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lg-reveal-each > * {
+      animation: lg-reveal-card linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 260px;
+    }
+    .lg-reveal-each > :nth-child(3n + 2) {
+      animation-range: entry 40px entry 320px;
+    }
+    .lg-reveal-each > :nth-child(3n + 3) {
+      animation-range: entry 80px entry 380px;
     }
   }
 }

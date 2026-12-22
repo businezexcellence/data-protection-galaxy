@@ -10,6 +10,7 @@ import {
   Quote, ChevronRight, Building2, UserCheck, HelpCircle
 } from "lucide-react";
 import { useState } from "react";
+import SmoothScroll from "@/components/home/SmoothScroll";
 
 // ✅ DATA IMPORTS
 import { insightsData } from "@/data/insights";
@@ -226,6 +227,7 @@ export default function Home({ countryCount }: { countryCount: number }) {
 
       <main className="min-h-screen text-white flex flex-col items-center px-4 pt-28 md:pt-32 pb-16 relative overflow-x-clip">
   {/* background: the site-wide fixed photo (components/ui/SiteBackground) */}
+  <SmoothScroll />
 
           {/* ===== SECTION 1: HERO (text + AI head with live particles) ===== */}
           <header className="relative mb-10 w-full">
@@ -424,7 +426,7 @@ export default function Home({ countryCount }: { countryCount: number }) {
                 View All <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="lg-reveal-each grid grid-cols-1 md:grid-cols-3 gap-4">
               {latestInsights.map((insight, idx) => (
                 <Link
                   key={insight.slug}
@@ -471,7 +473,7 @@ export default function Home({ countryCount }: { countryCount: number }) {
                 All Guides <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="lg-reveal-each grid grid-cols-1 md:grid-cols-2 gap-4">
               {featuredGuides.map((guide, idx) => (
                 <Link
                   key={guide.slug}
@@ -525,7 +527,7 @@ export default function Home({ countryCount }: { countryCount: number }) {
                 View All <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="lg-reveal-each grid grid-cols-1 md:grid-cols-2 gap-4">
               {featuredCaseStudies.map((cs, idx) => (
                 <Link
                   key={cs.slug}
@@ -876,7 +878,7 @@ export default function Home({ countryCount }: { countryCount: number }) {
               <Globe className="w-6 h-6 text-cyan-400" />
               Explore the Galaxy
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 justify-items-center max-w-4xl mx-auto">
+            <div className="lg-reveal-each grid grid-cols-1 md:grid-cols-3 gap-4 justify-items-center max-w-4xl mx-auto">
               {[
                 { icon: Shield, label: "Privacy", href: "/galaxy?category=privacy", color: "from-blue-500 to-blue-600", photo: homePhotos.explorePrivacy },
                 { icon: Brain, label: "AI Governance", href: "/galaxy?category=ai", color: "from-cyan-500 to-cyan-600", photo: homePhotos.exploreAi },
@@ -908,7 +910,7 @@ export default function Home({ countryCount }: { countryCount: number }) {
               <BookOpen className="w-6 h-6 text-cyan-400" />
               Resources
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="lg-reveal-each grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { icon: Globe, label: "Galaxy", href: "/galaxy" },
                 { icon: FileText, label: "Insights", href: "/insight" },
