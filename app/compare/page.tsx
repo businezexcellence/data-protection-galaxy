@@ -84,7 +84,7 @@ const TOPIC_ORDER = [
   "Significant Data Fiduciary",
 ];
 
-const card = "shadow-[0_4px_18px_-6px_rgba(0,0,0,.45)]";
+const card = "border border-white/10 bg-slate-950/55 backdrop-blur-sm";
 
 export default function CompareHubPage() {
   return (
@@ -97,7 +97,7 @@ export default function CompareHubPage() {
 
         <header className="mb-8 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 text-[12px] font-medium text-teal-200">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-3 py-1 text-[12px] font-medium text-cyan-200">
               <Scale className="h-3.5 w-3.5" /> Global Comparisons
             </div>
             <h1 className="mb-3 text-3xl font-bold md:text-[2.6rem] md:leading-tight">Compare Privacy Laws</h1>
@@ -111,9 +111,9 @@ export default function CompareHubPage() {
               [COMPARE_COUNTRIES.length, "Countries"],
               [TOPIC_ORDER.length, "Topics"],
             ].map(([n, l]) => (
-              <div key={l} className={`rounded-xl bg-white px-3 py-2.5 ${card}`}>
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{l}</dt>
-                <dd className="text-xl font-bold text-slate-900">{n}</dd>
+              <div key={l} className={`rounded-xl px-3 py-2.5 ${card}`}>
+                <dt className="text-[11px] uppercase tracking-wide text-gray-400">{l}</dt>
+                <dd className="text-xl font-bold text-white">{n}</dd>
               </div>
             ))}
           </dl>
@@ -128,14 +128,14 @@ export default function CompareHubPage() {
               <Link
                 key={comp.href}
                 href={comp.href}
-                className={`group flex flex-col rounded-xl bg-white p-5 text-slate-900 ring-teal-400/60 transition-shadow hover:ring-2 ${card}`}
+                className={`group flex flex-col rounded-xl p-5 transition-colors hover:border-cyan-400/40 hover:bg-slate-900/70 ${card}`}
               >
-                <span className="mb-3 inline-block self-start rounded-full bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-teal-700 ring-1 ring-teal-600/20">
+                <span className="mb-3 inline-block self-start rounded-full bg-cyan-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-200 ring-1 ring-cyan-400/30">
                   {comp.tag}
                 </span>
-                <h3 className="text-lg font-bold group-hover:text-teal-800">{comp.title}</h3>
-                <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-slate-600">{comp.desc}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-teal-700">
+                <h3 className="text-lg font-bold text-white group-hover:text-cyan-200">{comp.title}</h3>
+                <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-gray-300">{comp.desc}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-cyan-300">
                   Read comparison <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
@@ -148,27 +148,27 @@ export default function CompareHubPage() {
           <h2 id="at-a-glance" className="text-xl font-semibold md:text-2xl">The four laws at a glance</h2>
           <p className="mt-1 text-[14px] text-gray-300">
             A short summary. Open each comparison for the detail, or read the{" "}
-            <Link href="/resources/guides/gdpr-vs-dpdpa" className="font-medium text-teal-300 underline underline-offset-2 hover:text-teal-200">GDPR vs DPDPA guide</Link>
+            <Link href="/resources/guides/gdpr-vs-dpdpa" className="font-medium text-cyan-300 underline underline-offset-2 hover:text-cyan-200">GDPR vs DPDPA guide</Link>
             {" "}and the{" "}
-            <Link href="/resources/guides/ccpa-cpra-overview" className="font-medium text-teal-300 underline underline-offset-2 hover:text-teal-200">CCPA/CPRA overview</Link>.
+            <Link href="/resources/guides/ccpa-cpra-overview" className="font-medium text-cyan-300 underline underline-offset-2 hover:text-cyan-200">CCPA/CPRA overview</Link>.
           </p>
-          <div className={`mt-4 overflow-x-auto rounded-2xl bg-white ${card}`}>
-            <table className="w-full min-w-[760px] text-left text-[13px] text-slate-700">
-              <thead className="bg-slate-50 text-slate-900">
+          <div className={`mt-4 overflow-x-auto rounded-2xl ${card}`}>
+            <table className="w-full min-w-[760px] text-left text-[13px] text-gray-300">
+              <thead className="bg-white/5 text-gray-100">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Topic</th>
-                  <th scope="col" className="bg-teal-50 px-4 py-3 font-semibold text-teal-900">India — DPDP Act 2023</th>
+                  <th scope="col" className="bg-cyan-400/10 px-4 py-3 font-semibold text-cyan-200">India — DPDP Act 2023</th>
                   <th scope="col" className="px-4 py-3 font-semibold">EU — GDPR</th>
                   <th scope="col" className="px-4 py-3 font-semibold">California — CCPA/CPRA</th>
                   <th scope="col" className="px-4 py-3 font-semibold">China — PIPL</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-white/5">
                 {AT_A_GLANCE.map((row) => (
                   <tr key={row[0]}>
-                    <th scope="row" className="px-4 py-3 align-top font-semibold text-slate-900">{row[0]}</th>
+                    <th scope="row" className="px-4 py-3 align-top font-semibold text-white">{row[0]}</th>
                     {row.slice(1).map((cell, i) => (
-                      <td key={i} className={`px-4 py-3 align-top ${i === 0 ? "bg-teal-50/50 font-medium text-slate-900" : ""}`}>{cell}</td>
+                      <td key={i} className={`px-4 py-3 align-top ${i === 0 ? "bg-cyan-400/[0.06] text-white" : ""}`}>{cell}</td>
                     ))}
                   </tr>
                 ))}
@@ -186,18 +186,18 @@ export default function CompareHubPage() {
           <CountryCompare countries={COMPARE_COUNTRIES} topicOrder={TOPIC_ORDER} />
         </section>
 
-        <section className={`grid gap-4 rounded-2xl bg-white p-6 text-slate-900 md:grid-cols-[1fr_auto] md:items-center ${card}`}>
+        <section className={`grid gap-4 rounded-2xl p-6 md:grid-cols-[1fr_auto] md:items-center ${card}`}>
           <div>
             <h2 className="mb-1 text-lg font-semibold">Looking for another country?</h2>
-            <p className="text-[14px] text-slate-600">
-              Explore <Link href="/map" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-800">90+ countries on the privacy map</Link>, or see how each country scores on our <Link href="/scorecard" className="font-semibold text-teal-700 underline underline-offset-2 hover:text-teal-800">Scoreboard</Link>.
+            <p className="text-[14px] text-gray-300">
+              Explore <Link href="/map" className="font-semibold text-cyan-300 underline underline-offset-2 hover:text-cyan-200">90+ countries on the privacy map</Link>, or see how each country scores on our <Link href="/scorecard" className="font-semibold text-cyan-300 underline underline-offset-2 hover:text-cyan-200">Scoreboard</Link>.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <Link href="/map" className="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700">
+            <Link href="/map" className="inline-flex items-center gap-2 rounded-lg bg-cyan-500 px-4 py-2 text-sm font-medium text-white hover:bg-cyan-400">
               <MapIcon className="h-4 w-4" aria-hidden="true" /> Privacy map
             </Link>
-            <Link href="/resources/guides/gdpr-vs-dpdpa" className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50">
+            <Link href="/resources/guides/gdpr-vs-dpdpa" className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10">
               <BookOpen className="h-4 w-4" aria-hidden="true" /> GDPR vs DPDPA guide
             </Link>
           </div>
