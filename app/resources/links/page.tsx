@@ -1,208 +1,73 @@
-"use client";
-
-import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ExternalLink, Globe, FileText, Building, Scale, AlertCircle } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Info } from 'lucide-react';
+import LinksExplorer from '@/components/links/LinksExplorer';
+import { EXTERNAL_LINKS, LINK_GROUPS, LINKS_CHECKED } from '@/data/external-links';
 
 export default function LinksPage() {
-  const [stars, setStars] = useState<React.ReactNode[]>([]);
-
-  useEffect(() => {
-    const starElements = [];
-    for (let i = 0; i < 50; i++) {
-      starElements.push(
-        <div
-          key={i}
-          className="absolute w-0.5 h-0.5 bg-white rounded-full animate-twinkle"
-          style={{
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
-            animationDelay: `${Math.random() * 5}s`,
-            opacity: Math.random() * 0.5 + 0.1,
-          }}
-        />
-      );
-    }
-    setStars(starElements);
-  }, []);
-
-  const links = [
-    {
-      title: 'Ministry of Electronics and Information Technology',
-      description: 'Official website of MeitY - nodal ministry for the DPDP Act.',
-      url: 'https://www.meity.gov.in',
-      icon: Building,
-      category: 'Government',
-    },
-    {
-      title: 'Data Protection Board of India',
-      description: 'Official website of the Data Protection Board established under the DPDP Act.',
-      // DPB ka official portal abhi placeholder hai, isliye isko bhi '#' kar diya taaki user ko galat page na bheje
-      url: '#', 
-      icon: Scale,
-      category: 'Regulatory',
-    },
-    {
-      title: 'Digital Personal Data Protection Act, 2023',
-      description: 'Full text of the Digital Personal Data Protection Act, 2023.',
-      // ✅ MeitY ka official PDF link
-      url: 'https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf',
-      icon: FileText,
-      category: 'Legislation',
-    },
-    {
-      title: 'DPDP Rules, 2025',
-      description: 'Rules framed under the Digital Personal Data Protection Act, 2023.',
-      // ✅ eGazette ka official link
-      url: 'https://egazette.gov.in/WriteReadData/2025/267650.pdf',
-      icon: FileText,
-      category: 'Legislation',
-    },
-    {
-      title: 'European Union - GDPR',
-      description: 'General Data Protection Regulation of the European Union.',
-      url: 'https://gdpr-info.eu',
-      icon: Globe,
-      category: 'International',
-    },
-    {
-      title: 'California Consumer Privacy Act (CCPA)',
-      description: 'California\'s consumer privacy law.',
-      url: 'https://oag.ca.gov/privacy/ccpa',
-      icon: Globe,
-      category: 'International',
-    },
-    {
-      title: 'Information Regulator (South Africa)',
-      description: 'Official website of the Information Regulator of South Africa.',
-      url: 'https://www.justice.gov.za/inforeg/',
-      icon: Building,
-      category: 'International',
-    },
-    {
-      title: 'EDPB (European Data Protection Board)',
-      description: 'Official website of the European Data Protection Board.',
-      url: 'https://edpb.europa.eu',
-      icon: Scale,
-      category: 'International',
-    },
-    {
-      title: 'UK Information Commissioner\'s Office (ICO)',
-      description: 'Official website of the UK\'s data protection authority.',
-      url: 'https://ico.org.uk',
-      icon: Building,
-      category: 'International',
-    },
-    {
-      title: 'UNCTAD Data Protection Laws',
-      description: 'Global overview of data protection laws by country.',
-      url: 'https://unctad.org/page/data-protection-and-privacy-legislation-worldwide',
-      icon: Globe,
-      category: 'International',
-    },
-  ];
-
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, url: string) => {
-    if (url === '#' || url === '') {
-      e.preventDefault();
-      alert('This link is currently unavailable. Please check back later.');
-    }
-  };
+  const official = EXTERNAL_LINKS.filter((l) => !l.unofficial).length;
+  const countries = new Set(EXTERNAL_LINKS.filter((l) => !l.unofficial && (l.group === 'intl-authority' || l.group === 'intl-law')).map((l) => l.tag)).size;
 
   return (
-    <main className="min-h-screen text-white px-4 pt-28 md:pt-32 pb-16 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/home1.webp')" }}>
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
-        </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-2000" />
-        {stars}
-      </div>
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        <Link href="/resources" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-6 group">
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+    <main className="relative min-h-screen px-4 pb-16 pt-28 text-white md:pt-32">
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <Link href="/resources" className="group mb-5 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white">
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           Back to Resources
         </Link>
 
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">External Links</h1>
-          <p className="text-gray-300 text-lg max-w-3xl">Links to relevant laws, regulations, and official websites for data protection compliance.</p>
+        <header className="mb-4 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 text-[12px] font-medium text-teal-200">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Every link checked
+            </p>
+            <h1 className="mb-3 text-3xl font-bold md:text-[2.6rem] md:leading-tight">External Links</h1>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-gray-300">
+              Official sources for data protection law in India and around the world: the DPDP Act and Rules in the
+              Gazette of India, Indian regulators, international laws and data protection authorities. All links open
+              in a new tab.
+            </p>
+          </div>
+          <dl className="grid grid-cols-3 gap-2 text-center sm:min-w-[340px]">
+            {[
+              [EXTERNAL_LINKS.length, 'Links'],
+              [official, 'Official'],
+              [countries, 'Regions'],
+            ].map(([n, l]) => (
+              <div key={l} className="rounded-xl bg-white px-3 py-2.5 shadow-[0_4px_18px_-6px_rgba(0,0,0,.45)]">
+                <dt className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{l}</dt>
+                <dd className="text-xl font-bold text-slate-900">{n}</dd>
+              </div>
+            ))}
+          </dl>
+        </header>
+
+        <div className="mb-2 flex gap-2.5 rounded-lg bg-white px-3 py-2.5 text-[13px] leading-relaxed text-slate-700 shadow-[0_4px_18px_-6px_rgba(0,0,0,.45)]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" aria-hidden="true" />
+          <p>
+            Links last checked on <span className="font-semibold text-slate-900">{LINKS_CHECKED}</span>. Legal Galaxy is
+            not responsible for the content of external sites. Where a law has an official and a reading copy, the
+            official text prevails.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {links.map((item, index) => {
-            const Icon = item.icon;
-            const isPlaceholder = item.url === '#' || item.url === '';
-            
-            return (
-              <a
-                key={index}
-                href={item.url}
-                target={!isPlaceholder ? "_blank" : undefined}
-                rel={!isPlaceholder ? "noopener noreferrer" : undefined}
-                onClick={(e) => handleLinkClick(e, item.url)}
-                className={`bg-white/10 border border-white/20 rounded-2xl backdrop-blur-sm p-6 transition-all hover:scale-105 group ${
-                  isPlaceholder 
-                    ? 'opacity-60 cursor-not-allowed hover:bg-white/10' 
-                    : 'hover:bg-white/20 hover:shadow-2xl hover:shadow-cyan-500/20 cursor-pointer'
-                }`}
-              >
-                <div className="flex items-start gap-4">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                    isPlaceholder 
-                      ? 'bg-gray-500/20' 
-                      : 'bg-gradient-to-r from-cyan-500 to-blue-600'
-                  }`}>
-                    <Icon className={`w-6 h-6 ${isPlaceholder ? 'text-gray-400' : 'text-white'}`} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between">
-                      <h3 className={`text-xl font-semibold transition-all ${
-                        isPlaceholder 
-                          ? 'text-gray-400' 
-                          : 'text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-cyan-400 group-hover:bg-clip-text'
-                      }`}>
-                        {item.title}
-                      </h3>
-                      {isPlaceholder ? (
-                        <AlertCircle className="w-4 h-4 text-gray-400 flex-shrink-0 ml-2" />
-                      ) : (
-                        <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-white transition-colors flex-shrink-0 ml-2" />
-                      )}
-                    </div>
-                    <p className={`text-sm leading-relaxed mt-1 ${isPlaceholder ? 'text-gray-500' : 'text-gray-300'}`}>
-                      {item.description}
-                    </p>
-                    <div className="flex items-center gap-2 mt-2">
-                      <span className={`inline-block px-2 py-0.5 rounded text-xs border ${
-                        isPlaceholder 
-                          ? 'bg-gray-500/10 text-gray-500 border-gray-500/20' 
-                          : 'bg-white/10 text-gray-400 border-white/10'
-                      }`}>
-                        {item.category}
-                      </span>
-                      {isPlaceholder && (
-                        <span className="inline-block px-2 py-0.5 rounded text-xs bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
-                          Coming Soon
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </a>
-            );
-          })}
-        </div>
+        <LinksExplorer />
 
-        {/* Note about links */}
-        <div className="mt-8 p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/20 text-sm text-yellow-400 flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-          <p>Links marked as "Coming Soon" are currently being updated. Please check back later for the latest resources.</p>
-        </div>
+        <section className="mt-14 grid gap-4 rounded-2xl bg-white p-6 text-slate-900 shadow-[0_4px_18px_-6px_rgba(0,0,0,.45)] md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <h2 className="mb-1 text-xl font-semibold">More official material</h2>
+            <p className="max-w-2xl text-[14px] text-slate-600">
+              Circulars and guidelines from Indian regulators, official forms and filing portals, and answers to common
+              questions are on our other resource pages.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            <Link href="/resources/guidelines" className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white hover:bg-teal-700">Guidelines &amp; Circulars</Link>
+            <Link href="/resources/forms" className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50">Forms &amp; Templates</Link>
+            <Link href="/resources/faqs" className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50">FAQs</Link>
+          </div>
+        </section>
+        <p className="sr-only">{LINK_GROUPS.length} categories</p>
       </div>
     </main>
   );

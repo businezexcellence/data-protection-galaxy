@@ -101,7 +101,7 @@ export default function GuidelinesPage() {
             </li>
             <li>
               <a
-                href="https://www.indiacode.nic.in/"
+                href="https://indiacode.gov.in/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-full items-center gap-3 rounded-xl border border-white/10 bg-slate-950/50 p-3 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-slate-900/70"
@@ -112,7 +112,7 @@ export default function GuidelinesPage() {
                 <span className="min-w-0 flex-1">
                   <span className="block text-[13px] font-medium leading-snug text-white">India Code — Central Acts and Rules</span>
                   <span className="flex items-center gap-1 text-[12px] text-gray-400">
-                    indiacode.nic.in
+                    indiacode.gov.in
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </span>
                 </span>

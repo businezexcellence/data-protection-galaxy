@@ -170,10 +170,9 @@ export const OFFICIAL_DOCS: OfficialDoc[] = [
     statusNote: 'Provisions commence in phases under G.S.R. 843(E)',
     topics: ['DPDP Act'],
     summary:
-      "India's law on processing digital personal data. Received Presidential assent on 11 August 2023. The India Code copy is updated up to 19 November 2025.",
+      "India's law on processing digital personal data. Received Presidential assent on 11 August 2023 and was published in the Gazette of India the same day.",
     url: 'https://www.meity.gov.in/documents/act-and-policies',
-    pdf: 'https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf',
-    pdfHost: 'India Code (Legislative Department)',
+    pdf: 'https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf',
   },
   {
     id: 'dpdp-rules-2025',
@@ -188,6 +187,8 @@ export const OFFICIAL_DOCS: OfficialDoc[] = [
     summary:
       'The final Rules under section 40 of the DPDP Act, notified after public consultation on the draft of 3 January 2025. Covers notice, consent managers, breach intimation, children’s data, the Board and more.',
     url: 'https://www.meity.gov.in/documents/act-and-policies',
+    pdf: 'https://egazette.gov.in/WriteReadData/2025/267650.pdf',
+    pdfHost: 'The Gazette of India',
   },
   {
     id: 'dpdp-commencement',
