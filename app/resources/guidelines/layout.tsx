@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/constants";
 import { ORG_ID } from "@/lib/seo";
+import { AUTHORITY_MAP, OFFICIAL_DOCS } from "@/data/guidelines";
+
+const TITLE = "Guidelines & Circulars — DPDP Act, CERT-In, RBI, SEBI, IRDAI";
+const DESCRIPTION =
+  "Official guidelines, circulars, rules and notifications on data protection, cyber security and AI in India: DPDP Act and Rules, CERT-In Directions, RBI, SEBI, IRDAI, DoT and ABDM — with links to the official sources.";
 
 export const metadata: Metadata = {
-  title: "Guidelines & Circulars — DPDP Act 2023",
-  description:
-    "Guidelines and circulars under the DPDP Act 2023: implementation guidance, breach notification rules, DPIA guidance and more, in one place.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
+    "DPDP Rules 2025 notification",
     "DPDP Act guidelines",
-    "Data Protection Board circulars",
-    "DPDPA implementation",
-    "Breach notification rules",
-    "DPIA guidelines India",
+    "Data Protection Board of India",
+    "CERT-In directions 2022",
+    "SEBI CSCRF circular",
+    "IRDAI cyber security guidelines",
+    "RBI data localisation circular",
+    "India AI Governance Guidelines",
   ],
   alternates: { canonical: "/resources/guidelines" },
   openGraph: {
     type: "website",
-    title: "Guidelines & Circulars — DPDP Act 2023",
-    description:
-  "Official DPDP Act 2023 guidelines and circulars — implementation guidance, breach notification rules, DPIA guidelines and Consent Manager framework.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "/resources/guidelines",
   },
 };
@@ -26,9 +32,8 @@ export const metadata: Metadata = {
 const collectionSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "Guidelines & Circulars — DPDP Act 2023",
-  description:
-  "Official DPDP Act 2023 guidelines and circulars — implementation guidance, breach notification rules, DPIA guidelines and Consent Manager framework.",
+  name: "Guidelines & Circulars",
+  description: DESCRIPTION,
   url: `${SITE_URL}/resources/guidelines`,
   isPartOf: {
     "@type": "WebSite",
@@ -42,8 +47,26 @@ const collectionSchema = {
     logo: {
       "@type": "ImageObject",
       url: `${SITE_URL}/images/logo.png`,
-
     },
+  },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: OFFICIAL_DOCS.length,
+    itemListElement: OFFICIAL_DOCS.map((d, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: d.title,
+        url: d.url,
+        datePublished: d.date,
+        ...(d.ref ? { identifier: d.ref } : {}),
+        publisher: {
+          "@type": "GovernmentOrganization",
+          name: AUTHORITY_MAP[d.authority].name,
+        },
+      },
+    })),
   },
 };
 

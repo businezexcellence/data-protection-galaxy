@@ -1,344 +1,143 @@
-"use client";
-
-import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, FileText, Download, Calendar } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Info, ShieldCheck } from 'lucide-react';
+import GuidelinesExplorer, { AuthorityBadge } from '@/components/guidelines/GuidelinesExplorer';
+import { AUTHORITIES, OFFICIAL_DOCS, LAST_REVIEWED } from '@/data/guidelines';
 
-// ===== TYPE DEFINITIONS =====
-type GuidelineType = 'Guideline' | 'Circular';
-
-interface Guideline {
-  id: string;
-  title: string;
-  date: string;
-  type: GuidelineType;
-  description: string;
-  category: string;
-  content: string;
-}
-
-// ===== DATA =====
-const guidelines: Guideline[] = [
-  {
-    id: 'dpdp-implementation',
-    title: 'DPDP Act Implementation Guidelines 2026',
-    date: '15 Jul 2026',
-    type: 'Guideline',
-    description: 'Comprehensive guidelines for implementing the Digital Personal Data Protection Act, 2023.',
-    category: 'Implementation',
-    content: `
-      <h1 style="color: #1a1a2e; font-size: 24px; border-bottom: 3px solid #8B5CF6; padding-bottom: 10px;">DPDP Act Implementation Guidelines 2026</h1>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">1. Introduction</h2>
-      <p style="color: #444; line-height: 1.6;">The Digital Personal Data Protection Act, 2023 (DPDP Act) establishes a comprehensive framework for processing personal data in India. These guidelines provide practical steps for organizations to achieve compliance.</p>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">2. Key Compliance Areas</h2>
-      <h3 style="color: #3d3d5c; font-size: 16px;">2.1 Notice and Consent</h3>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Provide clear and concise privacy notices</li>
-        <li>Obtain valid consent for processing personal data</li>
-        <li>Enable individuals to withdraw consent easily</li>
-      </ul>
-      <h3 style="color: #3d3d5c; font-size: 16px;">2.2 Data Security</h3>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Implement reasonable security safeguards</li>
-        <li>Conduct regular security audits</li>
-        <li>Encrypt sensitive personal data</li>
-      </ul>
-      <h3 style="color: #3d3d5c; font-size: 16px;">2.3 Breach Response</h3>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Establish incident response protocols</li>
-        <li>Notify the Board and affected individuals</li>
-        <li>Maintain breach logs and documentation</li>
-      </ul>
-      <h3 style="color: #3d3d5c; font-size: 16px;">2.4 Governance</h3>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Appoint a Data Protection Officer</li>
-        <li>Establish data protection policies</li>
-        <li>Provide staff training</li>
-        <li>Conduct regular compliance audits</li>
-      </ul>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">3. Implementation Timeline</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li><strong>Phase 1:</strong> Assessment and Gap Analysis (Month 1-2)</li>
-        <li><strong>Phase 2:</strong> Policy Development and Implementation (Month 3-4)</li>
-        <li><strong>Phase 3:</strong> Training and Awareness (Month 5)</li>
-        <li><strong>Phase 4:</strong> Monitoring and Continuous Improvement (Month 6+)</li>
-      </ul>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">4. Resources</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>DPDP Act 2023 Full Text</li>
-        <li>Data Protection Board Guidelines</li>
-        <li>Industry Best Practices</li>
-      </ul>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">5. Contact</h2>
-      <p style="color: #444; line-height: 1.6;">For queries, contact the Data Protection Board or your legal advisor.</p>
-    `,
-  },
-  {
-    id: 'breach-notification',
-    title: 'Data Breach Notification Guidelines',
-    date: '10 Jul 2026',
-    type: 'Circular',
-    description: 'Guidelines for notifying data breaches to the Data Protection Board and affected individuals.',
-    category: 'Breach Response',
-    content: `
-      <h1 style="color: #1a1a2e; font-size: 24px; border-bottom: 3px solid #8B5CF6; padding-bottom: 10px;">Data Breach Notification Guidelines</h1>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">1. Overview</h2>
-      <p style="color: #444; line-height: 1.6;">Under the DPDP Act, data fiduciaries must notify the Data Protection Board within 72 hours of becoming aware of a data breach.</p>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">2. When to Notify</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Any unauthorized access, acquisition, or disclosure of personal data</li>
-        <li>Loss of personal data</li>
-        <li>Any incident that may compromise the security of personal data</li>
-      </ul>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">3. What to Include</h2>
-      <h3 style="color: #3d3d5c; font-size: 16px;">To the Board:</h3>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Nature of the breach</li>
-        <li>Type of data compromised</li>
-        <li>Number of affected individuals</li>
-        <li>Immediate remedial actions</li>
-      </ul>
-      <h3 style="color: #3d3d5c; font-size: 16px;">To Affected Individuals:</h3>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Nature of the breach</li>
-        <li>Type of data compromised</li>
-        <li>Potential impact</li>
-        <li>Remedial actions taken</li>
-      </ul>
-    `,
-  },
-  {
-    id: 'consent-management',
-    title: 'Consent Management Framework',
-    date: '5 Jul 2026',
-    type: 'Guideline',
-    description: 'Framework for obtaining and managing consent under the DPDP Act.',
-    category: 'Consent',
-    content: `
-      <h1 style="color: #1a1a2e; font-size: 24px; border-bottom: 3px solid #8B5CF6; padding-bottom: 10px;">Consent Management Framework</h1>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">1. Introduction</h2>
-      <p style="color: #444; line-height: 1.6;">Under Section 6 of the DPDP Act, consent must be free, specific, informed, unconditional, unambiguous, and a clear affirmative action.</p>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">2. Consent Requirements</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li><strong>Free:</strong> No coercion or undue influence</li>
-        <li><strong>Specific:</strong> Purpose-specific consent</li>
-        <li><strong>Informed:</strong> Clear and transparent notice</li>
-        <li><strong>Unambiguous:</strong> Clear affirmative action</li>
-      </ul>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">3. Consent Withdrawal</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Must be as easy as giving consent</li>
-        <li>Clear mechanism for withdrawal</li>
-        <li>No penalty for withdrawal</li>
-        <li>Data deletion upon withdrawal</li>
-      </ul>
-    `,
-  },
-  {
-    id: 'dpia-guidelines',
-    title: 'Data Protection Impact Assessment (DPIA) Guidelines',
-    date: '28 Jun 2026',
-    type: 'Guideline',
-    description: 'Guidelines for conducting Data Protection Impact Assessments for high-risk processing activities.',
-    category: 'Risk Assessment',
-    content: `
-      <h1 style="color: #1a1a2e; font-size: 24px; border-bottom: 3px solid #8B5CF6; padding-bottom: 10px;">Data Protection Impact Assessment (DPIA) Guidelines</h1>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">1. What is a DPIA?</h2>
-      <p style="color: #444; line-height: 1.6;">A Data Protection Impact Assessment (DPIA) is a process to identify and mitigate risks associated with high-risk data processing activities.</p>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">2. When is a DPIA Required?</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Processing of sensitive personal data</li>
-        <li>Large-scale processing</li>
-        <li>Automated decision-making</li>
-        <li>Profiling</li>
-      </ul>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">3. DPIA Process</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li><strong>Step 1:</strong> Identify Processing Activities</li>
-        <li><strong>Step 2:</strong> Assess Necessity and Proportionality</li>
-        <li><strong>Step 3:</strong> Identify Risks</li>
-        <li><strong>Step 4:</strong> Mitigate Risks</li>
-        <li><strong>Step 5:</strong> Document and Review</li>
-      </ul>
-    `,
-  },
-  {
-    id: 'cross-border',
-    title: 'Cross-Border Data Transfer Guidelines',
-    date: '20 Jun 2026',
-    type: 'Circular',
-    description: 'Guidelines for transferring personal data outside India under lawful conditions.',
-    category: 'Cross-Border',
-    content: `
-      <h1 style="color: #1a1a2e; font-size: 24px; border-bottom: 3px solid #8B5CF6; padding-bottom: 10px;">Cross-Border Data Transfer Guidelines</h1>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">1. Introduction</h2>
-      <p style="color: #444; line-height: 1.6;">The DPDP Act regulates cross-border data transfers to ensure adequate protection of personal data.</p>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">2. Permissible Transfers</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Countries notified by the Central Government</li>
-        <li>Transfers subject to prescribed conditions</li>
-        <li>Transfers with appropriate safeguards</li>
-      </ul>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">3. Safeguards</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Standard contractual clauses</li>
-        <li>Binding corporate rules</li>
-        <li>Adequacy decisions</li>
-        <li>Individual consent</li>
-      </ul>
-    `,
-  },
-  {
-    id: 'dpo-appointment',
-    title: 'DPO Appointment Circular',
-    date: '15 Jun 2026',
-    type: 'Circular',
-    description: 'Circular on appointment and responsibilities of Data Protection Officers.',
-    category: 'Governance',
-    content: `
-      <h1 style="color: #1a1a2e; font-size: 24px; border-bottom: 3px solid #8B5CF6; padding-bottom: 10px;">DPO Appointment Circular</h1>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">1. DPO Requirement</h2>
-      <p style="color: #444; line-height: 1.6;">Under the DPDP Act, certain organisations must appoint a Data Protection Officer (DPO).</p>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">2. When is a DPO Required?</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Significant Data Fiduciaries (SDFs)</li>
-        <li>Data fiduciaries with high-volume processing</li>
-        <li>Data fiduciaries processing sensitive data</li>
-      </ul>
-      <h2 style="color: #2d2d44; font-size: 18px; margin-top: 20px;">3. DPO Responsibilities</h2>
-      <ul style="color: #444; line-height: 1.6;">
-        <li>Monitor compliance with DPDP Act</li>
-        <li>Liaise with the Data Protection Board</li>
-        <li>Provide guidance to the organisation</li>
-        <li>Handle data subject requests</li>
-        <li>Conduct training and awareness</li>
-      </ul>
-    `,
-  },
-];
-
-// ===== COMPONENT =====
 export default function GuidelinesPage() {
-  const [downloading, setDownloading] = useState<string | null>(null);
-
-  const handleDownload = async (id: string, title: string, content: string) => {
-    setDownloading(id);
-
-    try {
-      // ===== DYNAMIC IMPORT =====
-      const html2pdf = (await import('html2pdf.js')).default;
-
-      const element = document.createElement('div');
-      element.innerHTML = `
-        <div style="padding: 40px; font-family: Arial, sans-serif; color: #333; max-width: 800px; margin: 0 auto;">
-          <div style="border-bottom: 3px solid #8B5CF6; padding-bottom: 20px; margin-bottom: 20px;">
-            <h1 style="font-size: 28px; color: #1a1a2e; margin: 0;">${title}</h1>
-            <p style="color: #666; margin: 5px 0 0 0;">Date: ${guidelines.find(g => g.id === id)?.date} | Category: ${guidelines.find(g => g.id === id)?.category}</p>
-          </div>
-          <div>${content}</div>
-          <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; text-align: center; color: #999; font-size: 12px;">
-            Legal Galaxy вЂ” Data Protection Resources
-          </div>
-        </div>
-      `;
-      document.body.appendChild(element);
-
-      // ✅ FIXED: `as const` se literal types preserve honge
-      const opt = {
-        margin: 10,
-        filename: `${title.replace(/\s+/g, '_')}.pdf`,
-        image: { type: 'jpeg' as const, quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const },
-        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] as const },
-      };
-
-      await html2pdf().set(opt).from(element).save();
-      document.body.removeChild(element);
-    } catch (error) {
-      console.error('PDF download failed:', error);
-      alert('PDF download failed. Please try again.');
-    }
-
-    setDownloading(null);
-  };
+  const withPdf = OFFICIAL_DOCS.filter((d) => d.pdf).length;
 
   return (
-    <main className="min-h-screen text-white px-4 pt-28 md:pt-32 pb-16 relative overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/home1.webp')" }}>
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
-        </div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl animate-pulse delay-2000" />
-      </div>
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        <Link href="/resources" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-6 group">
-          <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+    <main className="relative min-h-screen px-4 pb-16 pt-28 text-white md:pt-32">
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <Link
+          href="/resources"
+          className="group mb-5 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white"
+        >
+          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
           Back to Resources
         </Link>
 
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Guidelines &amp; Circulars</h1>
-          <p className="text-gray-300 text-lg max-w-3xl">Official guidelines and circulars issued by the Data Protection Board under the DPDP Act 2023.</p>
+        <header className="mb-6 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <p className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-teal-300/30 bg-teal-400/10 px-3 py-1 text-[12px] font-medium text-teal-200">
+              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+              Official sources only
+            </p>
+            <h1 className="mb-3 text-3xl font-bold md:text-[2.6rem] md:leading-tight">Guidelines &amp; Circulars</h1>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-gray-300">
+              Rules, notifications, directions, circulars and guidelines on data protection, cyber security and AI,
+              issued by Government of India ministries and regulators. Every button opens the document on the
+              issuing authority&apos;s own website.
+            </p>
+          </div>
+          <dl className="grid grid-cols-3 gap-2 text-center sm:min-w-[340px]">
+            {[
+              [OFFICIAL_DOCS.length, 'Documents'],
+              [AUTHORITIES.length, 'Authorities'],
+              [withPdf, 'Direct PDFs'],
+            ].map(([n, l]) => (
+              <div key={l} className="rounded-xl border border-white/10 bg-slate-950/50 px-3 py-2.5 backdrop-blur-sm">
+                <dt className="text-[11px] uppercase tracking-wide text-gray-400">{l}</dt>
+                <dd className="text-xl font-bold text-white">{n}</dd>
+              </div>
+            ))}
+          </dl>
+        </header>
+
+        <div className="mb-6 flex gap-2.5 rounded-xl border border-amber-300/20 bg-amber-400/5 p-3 text-[13px] leading-relaxed text-amber-100/90">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+          <p>
+            Legal Galaxy does not host or change these documents. Summaries are for quick orientation only; the
+            official text prevails. Coloured badges are Legal Galaxy&apos;s own labels, not official emblems or logos.
+            Last reviewed: {LAST_REVIEWED}.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {guidelines.map((item) => (
-            <div
-              key={item.id}
-              className="bg-white/10 border border-white/20 rounded-2xl backdrop-blur-sm p-6 hover:bg-white/20 transition-all hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/20 group"
-            >
-              <div className="flex items-start justify-between mb-3">
-                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${
-                  item.type === 'Guideline' 
-                    ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' 
-                    : 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30'
-                }`}>
-                  <FileText className="w-3 h-3" />
-                  {item.type}
-                </span>
-                <span className="text-xs text-gray-400 flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  {item.date}
-                </span>
-              </div>
+        <GuidelinesExplorer />
 
-              <h3 className="text-xl font-semibold text-white mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-cyan-400 group-hover:bg-clip-text transition-all">
-                {item.title}
-              </h3>
-
-              <p className="text-sm text-gray-300 leading-relaxed mb-4">
-                {item.description}
-              </p>
-
-              <div className="flex items-center justify-between pt-4 border-t border-white/10">
-                <span className="text-xs text-gray-400">Category: {item.category}</span>
-                <button
-                  onClick={() => handleDownload(item.id, item.title, item.content)}
-                  disabled={downloading === item.id}
-                  className={`inline-flex items-center gap-1.5 text-sm text-blue-400 hover:text-cyan-400 transition-colors ${
-                    downloading === item.id ? 'opacity-50 cursor-not-allowed' : ''
-                  }`}
+        <section aria-labelledby="portals-heading" className="mt-14">
+          <h2 id="portals-heading" className="mb-1 text-xl font-semibold">Official portals</h2>
+          <p className="mb-4 text-[14px] text-gray-400">
+            New circulars are published here first. Check these sites for the latest updates.
+          </p>
+          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {AUTHORITIES.map((a) => (
+              <li key={a.id}>
+                <a
+                  href={a.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex h-full items-center gap-3 rounded-xl border border-white/10 bg-slate-950/50 p-3 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-slate-900/70"
                 >
-                  {downloading === item.id ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-blue-400 border-t-transparent rounded-full animate-spin" />
-                      Downloading...
-                    </>
-                  ) : (
-                    <>
-                      <Download className="w-4 h-4" />
-                      Download PDF
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+                  <AuthorityBadge id={a.id} size={36} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[13px] font-medium leading-snug text-white">{a.name}</span>
+                    <span className="flex items-center gap-1 text-[12px] text-gray-400">
+                      {a.siteLabel}
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href="https://egazette.gov.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-full items-center gap-3 rounded-xl border border-white/10 bg-slate-950/50 p-3 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-slate-900/70"
+              >
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-700 text-[11px] font-bold">
+                  GAZ
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[13px] font-medium leading-snug text-white">The Gazette of India</span>
+                  <span className="flex items-center gap-1 text-[12px] text-gray-400">
+                    egazette.gov.in
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.indiacode.nic.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-full items-center gap-3 rounded-xl border border-white/10 bg-slate-950/50 p-3 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-slate-900/70"
+              >
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-700 text-[11px] font-bold">
+                  IC
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[13px] font-medium leading-snug text-white">India Code — Central Acts and Rules</span>
+                  <span className="flex items-center gap-1 text-[12px] text-gray-400">
+                    indiacode.nic.in
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section className="mt-10 rounded-xl border border-white/10 bg-slate-950/50 p-5 backdrop-blur-sm">
+          <h2 className="mb-2 text-lg font-semibold">Need help applying these to your organisation?</h2>
+          <p className="mb-4 max-w-3xl text-[14px] text-gray-300">
+            Read the DPDP Act and Rules section by section on Legal Galaxy, or talk to our team about a compliance plan.
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            <Link href="/dpdpa-act" className="rounded-lg bg-teal-500 px-4 py-2 text-sm font-medium text-white hover:bg-teal-400">
+              Read the DPDP Act
+            </Link>
+            <Link href="/dpdp-rules" className="rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10">
+              Read the DPDP Rules
+            </Link>
+            <Link href="/contact" className="rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10">
+              Contact us
+            </Link>
+          </div>
+        </section>
       </div>
     </main>
   );
