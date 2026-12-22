@@ -13,19 +13,19 @@ type Props = { categories: HubCategoryT[]; provisions: ProvisionT[] };
 
 function FaqItem({ f, defaultOpen = false }: { f: HubFaqT; defaultOpen?: boolean }) {
   return (
-    <details open={defaultOpen} className="group rounded-xl border border-white/10 bg-slate-950/55 backdrop-blur-sm transition-colors open:border-teal-400/30 open:bg-slate-900/70 hover:border-white/20">
+    <details open={defaultOpen} className="group rounded-xl border border-white bg-white shadow-[0_4px_18px_-6px_rgba(0,0,0,.45)] transition-shadow open:ring-2 open:ring-teal-400/60 hover:shadow-[0_8px_26px_-6px_rgba(20,184,166,.45)]">
       <summary className="flex cursor-pointer list-none items-start justify-between gap-4 px-4 py-3.5 text-left [&::-webkit-details-marker]:hidden">
-        <h3 className="text-[15px] font-medium leading-snug text-white">{f.q}</h3>
-        <ChevronDown className="mt-0.5 h-4.5 w-4.5 shrink-0 text-gray-400 transition-transform group-open:rotate-180 group-open:text-teal-300" aria-hidden="true" />
+        <h3 className="text-[15px] font-semibold leading-snug text-slate-900">{f.q}</h3>
+        <ChevronDown className="mt-0.5 h-4.5 w-4.5 shrink-0 text-slate-500 transition-transform group-open:rotate-180 group-open:text-teal-600" aria-hidden="true" />
       </summary>
-      <div className="px-4 pb-4">
-        <p className="text-[14px] leading-relaxed text-gray-300">{f.a}</p>
+      <div className="mx-4 border-t border-slate-200 pb-4 pt-3">
+        <p className="text-[14px] leading-relaxed text-slate-700">{f.a}</p>
         {f.refs && f.refs.length > 0 && (
           <p className="mt-3 flex flex-wrap items-center gap-1.5 text-[12px]">
-            <BookOpen className="h-3.5 w-3.5 text-gray-500" aria-hidden="true" />
-            <span className="text-gray-500">Read:</span>
+            <BookOpen className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+            <span className="text-slate-500">Read:</span>
             {f.refs.map((r) => (
-              <Link key={r.href + r.label} href={r.href} className="rounded-md border border-teal-400/25 bg-teal-400/10 px-1.5 py-0.5 text-teal-200 hover:bg-teal-400/20">
+              <Link key={r.href + r.label} href={r.href} className="rounded-md border border-teal-600/30 bg-teal-50 px-1.5 py-0.5 font-medium text-teal-700 hover:bg-teal-100">
                 {r.label}
               </Link>
             ))}
@@ -97,7 +97,7 @@ export default function FaqHub({ categories, provisions }: Props) {
             <span className="font-semibold text-white">{results.length}</span> {results.length === 1 ? 'answer' : 'answers'} for “{q.trim()}”
           </p>
           {results.length === 0 ? (
-            <div className="rounded-xl border border-white/10 bg-white/5 p-6 text-[14px] text-gray-300">
+            <div className="rounded-xl bg-white p-6 text-[14px] text-slate-700">
               No answer matches. Try fewer words, or{' '}
               <Link href="/contact" className="text-teal-300 underline underline-offset-2">ask our team</Link>.
             </div>
@@ -159,23 +159,23 @@ export default function FaqHub({ categories, provisions }: Props) {
                   <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-wider text-teal-200/80">{label}</h3>
                   <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                     {list.map((p) => (
-                      <details key={p.id} className="group rounded-xl border border-white/10 bg-slate-950/50 backdrop-blur-sm open:md:col-span-2 open:border-white/20">
+                      <details key={p.id} className="group rounded-xl border border-white bg-white shadow-[0_4px_18px_-6px_rgba(0,0,0,.45)] open:md:col-span-2 open:ring-2 open:ring-teal-400/60">
                         <summary className="flex cursor-pointer list-none items-center gap-3 px-3.5 py-2.5 [&::-webkit-details-marker]:hidden">
-                          <span className="inline-flex h-7 min-w-11 items-center justify-center rounded-md bg-white/10 px-1.5 text-[11px] font-semibold text-gray-200">
+                          <span className="inline-flex h-7 min-w-11 items-center justify-center rounded-md bg-teal-600 px-1.5 text-[11px] font-semibold text-white">
                             {p.kind === 'Section' ? 'S.' : 'R.'} {p.n}
                           </span>
-                          <span className="min-w-0 flex-1 truncate text-[14px] text-white">{p.title}</span>
-                          <span className="text-[11px] text-gray-500">{p.faqs.length}</span>
-                          <ChevronDown className="h-4 w-4 shrink-0 text-gray-400 transition-transform group-open:rotate-180" aria-hidden="true" />
+                          <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-slate-900">{p.title}</span>
+                          <span className="text-[11px] font-medium text-slate-500">{p.faqs.length}</span>
+                          <ChevronDown className="h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180" aria-hidden="true" />
                         </summary>
-                        <div className="space-y-3 border-t border-white/10 px-4 py-3">
+                        <div className="space-y-3 border-t border-slate-200 px-4 py-3">
                           {p.faqs.map((f) => (
                             <div key={f.q}>
-                              <h4 className="text-[14px] font-medium text-white">{f.q}</h4>
-                              <p className="mt-1 text-[13px] leading-relaxed text-gray-300">{f.a}</p>
+                              <h4 className="text-[14px] font-semibold text-slate-900">{f.q}</h4>
+                              <p className="mt-1 text-[13px] leading-relaxed text-slate-700">{f.a}</p>
                             </div>
                           ))}
-                          <Link href={p.href} className="inline-block text-[13px] font-medium text-teal-300 hover:text-teal-200">
+                          <Link href={p.href} className="inline-block text-[13px] font-semibold text-teal-700 hover:text-teal-800">
                             Read {p.kind} {p.n} in full →
                           </Link>
                         </div>
