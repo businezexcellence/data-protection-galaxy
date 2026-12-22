@@ -2,6 +2,7 @@
 // Photos for the home page. Kept separate from the page text so no copy is
 // touched when photos change. All photos are free under the Unsplash License
 // (no Unsplash+ / Getty premium images) and are credited with a link.
+// Photos with people show Indian professionals and Indian workplaces (Dec 2026).
 
 import type { CountryPhoto } from "@/data/country-visuals";
 
@@ -29,46 +30,46 @@ function unsplash(
 export const homePhotos = {
   // ===== Sections =====
   quickAnswers: unsplash(
-    "photo-1517048676732-d65bc937f952",
-    "A team reviewing documents together at a table",
-    "Dylan Gillis",
-    "mainermedia",
-    "https://unsplash.com/photos/people-sitting-on-chair-in-front-of-table-while-holding-pens-during-daytime-KdeqA3aTnBY",
+    "photo-1577962917302-cd874c4e31d2",
+    "An Indian team in a meeting room, listening to a colleague present",
+    "Smartworks Coworking",
+    "smartworkscoworking",
+    "https://unsplash.com/photos/men-and-women-having-a-meeting-cW4lLTavU80",
   ),
   generator: unsplash(
-    "photo-1454165804606-c3d57bc86b40",
-    "Working on documents next to a laptop",
-    "Scott Graham",
-    "amstram",
-    "https://unsplash.com/photos/person-holding-pencil-near-laptop-computer-5fNmWej4tAA",
+    "photo-1683107695974-98a9fddb249a",
+    "A woman writing notes at a desk next to her laptop",
+    "Sweet Life",
+    "sweetlifediabetes",
+    "https://unsplash.com/photos/a-woman-sitting-at-a-table-with-a-laptop-TJTw4djEhGg",
   ),
   bookDemo: unsplash(
-    "photo-1758519288298-f0ceff4ccaa1",
-    "Two professionals talking in a modern office",
-    "Vitaly Gariev",
-    "silverkblack",
-    "https://unsplash.com/photos/two-businessmen-talking-in-a-modern-office-setting-OAD0JlMy0zo",
+    "photo-1770626899426-baed57609a30",
+    "An Indian professional at her office desk with a laptop",
+    "Skytech Aviation",
+    "skytechaviation0",
+    "https://unsplash.com/photos/a-woman-sits-at-a-desk-with-a-laptop-JFD4nvAn0X4",
   ),
   whyLegalGalaxy: unsplash(
-    "photo-1758518731457-5ef826b75b3b",
-    "Four professionals in a meeting discussing ideas",
-    "Vitaly Gariev",
-    "silverkblack",
-    "https://unsplash.com/photos/four-business-professionals-in-a-meeting-discussing-ideas-oWp_brmeBdQ",
-  ),
-  certification: unsplash(
-    "photo-1596247290824-e9f12b8c574f",
-    "A student researching online on a laptop",
-    "Michael S",
-    "michael_sturgeon",
-    "https://unsplash.com/photos/woman-in-purple-shirt-using-black-laptop-computer-naeJ0lmTdIg",
-  ),
-  about: unsplash(
-    "photo-1522071820081-009f0129c71c",
-    "A group of people working together on laptops",
+    "photo-1522071901873-411886a10004",
+    "A young Indian team working together on laptops",
     "Annie Spratt",
     "anniespratt",
-    "https://unsplash.com/photos/group-of-people-using-laptop-computer-QckxruozjRg",
+    "https://unsplash.com/photos/selective-focus-photography-of-woman-and-man-using-macbook-pro-on-table-dWYU3i-mqEo",
+  ),
+  certification: unsplash(
+    "photo-1551731409-43eb3e517a1a",
+    "A woman speaking to an audience at a training session",
+    "Wonderlane",
+    "wonderlane",
+    "https://unsplash.com/photos/woman-holding-microphone-w1s5H_3Zn48",
+  ),
+  about: unsplash(
+    "photo-1521737711867-e3b97375f902",
+    "Colleagues in an Indian startup office working on laptops",
+    "Annie Spratt",
+    "anniespratt",
+    "https://unsplash.com/photos/men-sitting-in-front-of-their-laptop-computer-MChSQHxGZrQ",
   ),
 
   // ===== Explore the Galaxy cards =====
@@ -87,11 +88,11 @@ export const homePhotos = {
     "https://unsplash.com/photos/a-computer-chip-with-the-letter-a-on-top-of-it-eGGFZ5X2LnA",
   ),
   exploreTrust: unsplash(
-    "photo-1521791136064-7986c2920216",
-    "Two people shaking hands",
-    "Cytonn Photography",
-    "cytonn_photography",
-    "https://unsplash.com/photos/two-people-shaking-hands-n95VMLxqM2I",
+    "photo-1660601017553-6a7d2684fb9e",
+    "Two businessmen in suits shaking hands",
+    "Cristian Espinosa",
+    "cristianesph_",
+    "https://unsplash.com/photos/two-men-in-suits-shaking-hands-ucn9SQx3Evg",
   ),
 } satisfies Record<string, HomePhoto>;
 
@@ -101,18 +102,18 @@ export const homePhotos = {
 
 const cardPools: Record<string, HomePhoto[]> = {
   business: [
-    unsplash("photo-1758518730083-4c12527b6742", "Business professionals in a boardroom meeting", "Vitaly Gariev", "silverkblack",
-      "https://unsplash.com/photos/business-professionals-collaborating-in-a-modern-office-meeting-7Nu4atuZN1U"),
-    unsplash("photo-1758519289074-9de36003622b", "Two professionals discussing charts on a laptop", "Vitaly Gariev", "silverkblack",
-      "https://unsplash.com/photos/two-businessmen-discussing-charts-on-a-laptop-OZnnv0FCA6Y"),
-    unsplash("photo-1542744173-8e7e53415bb0", "A presentation to a team around a table with laptops", "Campaign Creators", "campaign_creators",
-      "https://unsplash.com/photos/man-standing-in-front-of-people-sitting-beside-table-with-laptop-computers-gMsnXqILjp4"),
+    unsplash("photo-1775113586139-b583cc93517f", "A speaker addressing an audience from a podium", "Ratul Puri", "ratulpuri",
+      "https://unsplash.com/photos/a-man-speaking-at-a-podium-during-an-event-XEIiUU60Wcw"),
+    unsplash("photo-1778692258270-bc0e80e975c0", "A smiling Indian professional in a suit jacket", "Kamal Dharma Teja Dasari", "dharma632",
+      "https://unsplash.com/photos/a-smiling-man-wearing-glasses-and-a-suit-jacket-zXR0fNWHDDQ"),
+    unsplash("photo-1577962917302-cd874c4e31d2", "An Indian team in a meeting room, listening to a colleague present", "Smartworks Coworking", "smartworkscoworking",
+      "https://unsplash.com/photos/men-and-women-having-a-meeting-cW4lLTavU80"),
   ],
   tech: [
-    unsplash("photo-1517245386807-bb43f82c33c4", "A meeting around a laptop", "Headway", "headwayio",
-      "https://unsplash.com/photos/person-gesturing-during-meeting-with-laptop-5QgIuuBxKwM"),
-    unsplash("photo-1573164574572-cb89e39749b4", "A team working on laptops at a wooden table", "Christina @ wocintechchat.com", "wocintechchat",
-      "https://unsplash.com/photos/group-of-people-sitting-beside-rectangular-wooden-table-with-laptops-faEfWCdOKIg"),
+    unsplash("photo-1681164315430-6159b2361615", "A developer writing code at his desk", "Ofspace LLC", "ofspace",
+      "https://unsplash.com/photos/a-man-sitting-at-a-desk-using-a-computer-5CFy4V-7WzU"),
+    unsplash("photo-1681164315051-add1906a9b07", "A tech team working on laptops around a table", "Ofspace LLC", "ofspace",
+      "https://unsplash.com/photos/a-group-of-people-sitting-around-a-table-with-laptops-TSqG5q3zRQs"),
   ],
   india: [
     unsplash("photo-1760872646289-5da7cb893dd4", "Rashtrapati Bhavan, New Delhi", "Zoshua Colah", "zoshuacolah",
@@ -141,12 +142,12 @@ const cardPools: Record<string, HomePhoto[]> = {
       "https://unsplash.com/photos/hospital-room-with-three-beds-and-medical-equipment-cTH0dAHdqtQ"),
   ],
   commerce: [
-    unsplash("photo-1758524943857-de2839355a93", "Shopping online with a phone and a card", "Vitaly Gariev", "silverkblack",
-      "https://unsplash.com/photos/man-using-phone-and-credit-card-for-online-shopping--eDezVQ52ps"),
+    unsplash("photo-1658480023495-dc8cae9e781e", "A man holding a phone and a payment card", "JAFFAR SATHICK", "jaffarsathick786",
+      "https://unsplash.com/photos/a-man-holding-a-phone-iPLu7FZicFI"),
   ],
   phone: [
-    unsplash("photo-1671418285905-acc08f6c4b59", "A person holding a smartphone", "Josh Withers", "joshwithers",
-      "https://unsplash.com/photos/a-person-holding-a-cell-phone-in-their-hand-P4Re6GIzp9Q"),
+    unsplash("photo-1656236607879-cd489955e17b", "A woman using a tablet outdoors", "SUSHMITA NAG", "susnag",
+      "https://unsplash.com/photos/a-person-holding-a-book-3NtMpcAkwQc"),
   ],
 };
 

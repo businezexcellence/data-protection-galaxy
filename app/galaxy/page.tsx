@@ -426,7 +426,7 @@ export default function Galaxy() {
                 <motion.div
                   key={planet.id}
                   layout
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   exit={{ opacity: 0, scale: 0.95 }}

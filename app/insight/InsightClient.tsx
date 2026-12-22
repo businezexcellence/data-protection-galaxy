@@ -77,7 +77,7 @@ const InsightCard = ({ insight, index }: InsightCardProps) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: Math.min(index, 5) * 0.04 }}
       className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#0a0f1f]/70 transition-colors duration-300 hover:border-emerald-300/40"
@@ -361,7 +361,7 @@ export default function InsightClient() {
       <div id="all-insights-grid" ref={gridRef} className="max-w-7xl mx-auto relative z-10 px-4 pt-2 scroll-mt-24">
         {/* ===== CATEGORY FILTERS ===== */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
@@ -428,7 +428,7 @@ export default function InsightClient() {
       <div className="max-w-7xl mx-auto relative z-10 px-4">
         {/* ===== CTA / MESSAGE US ===== */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
           className="mt-16 text-center"

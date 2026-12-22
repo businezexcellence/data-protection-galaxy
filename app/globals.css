@@ -767,3 +767,31 @@ body {
 .goog-tooltip, .goog-te-spinner-pos, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf, .VIpgJd-yAWNEb-L7lbkb { display: none !important; }
 html, body { top: 0 !important; }
 .goog-text-highlight, font[style] { background: none !important; box-shadow: none !important; }
+
+/* =========================================================================
+   SCROLL REVEAL  (.lg-reveal)
+   Sections fade and rise into place as they scroll into view. Pure CSS
+   (scroll-driven animations): no JavaScript, runs off the main thread, and
+   content is never hidden before the page's scripts load. Browsers without
+   support, and people who prefer reduced motion, simply see the content.
+   ========================================================================= */
+@keyframes lg-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lg-reveal {
+      animation: lg-reveal linear both;
+      animation-timeline: view();
+      /* finishes 240px after the top edge enters, whatever the section height */
+      animation-range: entry 0% entry 240px;
+    }
+  }
+}

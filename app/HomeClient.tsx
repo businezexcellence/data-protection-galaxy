@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import {
   Shield, Sparkles, Target, BookOpen, FileText,
   Map, Globe, Award, Users, Rocket, Brain,
@@ -10,7 +9,7 @@ import {
   CheckCircle, TrendingUp, Star, Briefcase, AlertTriangle,
   Quote, ChevronRight, Building2, UserCheck, HelpCircle
 } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 // ✅ DATA IMPORTS
 import { insightsData } from "@/data/insights";
@@ -67,7 +66,6 @@ const LabelWithAsterisk = ({ label, required, htmlFor }: { label: string; requir
 
 export default function Home({ countryCount }: { countryCount: number }) {
   const HOME_FAQS = buildHomeFaqs(countryCount);
-  const [stars, setStars] = useState<React.ReactNode[]>([]);
   const [showLockMessage, setShowLockMessage] = useState<string | null>(null);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
@@ -90,27 +88,6 @@ export default function Home({ countryCount }: { countryCount: number }) {
   // ✅ Get Author Data
   const author = authors['shilpi-kulshrestha'];
 
-  useEffect(() => {
-    const starElements = [];
-    for (let i = 0; i < 80; i++) {
-      starElements.push(
-        <div
-          key={i}
-          className="absolute bg-white rounded-full animate-twinkle"
-          style={{
-            top: `${Math.random() * 100}%`,
-            left: `${Math.random() * 100}%`,
-            animationDuration: `${Math.random() * 4 + 2}s`,
-            animationDelay: `${Math.random() * 5}s`,
-            opacity: Math.random() * 0.6 + 0.1,
-            width: `${Math.random() * 2.5 + 1}px`,
-            height: `${Math.random() * 2.5 + 1}px`,
-          }}
-        />
-      );
-    }
-    setStars(starElements);
-  }, []);
 
   // Locked section par click hone par message
   const handleLockedClick = (label: string) => {
@@ -247,29 +224,12 @@ export default function Home({ countryCount }: { countryCount: number }) {
         }}
       />
 
-      <main className="min-h-screen text-white flex flex-col items-center px-4 pt-28 md:pt-32 pb-16 relative overflow-hidden">
-  {/* ===== BACKGROUND — next/image se LCP fix ===== */}
-  <div className="absolute inset-0 -z-10">
-    <Image
-      src="/images/home1.webp"
-alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
-      fill
-      priority
-      sizes="100vw"
-      className="object-cover"
-    />
-    <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
-  </div>
-  <div className="absolute inset-0 -z-10">{stars}</div>
+      <main className="min-h-screen text-white flex flex-col items-center px-4 pt-28 md:pt-32 pb-16 relative overflow-x-clip">
+  {/* background: the site-wide fixed photo (components/ui/SiteBackground) */}
 
           {/* ===== SECTION 1: HERO (text + AI head with live particles) ===== */}
           <header className="relative mb-10 w-full">
-          <motion.div
-            initial={{ y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 lg:grid-cols-[1.15fr_1fr] items-center gap-4 lg:gap-6 pt-2 md:pt-6 text-center lg:text-left"
-          >
+          <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 lg:grid-cols-[1.15fr_1fr] items-center gap-4 lg:gap-6 pt-2 md:pt-6 text-center lg:text-left">
            <div className="max-w-3xl mx-auto lg:mx-0">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-xs font-medium text-cyan-300 mb-4">
               <Sparkles className="w-4 h-4" />
@@ -322,18 +282,13 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               </div>
             </div>
             </div>
-          </motion.div>
+          </div>
           </header>
 
         <div className="max-w-6xl mx-auto w-full relative z-10">
 
           {/* ===== NEW SECTION: AUTHOR STRIP (E-E-A-T) ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex items-center justify-center gap-4 mb-12 text-sm text-gray-300"
-          >
+          <div className="flex items-center justify-center gap-4 mb-12 text-sm text-gray-300 lg-reveal">
             <Link href={`/authors/${author.id}`} className="flex items-center gap-3 group hover:opacity-80 transition-opacity">
               <div className="relative w-10 h-10 rounded-full overflow-hidden border border-cyan-500/40">
                 <Image
@@ -356,15 +311,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
             <div className="hidden sm:flex items-center gap-2">
               <Clock className="w-4 h-4 text-gray-500" />
          <span className="text-xs">Last reviewed: {LAST_REVIEWED}</span>            </div>
-          </motion.div>
+          </div>
 
           {/* ===== TRUST STATS ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
-          >
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 lg-reveal">
             {[
               { number: "20+", label: "Free Modules", icon: BookOpen },
               { number: "250+", label: "Lessons", icon: FileText },
@@ -380,15 +330,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 </div>
               );
             })}
-          </motion.div>
+          </div>
 
           {/* ===== QUICK ANSWERS (GEO Optimized) ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.18 }}
-            className="mb-16"
-          >
+          <div className="mb-16 lg-reveal">
             <div className="text-center mb-8">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-xs font-medium text-cyan-300 mb-3">
                 <HelpCircle className="w-4 h-4" />
@@ -421,15 +366,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               ))}
             </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== GENERATOR SECTION ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="mb-10"
-          >
+          <div className="mb-10 lg-reveal">
             <div className="bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border border-cyan-500/30 rounded-2xl p-6 flex flex-col md:flex-row gap-6">
              <div className="flex-1 min-w-0">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -463,15 +403,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
              </div>
               <HomePhoto photo={homePhotos.generator} width={600} sizes="(min-width: 768px) 288px, 100vw" className="h-44 md:h-auto md:min-h-[170px] md:w-72 flex-shrink-0 rounded-xl border border-white/10" />
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== LATEST INSIGHTS ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="mb-16"
-          >
+          <div className="mb-16 lg-reveal">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-2xl font-bold text-white flex items-center gap-2">
@@ -515,15 +450,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== FEATURED GUIDES ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="mb-16"
-          >
+          <div className="mb-16 lg-reveal">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-2xl font-bold text-white flex items-center gap-2">
@@ -574,15 +504,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== CASE STUDIES ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.35 }}
-            className="mb-16"
-          >
+          <div className="mb-16 lg-reveal">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-2xl font-bold text-white flex items-center gap-2">
@@ -629,16 +554,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== BOOK A DEMO SECTION ===== */}
-          <motion.div
-            id="book-demo"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.55 }}
-            className="mt-16 mb-16 bg-black border border-white/10 rounded-2xl p-8 md:p-10"
-          >
+          <div className="mt-16 mb-16 bg-black border border-white/10 rounded-2xl p-8 md:p-10 lg-reveal">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
 
               {/* Left - Text */}
@@ -890,15 +809,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 )}
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== CONTACT NUMBER ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="text-center pb-8"
-          >
+          <div className="text-center pb-8 lg-reveal">
             <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm hover:bg-white/10 transition-all flex-wrap justify-center">
               <div className="flex items-center gap-2 text-gray-400">
                 <Phone className="w-4 h-4 text-cyan-400" />
@@ -918,15 +832,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 shilpi.kulshrestha@businezexcellence.com
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== WHY LEGAL GALAXY ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.65 }}
-            className="mb-16"
-          >
+          <div className="mb-16 lg-reveal">
             <div className="text-center mb-8">
               <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
                 Why Choose Legal Galaxy?
@@ -959,15 +868,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               })}
             </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== GALAXY EXPLORER ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-            className="mb-16"
-          >
+          <div className="mb-16 lg-reveal">
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2 justify-center">
               <Globe className="w-6 h-6 text-cyan-400" />
               Explore the Galaxy
@@ -996,15 +900,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== RESOURCES ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.75 }}
-            className="mb-16"
-          >
+          <div className="mb-16 lg-reveal">
             <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-cyan-400" />
               Resources
@@ -1022,15 +921,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== CERTIFICATION (LIVE NOW) ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.8 }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 lg-reveal">
             <div className="bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 rounded-2xl p-6">
               <div className="flex items-center gap-2 mb-2">
                 <Award className="w-5 h-5 text-amber-400" />
@@ -1046,15 +940,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               </Link>
             </div>
             <HomePhoto photo={homePhotos.certification} width={900} className="h-48 md:h-auto md:min-h-[180px] rounded-2xl border border-white/10" />
-          </motion.div>
+          </div>
 
           {/* ===== ABOUT ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.85 }}
-            className="bg-white/10 border border-white/20 rounded-2xl p-8 text-center md:text-left mb-16 grid grid-cols-1 md:grid-cols-5 gap-8 items-center"
-          >
+          <div className="bg-white/10 border border-white/20 rounded-2xl p-8 text-center md:text-left mb-16 grid grid-cols-1 md:grid-cols-5 gap-8 items-center lg-reveal">
             <HomePhoto photo={homePhotos.about} width={900} className="md:col-span-2 h-56 md:h-64 rounded-xl border border-white/10" />
             <div className="md:col-span-3">
             <Users className="w-12 h-12 text-cyan-400 mx-auto md:mx-0 mb-4" />
@@ -1067,15 +956,10 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
               Learn More →
             </Link>
             </div>
-          </motion.div>
+          </div>
 
           {/* ===== FINAL CTA ===== */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.9 }}
-            className="text-center"
-          >
+          <div className="text-center lg-reveal">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-xs font-medium text-cyan-400 mb-4">
               <Rocket className="w-4 h-4" />
               Get Started
@@ -1103,7 +987,7 @@ alt="Legal Galaxy — DPDP Act 2023 privacy and AI governance platform"
                 Read the Complete Guide
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* ===== LOCKED MESSAGE TOAST ===== */}

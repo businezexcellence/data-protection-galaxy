@@ -60,7 +60,7 @@ export function InsightDetailClient({ insight, relatedInsights, courseLessons = 
         </Link>
 
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-sm font-semibold text-blue-400 mb-6"
@@ -70,7 +70,7 @@ export function InsightDetailClient({ insight, relatedInsights, courseLessons = 
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-6 drop-shadow-2xl"
@@ -79,7 +79,7 @@ export function InsightDetailClient({ insight, relatedInsights, courseLessons = 
         </motion.h1>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
           className="flex flex-wrap items-center gap-6 text-sm text-gray-200 mb-8 pb-8 border-b border-white/10"
@@ -116,7 +116,7 @@ export function InsightDetailClient({ insight, relatedInsights, courseLessons = 
 
         {/* ===== ARTICLE CONTENT WITH PROPER FORMATTING ===== */}
         <motion.article
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="lg-guide lg-article"
@@ -162,7 +162,7 @@ export function InsightDetailClient({ insight, relatedInsights, courseLessons = 
         )}
 
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
           className="text-center mt-12"
