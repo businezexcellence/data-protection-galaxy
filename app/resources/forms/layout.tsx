@@ -4,32 +4,35 @@ import { ORG_ID } from "@/lib/seo";
 
 
 export const metadata: Metadata = {
-  title: "Forms & Templates — DPDP Act Compliance Documents",
+  title: "Forms & Templates — Official Forms and DPDP Model Templates",
 description:
-  "Download free DPDP Act 2023 forms and templates — privacy notices, consent forms, DSAR forms, DPIA templates, breach notification and DPO appointment letters.",  keywords: [
+  "Official forms and filing portals for data protection and cyber security in India — DPBI Consent Manager registration, CERT-In incident form, RBI, SEBI, IRDAI and cyber crime complaints — plus free DPDP model templates.",  keywords: [
     "DPDP Act forms",
     "Privacy notice template India",
     "Consent form DPDPA",
     "DPIA template",
     "Data breach notification form",
     "Data subject rights form",
+    "CERT-In incident reporting form",
+    "Consent Manager registration",
+    "RBI Ombudsman complaint",
   ],
   alternates: {
     canonical: "/resources/forms",
   },
   openGraph: {
     type: "website",
-    title: "Forms & Templates — DPDP Act Compliance | Legal Galaxy",
+    title: "Forms & Templates — Official Forms and DPDP Model Templates | Legal Galaxy",
     description:
-  "Download free DPDP Act 2023 forms and templates — privacy notices, consent forms, DSAR forms, DPIA templates, breach notification and DPO appointment letters.",
+  "Official forms and filing portals for data protection and cyber security in India — DPBI Consent Manager registration, CERT-In incident form, RBI, SEBI, IRDAI and cyber crime complaints — plus free DPDP model templates.",
     url: "/resources/forms",
     siteName: "Legal Galaxy",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Forms & Templates — DPDP Act Compliance | Legal Galaxy",
+    title: "Forms & Templates — Official Forms and DPDP Model Templates | Legal Galaxy",
     description:
-  "Download free DPDP Act 2023 forms and templates — privacy notices, consent forms, DSAR forms, DPIA templates, breach notification and DPO appointment letters.",
+  "Official forms and filing portals for data protection and cyber security in India — DPBI Consent Manager registration, CERT-In incident form, RBI, SEBI, IRDAI and cyber crime complaints — plus free DPDP model templates.",
   },
 };
 
@@ -38,7 +41,7 @@ const collectionSchema = {
   "@type": "CollectionPage",
   name: "Forms & Templates — DPDP Act Compliance",
   description:
-  "Download free DPDP Act 2023 forms and templates — privacy notices, consent forms, DSAR forms, DPIA templates, breach notification and DPO appointment letters.",
+  "Official forms and filing portals for data protection and cyber security in India — DPBI Consent Manager registration, CERT-In incident form, RBI, SEBI, IRDAI and cyber crime complaints — plus free DPDP model templates.",
   url: `${SITE_URL}/resources/forms`,
   isPartOf: {
     "@type": "WebSite",
