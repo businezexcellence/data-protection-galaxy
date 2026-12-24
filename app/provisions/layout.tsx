@@ -5,7 +5,7 @@ import { PROVISIONS_FAQS } from "@/data/page-faqs";
 import { ORG_ID, authorId, DPDP_ACT_SCHEMA } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Key Provisions of DPDP Act 2023 | Chapter-Wise Overview",
+  title: "Key Provisions of DPDP Act 2023, Chapter-wise",
   description:
     "Chapter-wise overview of the DPDP Act 2023: all 9 chapters and 44 sections, key definitions, rights, obligations, the Board and penalties.",
   keywords: [

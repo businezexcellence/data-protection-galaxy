@@ -262,7 +262,7 @@ export default function CrossBorderPage() {
     },
     {
       title: 'GDPR vs DPDP',
-      href: '/insight/gdpr-vs-dpdp',
+      href: '/compare/dpdpa-vs-gdpr',
       desc: 'Detailed comparison of the two laws.',
     },
     {

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/constants";
 
 
-const TITLE = "DPDP Act 2023 Topics: Rights, Obligations & Penalties";
+const TITLE = "DPDP Act Topics: Rights, Duties & Penalties";
 const DESCRIPTION =
-  "Explore India's DPDP Act 2023 topics: data principal rights, fiduciary obligations, lawful processing, the Data Protection Board, penalties and cross-border transfers.";
+  "Explore DPDP Act 2023 topics: Data Principal rights, fiduciary obligations, lawful processing, the Data Protection Board, penalties and cross-border transfers.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     canonical: "/galaxy",
   },
   openGraph: {
+    images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630, alt: "Legal Galaxy" }],
     title: TITLE,
     description: DESCRIPTION,
     url: `${SITE_URL}/galaxy`,

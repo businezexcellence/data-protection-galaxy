@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/constants";
 import { ORG_ID } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Training Material — DPDP Act Awareness & Compliance",
+  title: "DPDP Act Training Material",
   description:
     "DPDP Act 2023 training material for employees and managers: videos, presentations, guides and workshop resources for privacy awareness.",
   keywords: [
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     canonical: "/resources/training",
   },
   openGraph: {
+    images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630, alt: "Legal Galaxy" }],
     type: "website",
     title: "Training Material — DPDP Act Awareness | Legal Galaxy",
     description:

@@ -1,6 +1,7 @@
 // app/authors/[slug]/layout.tsx
 // Metadata and Person schema are built per author, so every profile has its own title, canonical URL and schema.
 import type { Metadata } from "next";
+import { fitTitle } from "@/lib/seo-title";
 
 import { SITE_URL } from "@/lib/constants";
 import { authorId } from "@/lib/seo";
@@ -32,7 +33,7 @@ export async function generateMetadata({
     : undefined;
 
   return {
-    title,
+    title: fitTitle(title, `${author.name} — ${author.role.split(" — ")[0]}`, author.name),
     description,
     keywords: isShilpi
       ? [

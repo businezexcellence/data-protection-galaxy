@@ -15,7 +15,7 @@ export async function GET() {
 
 - [DPDPA 2023 Complete Guide](${SITE_URL}/resources/guides/dpdpa-2023-complete-guide): End-to-end guide to India's Digital Personal Data Protection Act 2023 and the DPDP Rules 2025. Covers scope, consent, notice, rights, obligations, SDF, breach, retention, cross-border transfers, and compliance roadmap.
 - [Rights of Data Principals](${SITE_URL}/rights): The rights of Data Principals under Chapter III of the DPDP Act: access to information (s.11), correction and erasure (s.12), grievance redressal (s.13) and nomination (s.14), plus consent withdrawal under s.6(4). The Act does not provide a right to data portability.
-- [Obligations of Data Fiduciaries](${SITE_URL}/obligations): The 8 core obligations every Data Fiduciary must comply with, including notice, consent, security safeguards, breach notification, and grievance redressal.
+- [Obligations of Data Fiduciaries](${SITE_URL}/obligations): The core obligations every Data Fiduciary must comply with, including notice, consent, security safeguards, breach notification, and grievance redressal.
 - [Penalties & Enforcement](${SITE_URL}/penalties): Penalty schedule — up to ₹250 crore for failure to take reasonable security safeguards to prevent a personal data breach, ₹200 crore for failure to notify a breach or breach of children's data obligations, ₹150 crore for breach of Significant Data Fiduciary obligations, ₹50 crore for other breaches, and ₹10,000 for breach of a Data Principal's duties.
 - [Data Protection Board of India](${SITE_URL}/board): Composition, powers, adjudication process, penalties, and appeals to TDSAT.
 - [Cross-Border Data Transfer](${SITE_URL}/cross-border): Section 16 blacklist approach, comparison with GDPR, sectoral localisation (RBI, IRDAI, SEBI), and real-world scenarios.
@@ -88,12 +88,20 @@ ${caseStudiesData
 - [DPDPA vs CCPA (CPRA)](${SITE_URL}/compare/dpdpa-vs-ccpa): Opt-in consent vs opt-out, consumer rights and penalties compared.
 - [DPDPA vs PIPL (China)](${SITE_URL}/compare/dpdpa-vs-pipl): Localisation, cross-border transfers and penalties compared.
 
+## Official Sources & Reference
+
+- [DPDP Act FAQs](${SITE_URL}/resources/faqs): Key questions on the DPDP Act 2023 and DPDP Rules 2025 by topic, plus FAQs for every section and rule, with search.
+- [Guidelines & Circulars](${SITE_URL}/resources/guidelines): Official documents from MeitY, the Data Protection Board, CERT-In, RBI, SEBI, IRDAI, DoT and NHA, with links to the official PDFs.
+- [Official Forms & Templates](${SITE_URL}/resources/forms): Official filing forms and portals (Data Protection Board, CERT-In, RBI, SEBI and others) plus model DPDP templates in Word and PDF.
+- [External Links](${SITE_URL}/resources/links): Checked links to official privacy law texts, regulators and data protection authorities.
+- [Compare Data Protection Laws](${SITE_URL}/compare): DPDP Act vs GDPR, CCPA and PIPL, and a tool to compare the laws of up to four countries.
+- [Glossary](${SITE_URL}/glossary): A–Z definitions of DPDP Act, privacy and AI governance terms, each linked to the course lesson that explains it.
+- [Data Protection Laws Map](${SITE_URL}/map): Interactive map of data protection laws in ${countries.length}+ countries.
+
 ## Optional
 
-- [Glossary](${SITE_URL}/glossary): A–Z definitions of DPDP Act, privacy and AI governance terms, each linked to the course lesson that explains it.
 - [Full text for AI tools](${SITE_URL}/llms-full.txt): Complete text of the guides, case studies, insights and FAQs in one plain-text file.
 - [Case Studies](${SITE_URL}/resources/case-studies): Client case studies and illustrative data protection compliance scenarios.
-- [Guidelines & Circulars](${SITE_URL}/resources/guidelines): Official DPDP Act 2023 guidelines and circulars.
 - [Forms & Templates](${SITE_URL}/resources/forms): Downloadable DPDPA compliance forms and templates.
 - [FAQs](${SITE_URL}/resources/faqs): Frequently asked questions on India's DPDP Act 2023.
 - [Global Privacy Map](${SITE_URL}/map): Interactive map comparing data protection laws across ${countries.length}+ countries.

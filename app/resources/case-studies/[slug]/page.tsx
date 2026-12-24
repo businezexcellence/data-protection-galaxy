@@ -35,14 +35,19 @@ export async function generateMetadata({
     return { title: "Case Study Not Found" };
   }
 
+  const metaDescription =
+    caseStudy.description.length <= 160
+      ? caseStudy.description
+      : caseStudy.description.slice(0, caseStudy.description.lastIndexOf(" ", 157)).replace(/[,.;:\s]+$/, "") + "…";
+
   return {
     title: caseStudy.title,
-    description: caseStudy.description,
+    description: metaDescription,
     alternates: { canonical: `/resources/case-studies/${slug}` },
         openGraph: {
       type: "article",
       title: caseStudy.title,
-      description: caseStudy.description,
+      description: metaDescription,
       url: `/resources/case-studies/${slug}`,
       publishedTime: toIsoDate(caseStudy.date),
       modifiedTime: toIsoDate(caseStudy.updated ?? caseStudy.date),
@@ -52,7 +57,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: caseStudy.title,
-      description: caseStudy.description,
+      description: metaDescription,
     },
   };
 }

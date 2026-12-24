@@ -12,6 +12,14 @@ const sources = [SRC.dpdpAct, SRC.dpdpRules, SRC.gdpr, SRC.certIn, SRC.recordRet
 
 const faqs = [
   {
+    q: "What is the full form of ROPA in the DPDP context?",
+    a: "ROPA stands for Record of Processing Activities. The term comes from Article 30 of the GDPR. Indian privacy teams use it for the register of processing activities they keep to meet DPDP Act duties, also called a data inventory, processing register or data map.",
+  },
+  {
+    q: "What is ROPA in DPDP compliance?",
+    a: "It is a register that lists each processing activity: its purpose, the personal data and Data Principals involved, the lawful ground (consent or a section 7 legitimate use), systems, Data Processors and recipients, retention period and security controls. The DPDP Act does not use the term, but the register is how a Data Fiduciary proves consent (section 6(10)), answers access requests (section 11) and erases data on time (section 8(7)).",
+  },
+  {
     q: "Is a ROPA mandatory under the DPDP Act?",
     a: "No provision of the DPDP Act or the DPDP Rules, 2025 uses the term \"record of processing activities\" or requires one by name, unlike Article 30 of the GDPR. In practice, a Data Fiduciary needs an equivalent inventory to prove consent (section 6(10)), answer access requests (section 11), apply erasure periods (section 8(7) and Rule 8) and show its technical and organisational measures (section 8(4)).",
   },
@@ -203,7 +211,7 @@ export const ropaDpdp: InsightUpdate = {
     "Does the DPDP Act require a ROPA? Not by name — but proving consent, answering access requests and erasing on time depend on one. A complete guide: fields, worked examples, Indian retention periods, governance and a 90-day plan.",
   content,
   readTime: readTimeOf(content),
-  updated: "1 Dec 2026",
+  updated: "24 Dec 2026",
   faqs,
   sources,
 };

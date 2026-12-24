@@ -17,6 +17,12 @@ const content = `
 <p class="lg-lead">India's Digital Personal Data Protection Act, 2023 (DPDPA) borrows ideas from the EU's General Data Protection Regulation (GDPR) but is shorter, more prescriptive in places and deliberately simpler in others. For companies that must comply with both, the differences decide where one programme is enough and where you need India-specific or EU-specific controls. This guide sets out those differences, explains why they matter, and ends with a practical plan for running a single, dual-compliant programme.</p>
 
 ${callout(
+  "tip",
+  "Need the quick side-by-side table?",
+  '<p>See <a href="/compare/dpdpa-vs-gdpr">DPDPA vs GDPR: comparison and key differences</a> for a topic-by-topic table with a differences-only filter. This guide goes deeper into what the differences mean for a single, dual-compliant programme.</p>'
+)}
+
+${callout(
   "key",
   "The short version",
   "<p>The two laws agree on the <strong>fundamentals</strong> — transparency, purpose limitation, security, rights and accountability. They differ most on <strong>lawful grounds</strong>, <strong>sensitive data</strong>, <strong>children</strong>, <strong>breach notification</strong>, <strong>international transfers</strong> and <strong>how penalties are calculated</strong>.</p>"

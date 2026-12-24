@@ -127,7 +127,7 @@ export default function GuidelinesPage() {
             Read the DPDP Act and Rules section by section on Legal Galaxy, or talk to our team about a compliance plan.
           </p>
           <div className="flex flex-wrap gap-2.5">
-            <Link href="/dpdpa-act" className="rounded-lg bg-teal-500 px-4 py-2 text-sm font-medium text-white hover:bg-teal-400">
+            <Link href="/provisions#all-sections" className="rounded-lg bg-teal-500 px-4 py-2 text-sm font-medium text-white hover:bg-teal-400">
               Read the DPDP Act
             </Link>
             <Link href="/dpdp-rules" className="rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10">

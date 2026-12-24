@@ -102,7 +102,17 @@ export default async function GuideDetailPage({
     notFound();
   }
 
-  const relatedGuides = getRelatedGuides(slug);
+  // Only the card fields are needed by the client; sending full guide text doubled the page size.
+  const relatedGuides = getRelatedGuides(slug).map((g) => ({
+    ...g,
+    content: "",
+    excerpt: "",
+    tableOfContents: [],
+    keyTakeaways: [],
+    sources: undefined,
+    faqs: undefined,
+    relatedLinks: undefined,
+  }));
   const courseLessons = getCourseLessons(slug, "guide");
   const url = `${SITE_URL}/resources/guides/${slug}`;
   const modified = toIsoDate(guide.lastUpdated);

@@ -3,16 +3,16 @@ import { HUB_FAQS } from "@/data/faq-hub";
 import { DPDP_ACT_SCHEMA, REVIEWER_REF } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "DPDP Act FAQs — DPDP Act 2023 and Rules 2025 Explained",
+  title: "DPDP Act FAQs: Act 2023 & Rules 2025 Explained",
   description:
-  "Clear answers on the DPDP Act 2023 and DPDP Rules 2025: enforcement dates, consent, notice, rights, breach reporting in 72 hours, children's data, penalties up to ₹250 crore and appeals.",
+  "Clear answers on the DPDP Act 2023 and Rules 2025: enforcement dates, consent, rights, 72-hour breach reporting, children's data and penalties up to ₹250 crore.",
   alternates: {
     canonical: "/resources/faqs",
   },
   openGraph: {
     title: "Frequently Asked Questions — DPDP Act 2023 | Legal Galaxy",
     description:
-  "Clear answers on the DPDP Act 2023 and DPDP Rules 2025: enforcement dates, consent, notice, rights, breach reporting in 72 hours, children's data, penalties up to ₹250 crore and appeals.",
+  "Clear answers on the DPDP Act 2023 and Rules 2025: enforcement dates, consent, rights, 72-hour breach reporting, children's data and penalties up to ₹250 crore.",
     url: "/resources/faqs",
     type: "website",
     images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630, alt: "DPDP Act 2023 FAQs — Legal Galaxy" }],

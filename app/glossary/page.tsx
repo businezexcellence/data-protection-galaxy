@@ -13,7 +13,7 @@ const DESCRIPTION =
   "A–Z glossary of DPDP Act 2023, data privacy and AI governance terms: Data Fiduciary, Data Principal, Consent Manager, DPIA and more, in plain English.";
 
 export const metadata: Metadata = {
-  title: "DPDP Act & Privacy Glossary: Key Terms Explained",
+  title: "DPDP Act & Privacy Glossary",
   description: DESCRIPTION,
   alternates: { canonical: "/glossary" },
   openGraph: {

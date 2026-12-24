@@ -6,7 +6,7 @@ import { ORG_ID, authorId, DPDP_ACT_SCHEMA } from "@/lib/seo";
 
 
 export const metadata: Metadata = {
-  title: "Rights of Data Principals under DPDP Act 2023 | Complete Guide",
+  title: "Data Principal Rights under DPDP Act 2023",
   description:
     "Your 4 rights as a Data Principal under DPDP Act 2023: information, correction and erasure, grievance redressal and nomination, and how to use them.",
   keywords: [

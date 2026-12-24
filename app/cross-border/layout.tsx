@@ -5,7 +5,7 @@ import { CROSS_BORDER_FAQS } from "@/data/page-faqs";
 import { ORG_ID, authorId, DPDP_ACT_SCHEMA } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Cross-Border Data Transfer under DPDP Act 2023 | Section 16 Guide",
+  title: "Cross-Border Data Transfer under DPDP Act",
   description:
     "Cross-border data transfers under DPDP Act 2023: Section 16's blacklist power, sector rules, GDPR comparison and what businesses must do.",
   keywords: [

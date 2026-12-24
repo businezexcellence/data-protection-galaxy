@@ -5,7 +5,7 @@ import { ORG_ID } from "@/lib/seo";
 import { CONTACT_FAQS } from "./faqs";
 
 export const metadata: Metadata = {
-  title: "Contact Legal Galaxy | DPDP & AI Governance Experts",
+  title: { absolute: "Contact Legal Galaxy | DPDP & AI Governance Experts" },
 
   description:
     "Talk to Legal Galaxy experts about DPDP Act 2023 compliance, GDPR, DPIAs and AI governance. We reply within 1 business day.",

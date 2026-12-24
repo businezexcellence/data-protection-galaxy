@@ -5,7 +5,7 @@ import { PENALTIES_FAQS } from "@/data/page-faqs";
 import { ORG_ID, LOGO_URL, authorId, DPDP_ACT_SCHEMA } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Penalties under the DPDP Act 2023 | Up to ₹250 Crore, Section-wise",
+  title: "DPDP Act Penalties: Up to ₹250 Crore",
   description:
     "DPDP Act 2023 penalties: up to ₹250 crore for security failures, ₹200 crore for breach notice and children's data, ₹150 crore for SDFs. Appeals to TDSAT.",
   keywords: [

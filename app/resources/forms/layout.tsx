@@ -4,9 +4,9 @@ import { ORG_ID } from "@/lib/seo";
 
 
 export const metadata: Metadata = {
-  title: "Forms & Templates — Official Forms and DPDP Model Templates",
+  title: "Official Forms & DPDP Templates",
 description:
-  "Official forms and filing portals for data protection and cyber security in India — DPBI Consent Manager registration, CERT-In incident form, RBI, SEBI, IRDAI and cyber crime complaints — plus free DPDP model templates.",  keywords: [
+  "Official data protection and cyber security forms and portals in India (DPBI, CERT-In, RBI, SEBI, IRDAI, cyber crime) plus free DPDP model templates.",  keywords: [
     "DPDP Act forms",
     "Privacy notice template India",
     "Consent form DPDPA",
@@ -21,10 +21,11 @@ description:
     canonical: "/resources/forms",
   },
   openGraph: {
+    images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630, alt: "Legal Galaxy" }],
     type: "website",
     title: "Forms & Templates — Official Forms and DPDP Model Templates | Legal Galaxy",
     description:
-  "Official forms and filing portals for data protection and cyber security in India — DPBI Consent Manager registration, CERT-In incident form, RBI, SEBI, IRDAI and cyber crime complaints — plus free DPDP model templates.",
+  "Official data protection and cyber security forms and portals in India (DPBI, CERT-In, RBI, SEBI, IRDAI, cyber crime) plus free DPDP model templates.",
     url: "/resources/forms",
     siteName: "Legal Galaxy",
   },
@@ -32,7 +33,7 @@ description:
     card: "summary_large_image",
     title: "Forms & Templates — Official Forms and DPDP Model Templates | Legal Galaxy",
     description:
-  "Official forms and filing portals for data protection and cyber security in India — DPBI Consent Manager registration, CERT-In incident form, RBI, SEBI, IRDAI and cyber crime complaints — plus free DPDP model templates.",
+  "Official data protection and cyber security forms and portals in India (DPBI, CERT-In, RBI, SEBI, IRDAI, cyber crime) plus free DPDP model templates.",
   },
 };
 
@@ -41,7 +42,7 @@ const collectionSchema = {
   "@type": "CollectionPage",
   name: "Forms & Templates — DPDP Act Compliance",
   description:
-  "Official forms and filing portals for data protection and cyber security in India — DPBI Consent Manager registration, CERT-In incident form, RBI, SEBI, IRDAI and cyber crime complaints — plus free DPDP model templates.",
+  "Official data protection and cyber security forms and portals in India (DPBI, CERT-In, RBI, SEBI, IRDAI, cyber crime) plus free DPDP model templates.",
   url: `${SITE_URL}/resources/forms`,
   isPartOf: {
     "@type": "WebSite",

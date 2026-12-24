@@ -6,6 +6,7 @@ import { fullModulesData } from "@/data/modules";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/lib/constants";
 import { ORG_ID } from "@/lib/seo";
+import { fitTitle } from "@/lib/seo-title";
 
 type Params = Promise<{ slug?: string[] }>;
 
@@ -42,9 +43,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     ? `${lesson.title} (DPDPA Course, Module ${mod.id})`
     : `Module ${mod.id}: ${mod.title} — DPDPA Master Course`;
   const description = truncate(lesson ? lesson.description : mod.description);
+  const seoTitle = lesson
+    ? fitTitle(title, `${lesson.title} — DPDPA Course`, lesson.title)
+    : fitTitle(title, `Module ${mod.id}: ${mod.title} — DPDPA Course`, `Module ${mod.id}: ${mod.title}`);
 
   return {
-    title,
+    title: seoTitle,
     description,
     alternates: { canonical: path },
     openGraph: {

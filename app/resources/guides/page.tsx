@@ -15,7 +15,7 @@ const DESCRIPTION =
   "Free in-depth guides to India's DPDP Act 2023, the GDPR, CCPA/CPRA, cross-border transfers, DPIAs and the DPO role — with official sources.";
 
 export const metadata: Metadata = {
-  title: "Privacy Guides — DPDP Act, GDPR, CCPA & Global Data Protection",
+  title: "Privacy Law Guides: DPDP Act, GDPR & CCPA",
   description: DESCRIPTION,
   alternates: { canonical: "/resources/guides" },
   openGraph: {

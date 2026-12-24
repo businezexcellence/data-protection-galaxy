@@ -199,6 +199,12 @@ const faqs = [
 const PART_1 = `
 <p class="lg-lead">For Indian businesses with European customers, staff or clients, the EU General Data Protection Regulation (GDPR) is not a one-time legal check — it is an operating discipline. This playbook explains how to decide what applies, what to do in the first 90 days, what a full programme looks like article by article, how transfers and remote access from India work, what enforcement teaches, how the UK differs, and how to run the GDPR alongside India's DPDP Act. For the legal basics, read our <a href="/resources/guides/gdpr-essentials-indian-companies">GDPR Essentials guide</a>.</p>
 
+${callout(
+  "tip",
+  "Related reading",
+  '<p>Comparing the two laws? See <a href="/compare/dpdpa-vs-gdpr">DPDPA vs GDPR: comparison and key differences</a>. For the GDPR basics every Indian company should know, read <a href="/resources/guides/gdpr-essentials-indian-companies">GDPR Essentials for Indian Companies</a>.</p>'
+)}
+
 <nav class="lg-source-note" aria-label="In this guide"><strong>In this guide:</strong> how the GDPR reaches you · targeting and monitoring · controller or processor · the first 90 days · principles · lawful bases · special categories and children · notices · cookies · records of processing · rights · DPIAs · DPO and EU representative · lawful bases by scenario · legitimate interests assessment · retention · rights from India · supervisory authorities · B2B marketing · EU employees · processor contracts · security · breaches · transfers to India · SCC modules · transfer impact assessments · enforcement lessons · the UK · the EU AI Act · client due diligence · codes and certification · offshore delivery models · common mistakes · myths · governance · privacy by design · automated decisions · children · how fines are set · a breach scenario · a DPIA walkthrough · negotiating Article 28 · processor records · BCRs · Switzerland · governing law · annual calendar · ten readiness questions · running GDPR with the DPDP Act · full programme · fines · worked examples · checklist · FAQs</nav>
 
 <h2 id="decide-scope">Step one: decide how the GDPR reaches you</h2>

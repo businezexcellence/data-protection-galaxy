@@ -62,10 +62,33 @@ const staticPaths = [
   '/disclaimer',
 ]
 
+// Pages whose content changed after SITE_UPDATED (real dates, not the build date)
+const PAGE_UPDATED: Record<string, string> = {
+  '': '2026-12-22',
+  '/resources': '2026-12-22',
+  '/resources/faqs': '2026-12-22',
+  '/resources/forms': '2026-12-22',
+  '/resources/training': '2026-12-22',
+  '/resources/links': '2026-12-22',
+  '/resources/guidelines': '2026-12-22',
+  '/compare': '2026-12-22',
+  '/compare/dpdpa-vs-ccpa': '2026-12-22',
+  '/compare/dpdpa-vs-gdpr': '2026-12-24',
+  '/compare/dpdpa-vs-pipl': '2026-12-22',
+  '/authors': '2026-12-22',
+  '/about': '2026-12-19',
+  '/contact': '2026-12-19',
+  '/insight': '2026-12-19',
+  '/generator': '2026-12-19',
+  '/privacy-policy': '2026-12-18',
+  '/dpdp-rules': '2026-12-24',
+  '/resources/guides': '2026-12-19',
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = staticPaths.map((path) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: SITE_UPDATED,
+    lastModified: PAGE_UPDATED[path] ? new Date(PAGE_UPDATED[path]) : SITE_UPDATED,
   }))
 
   const insightPages = insightsData.map((i) => ({

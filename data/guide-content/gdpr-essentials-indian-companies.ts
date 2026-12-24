@@ -18,6 +18,12 @@ import { GDPRE_PART_7 } from "./gdpr-essentials-indian-companies-part7";
 const content = `
 <p class="lg-lead">The EU General Data Protection Regulation (GDPR) reaches well beyond Europe. An Indian SaaS start-up with customers in Berlin, an e-commerce site that ships to Paris, or an IT services company that processes payroll for a Dutch client can all be affected — directly by the Regulation or indirectly through their contracts. This guide explains when the GDPR applies to an Indian business, what it requires, and how to build a programme that also fits India's Digital Personal Data Protection Act, 2023 (DPDPA).</p>
 
+${callout(
+  "tip",
+  "Comparing GDPR with India's law?",
+  '<p>See <a href="/compare/dpdpa-vs-gdpr">DPDPA vs GDPR: comparison and key differences</a> for a side-by-side table of both laws.</p>'
+)}
+
 <h2 id="why-care">Why Indian companies must care about the GDPR</h2>
 <p>India is one of the world's largest destinations for outsourced technology and business-process work, and European clients are among its biggest buyers. Those clients are bound by the GDPR, so they pass its requirements down the supply chain through data processing agreements, security schedules and audit rights. At the same time, many Indian product companies now sell directly to European consumers and businesses, which can bring them inside the Regulation's territorial scope without any office in Europe.${cite(1, 2)}</p>
 <p>The cost of getting this wrong is significant: administrative fines of up to <strong>€20 million or 4% of worldwide annual turnover</strong>, whichever is higher, plus compensation claims and the commercial cost of losing EU contracts.${cite(1)}</p>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Global Data Protection Laws Map (${countries.length}+ Countries) | Legal Galaxy`,
+  title: `Data Protection Laws Map: ${countries.length}+ Countries`,
   description: `Compare data protection laws across ${countries.length}+ countries on an interactive map: GDPR, DPDP Act 2023, CCPA, PIPL and more.`,
   alternates: {
     canonical: `${SITE_URL}/map`,

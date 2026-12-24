@@ -41,6 +41,7 @@ export default function TrainingPage() {
       category: 'Foundation',
       level: 'Beginner',
       slug: 'dpdp-act-overview',
+      href: '/certificate-course/4',
     },
     {
       id: 2,
@@ -52,6 +53,7 @@ export default function TrainingPage() {
       category: 'Awareness',
       level: 'Beginner',
       slug: 'data-protection-employees',
+      href: '/certificate-course/1',
     },
     {
       id: 3,
@@ -63,6 +65,7 @@ export default function TrainingPage() {
       category: 'Incident Response',
       level: 'Intermediate',
       slug: 'breach-response-training',
+      href: '/certificate-course/15',
     },
     {
       id: 4,
@@ -74,6 +77,7 @@ export default function TrainingPage() {
       category: 'Data Rights',
       level: 'Intermediate',
       slug: 'data-subject-rights-handling',
+      href: '/certificate-course/6',
     },
     {
       id: 5,
@@ -85,6 +89,7 @@ export default function TrainingPage() {
       category: 'Consent',
       level: 'Advanced',
       slug: 'consent-management-workshop',
+      href: '/certificate-course/5',
     },
     {
       id: 6,
@@ -96,6 +101,7 @@ export default function TrainingPage() {
       category: 'Compliance',
       level: 'All Levels',
       slug: 'dpdp-compliance-checklist',
+      href: '/certificate-course/16',
     },
     {
       id: 7,
@@ -107,6 +113,7 @@ export default function TrainingPage() {
       category: 'Leadership',
       level: 'Advanced',
       slug: 'data-protection-managers',
+      href: '/certificate-course/7',
     },
     {
       id: 8,
@@ -118,6 +125,7 @@ export default function TrainingPage() {
       category: 'Design',
       level: 'Advanced',
       slug: 'privacy-by-design-workshop',
+      href: '/certificate-course/12',
     },
   ];
 
@@ -182,7 +190,7 @@ export default function TrainingPage() {
               Data protection is not just an IT responsibility; it is a business imperative. Under the Digital Personal Data Protection (DPDP) Act 2023, every employee who handles personal data must understand their obligations. Whether you are a DPO, a compliance manager, or an HR professional, equipping your team with the right knowledge is the first step towards building a defensible compliance program.
             </p>
             <p>
-              Our training modules cover the essential aspects of the DPDP Act, including the 6 core rights of Data Principals, the obligations of Data Fiduciaries, breach notification timelines, and consent management. These resources are designed to be practical, easy to understand, and directly applicable to your day-to-day operations.
+              Our training modules cover the essential aspects of the DPDP Act, including the rights of Data Principals, the obligations of Data Fiduciaries, breach notification timelines, and consent management. These resources are designed to be practical, easy to understand, and directly applicable to your day-to-day operations.
             </p>
             <p>
               Regular training helps prevent data breaches caused by human error, ensures your organisation is audit-ready, and demonstrates a strong commitment to privacy to your customers and partners.
@@ -195,7 +203,7 @@ export default function TrainingPage() {
             return (
               <Link
                 key={item.id}
-                href={`/resources/training/${item.slug}`}
+                href={item.href}
                 className="group bg-white/10 border border-white/20 rounded-2xl backdrop-blur-sm p-6 hover:bg-white/20 transition-all hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/20 cursor-pointer"
               >
                 <div className="flex items-start justify-between mb-3">

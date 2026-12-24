@@ -925,6 +925,33 @@ export default function Home({ countryCount }: { countryCount: number }) {
             </div>
           </div>
 
+          {/* ===== POPULAR DPDP TOPICS (plain links help readers and search engines find key pages) ===== */}
+          <div className="mb-16 lg-reveal">
+            <h2 className="text-2xl font-bold text-white mb-2 flex items-center gap-2">
+              <FileText className="w-6 h-6 text-cyan-400" />
+              Popular DPDP Act Topics
+            </h2>
+            <p className="text-gray-400 text-sm mb-6">The questions businesses ask us most, each answered in depth with official sources.</p>
+            <div className="lg-reveal-each grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {[
+                { label: "Section 7: Legitimate uses without consent", href: "/dpdpa-act/section-7" },
+                { label: "DPDP Rules 2025: all 23 rules explained", href: "/dpdp-rules" },
+                { label: "Rule 4: Consent Managers", href: "/dpdp-rules/rule-4" },
+                { label: "ROPA under the DPDP Act: meaning and template", href: "/insight/ropa-under-dpdp-act" },
+                { label: "Significant Data Fiduciary: DPO, DPIA and audit", href: "/insight/significant-data-fiduciary-readiness" },
+                { label: "Consent management platform (CMP) for DPDP", href: "/insight/consent-management-platform-dpdp" },
+                { label: "Grievance Officer vs DPO under the DPDP Act", href: "/insight/grievance-officer-dpo-india" },
+                { label: "DPDPA vs GDPR: comparison and key differences", href: "/compare/dpdpa-vs-gdpr" },
+                { label: "Free DPDP readiness assessment", href: "/scorecard" },
+              ].map((item) => (
+                <Link key={item.href} href={item.href} className="group flex items-center justify-between gap-3 bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-sm text-gray-200 hover:bg-white/10 hover:text-white transition-all">
+                  <span>{item.label}</span>
+                  <span className="text-cyan-400 transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           {/* ===== CERTIFICATION (LIVE NOW) ===== */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 lg-reveal">
             <div className="bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/30 rounded-2xl p-6">

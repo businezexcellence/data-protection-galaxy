@@ -26,7 +26,7 @@ const DESCRIPTION =
   "Every DPDP Rule 2025 explained in plain English: commencement dates, which section of the DPDP Act each rule carries out, and the Schedules.";
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: "DPDP Rules 2025: All 23 Rules Explained",
   description: DESCRIPTION,
   alternates: { canonical: URL },
   openGraph: {

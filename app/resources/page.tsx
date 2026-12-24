@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from 'next/link';
 import { ArrowLeft, BookOpen, FileText, Users, HelpCircle, Video, Link2, ChevronRight } from 'lucide-react';
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/constants";
+import { ORG_REF } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Data Protection Resources | DPDP Act 2023",
@@ -76,8 +79,26 @@ export default function ResourcesPage() {
     },
   ];
 
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Data Protection Resources",
+    url: `${SITE_URL}/resources`,
+    publisher: ORG_REF,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: resources.map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: r.title,
+        url: r.slug.startsWith('/') ? `${SITE_URL}${r.slug}` : `${SITE_URL}/resources/${r.slug}`,
+      })),
+    },
+  };
+
   return (
     <main className="min-h-screen text-white px-4 pt-28 md:pt-32 pb-16 relative overflow-hidden">
+      <JsonLd data={schema} />
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/home1.webp')" }}>
           <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />

@@ -2,7 +2,7 @@
 import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/constants'
 
-const DISALLOW = ['/api/', '/admin/','/favicon.ico']
+const DISALLOW = ['/api/', '/admin/']
 const AI_BOTS = [
   'GPTBot',
   'ChatGPT-User',

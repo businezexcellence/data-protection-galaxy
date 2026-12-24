@@ -80,7 +80,8 @@ export default async function InsightDetailPage({ params }: PageProps) {
 
   if (!insight) notFound();
 
-  const relatedInsights = getRelatedInsights(slug);
+  // Related cards use only title, category, date and slug; drop the article text from the client payload.
+  const relatedInsights = getRelatedInsights(slug).map((r) => ({ ...r, content: "" }));
   const courseLessons = getCourseLessons(slug, 'insight');
   const url = `${SITE_URL}/insight/${insight.slug}`;
   const iso = toISO(insight.date);

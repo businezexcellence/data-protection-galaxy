@@ -7,7 +7,7 @@ import { ORG_ID, REVIEWER_REF } from "@/lib/seo";
 import { LAW_REVIEWED_ISO } from "@/data/dpdp-law";
 
 export const metadata: Metadata = {
-  title: "DPDPA vs PIPL (China): Key Differences Explained",
+  title: "DPDPA vs PIPL (China): Key Differences",
   description: "DPDP Act 2023 vs China's PIPL: data localisation, cross-border transfers, penalties and regulators compared side by side.",
   alternates: { canonical: "/compare/dpdpa-vs-pipl" },
   openGraph: {

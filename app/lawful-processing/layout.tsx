@@ -5,7 +5,7 @@ import { LAWFUL_FAQS } from "@/data/page-faqs";
 import { ORG_ID, authorId, DPDP_ACT_SCHEMA } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Lawful Processing of Data under DPDP Act 2023 | Consent & Legitimate Uses",
+  title: "Consent & Legitimate Uses under DPDP Act",
   description:
     "The two lawful bases under DPDP Act 2023: consent (Section 6) and legitimate uses (Section 7), with notice rules, Consent Managers and examples.",
   keywords: [

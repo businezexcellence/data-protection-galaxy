@@ -3,9 +3,9 @@ import { SITE_URL } from "@/lib/constants";
 import { ORG_ID } from "@/lib/seo";
 import { AUTHORITY_MAP, OFFICIAL_DOCS } from "@/data/guidelines";
 
-const TITLE = "Guidelines & Circulars — DPDP Act, CERT-In, RBI, SEBI, IRDAI";
+const TITLE = "DPDP Guidelines & Circulars: MeitY, RBI, SEBI";
 const DESCRIPTION =
-  "Official guidelines, circulars, rules and notifications on data protection, cyber security and AI in India: DPDP Act and Rules, CERT-In Directions, RBI, SEBI, IRDAI, DoT and ABDM — with links to the official sources.";
+  "Official data protection, cyber security and AI guidelines and circulars in India: DPDP Act and Rules, CERT-In, RBI, SEBI, IRDAI, DoT and ABDM, with sources.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/resources/guidelines" },
   openGraph: {
+    images: [{ url: "/images/og-cover.jpg", width: 1200, height: 630, alt: "Legal Galaxy" }],
     type: "website",
     title: TITLE,
     description: DESCRIPTION,

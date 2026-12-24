@@ -252,9 +252,9 @@ export default function Galaxy() {
             </div>
 
             <h1 className="mt-7 text-[13vw] font-bold leading-[0.92] tracking-[-0.03em] text-white drop-shadow-2xl sm:text-7xl lg:text-[6.5rem]">
-              Explore the
+              Explore the{" "}
               <br />
-              Universe
+              Universe{" "}
               <span className="mt-4 block text-2xl font-semibold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
                 <span className="bg-gradient-to-r from-cyan-300 via-emerald-200 to-violet-300 bg-clip-text text-transparent">of DPDP Act 2023 Topics</span>
               </span>

@@ -9,7 +9,7 @@ import { ORG_ID, authorId, DPDP_ACT_SCHEMA } from "@/lib/seo";
 const BOARD_PAGE_UPDATED = "2026-11-04";
 
 export const metadata: Metadata = {
-  title: "Data Protection Board of India: DPDP Act 2023 Guide",
+  title: "Data Protection Board of India: DPDP Guide",
   description:
     "The Data Protection Board of India under DPDP Act 2023: composition, powers, inquiry procedure, penalties up to ₹250 crore and TDSAT appeals.",
   keywords: [

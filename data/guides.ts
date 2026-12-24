@@ -1206,7 +1206,7 @@ ${FLAGSHIP_PART_5}
     category: 'Comparative',
     categoryIcon: 'Scale',
     categoryColor: 'from-orange-500 to-orange-600',
-    seoTitle: 'GDPR vs DPDPA: In-Depth Guide for Indian Companies',
+    seoTitle: 'GDPR & DPDPA Dual Compliance Guide for India',
     slug: 'gdpr-vs-dpdpa',
     // Full text, sources, FAQs and related links: data/guide-content/gdpr-vs-dpdpa.ts
     ...gdprVsDpdpa,

@@ -36,7 +36,8 @@ const rawInsights: Insight[] = [
     author: 'Vaibhav Pasrija',
     date: '22 Jul 2026',
     readTime: '',
-    slug: 'dpdp-act-director-liability'
+    slug: 'dpdp-act-director-liability',
+    seoTitle: 'DPDP Act Director Liability: What Boards Must Know',
   },
   {
     id: 2,
@@ -184,7 +185,8 @@ const rawInsights: Insight[] = [
     author: 'Rojalin Panda',
     date: '7 Oct 2026',
     readTime: '',
-    slug: 'dpdp-removal-of-difficulties-order-2026'
+    slug: 'dpdp-removal-of-difficulties-order-2026',
+    seoTitle: 'DPDP Removal of Difficulties Order 2026 Explained',
   },
   {
     id: 14,
@@ -196,7 +198,8 @@ const rawInsights: Insight[] = [
     author: 'Shilpi Kulshrestha',
     date: '17 Nov 2026',
     readTime: '',
-    slug: 'data-protection-board-portal-launch-2026'
+    slug: 'data-protection-board-portal-launch-2026',
+    seoTitle: 'Data Protection Board Portal Launched: What It Means',
   },
   {
     id: 15,
@@ -208,7 +211,7 @@ const rawInsights: Insight[] = [
     author: 'Rojalin Panda',
     date: '1 Dec 2026',
     readTime: '',
-    seoTitle: 'ROPA under the DPDP Act: Meaning & Template',
+    seoTitle: 'ROPA in DPDP Act: Full Form, Meaning & Template',
     slug: 'ropa-under-dpdp-act'
   },
   {

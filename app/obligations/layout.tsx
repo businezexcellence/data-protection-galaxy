@@ -5,7 +5,7 @@ import { OBLIGATIONS_FAQS } from "@/data/page-faqs";
 import { ORG_ID, authorId, DPDP_ACT_SCHEMA } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Obligations of Data Fiduciaries under DPDP Act 2023 | Complete Guide",
+  title: "Data Fiduciary Obligations under DPDP Act",
   description:
     "The 8 core obligations of Data Fiduciaries under DPDP Act 2023: notice, consent, security, breach reporting, grievances and SDF duties, plus a checklist.",
   keywords: [

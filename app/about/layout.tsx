@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/constants";
 import { ORG_ID, authorId } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About Legal Galaxy | DPDP Act Experts in India",
+  title: { absolute: "About Legal Galaxy | DPDP Act Experts in India" },
 description:
   "How Legal Galaxy helps Indian businesses comply with the DPDP Act 2023. Built by Businezexcellence StartX LLP for startups and enterprises.",
     alternates: {

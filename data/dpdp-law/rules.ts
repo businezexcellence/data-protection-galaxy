@@ -150,6 +150,8 @@ ${callout("info", "Penalty exposure", "<p>The Board can act on a complaint that 
       { href: "/dpdp-rules/rule-3", label: "Rule 3: notice to the Data Principal" },
     ],
     faqs: [
+      { q: "What is Rule 4 of the DPDP Rules, 2025?", a: "Rule 4 governs Consent Managers: who can apply to the Data Protection Board for registration (conditions in Part A of the First Schedule), how the Board decides, the obligations a registered Consent Manager must meet (Part B), and when the Board can direct corrective measures or suspend or cancel a registration. It comes into force on 13 November 2026." },
+      { q: "What is a consent artefact?", a: "A consent artefact is a machine-readable electronic record of a consent: who gave it, to whom, for what purpose and data, and for how long. The term comes from India's Account Aggregator framework and its DEPA design. Under the DPDP Rules, the practical equivalent is the record a Consent Manager must keep of consents, notices and data sharing for at least seven years and give to the Data Principal in machine-readable form on request." },
       { q: "Who can become a Consent Manager in India?", a: "A company incorporated in India with a net worth of at least ₹2 crore and the other conditions in Part A of the First Schedule, once registered by the Data Protection Board under Rule 4." },
       { q: "How long must a Consent Manager keep records?", a: "At least seven years, under Part B of the First Schedule to the DPDP Rules." },
       { q: "When does Rule 4 come into force?", a: "On 13 November 2026, one year after the DPDP Rules were notified on 13 November 2025." },

@@ -7,7 +7,7 @@ import { ORG_ID, REVIEWER_REF } from "@/lib/seo";
 import { LAW_REVIEWED_ISO } from "@/data/dpdp-law";
 
 export const metadata: Metadata = {
-  title: "DPDPA vs GDPR: Comparison Table & Key Differences",
+  title: "DPDPA vs GDPR: Comparison & Key Differences",
   description: "DPDP Act 2023 vs GDPR: how India and the EU differ on consent, lawful bases, penalties, data subject rights, cross-border transfers and DPOs.",
   alternates: { canonical: "/compare/dpdpa-vs-gdpr" },
   openGraph: {

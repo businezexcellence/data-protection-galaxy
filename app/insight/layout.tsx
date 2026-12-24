@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Data Protection Insights: DPDP Act, GDPR & Global Privacy Law",
+  title: "DPDP Act & Privacy Law Insights",
   description:
     "In-depth analysis and practical guidance on India's DPDP Act 2023, GDPR, cross-border data transfers and global privacy law from Legal Galaxy's privacy team.",
   alternates: {

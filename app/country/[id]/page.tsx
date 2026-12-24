@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { fitTitle } from "@/lib/seo-title";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { countries, getCountryById } from "@/data/countries";
@@ -30,13 +31,20 @@ export async function generateMetadata({
 
   // Law name first (people search "PDPO", "PDPA Singapore"), then the country.
   const title = `${country.lawName}: ${country.name} Data Protection Law`;
+  const acronym = country.lawName.match(/\(([A-Z][A-Za-z0-9-]{1,11})\)/)?.[1];
+  const seoTitle = fitTitle(
+    title,
+    acronym ? `${country.name} Data Protection Law (${acronym})` : undefined,
+    `${country.name}: ${country.lawName}`,
+    `${country.name} Data Protection Law`,
+  );
   const description =
     country.overview.length <= 155
       ? country.overview
       : country.overview.slice(0, country.overview.lastIndexOf(" ", 152)).replace(/[,.;:\s]+$/, "") + "…";
 
   return {
-    title,
+    title: seoTitle,
     description,
     alternates: { canonical: `/country/${id}` },
     openGraph: {

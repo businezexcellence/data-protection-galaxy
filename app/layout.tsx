@@ -121,7 +121,7 @@ export default async function RootLayout({
       "GDPR",
     ],
     description: SITE_DESCRIPTION,
-    foundingDate: "2026",
+    foundingDate: "2021",
     sameAs: [
       "https://www.linkedin.com/company/businezexcellence-com/",
       "https://www.instagram.com/businezexcellence/",

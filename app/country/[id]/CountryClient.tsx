@@ -209,7 +209,7 @@ export default function CountryClient({
 
       {/* Print-only title (the hero is hidden in print) */}
       <div className="hidden print:block">
-        <h1 className="text-3xl font-bold"><Flag emoji={country.flag} className="mr-2" />{country.name}</h1>
+        <p className="text-3xl font-bold"><Flag emoji={country.flag} className="mr-2" />{country.name}</p>
         <p className="text-lg">{country.lawName}</p>
       </div>
 

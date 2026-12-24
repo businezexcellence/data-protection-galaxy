@@ -113,7 +113,7 @@ export function ConsentBanner({
               <p id="cookie-consent-description" className="max-w-3xl text-xs leading-relaxed text-gray-300">
                 We use <strong className="text-white">essential cookies</strong> to make this website work.
                 With your permission, we also use <strong className="text-white">Google Analytics cookies</strong> to
-                understand website traffic. Analytics cookies are <strong>not enabled</strong> unless you choose
+                understand website traffic. Analytics cookies are <strong>not enabled</strong>{" "}unless you choose
                 &ldquo;Accept All&rdquo;. You can reject non-essential cookies or manage your preferences below. Read our{" "}
                 <Link href="/privacy-policy" className="text-cyan-400 underline hover:text-cyan-300">
                   Privacy Policy

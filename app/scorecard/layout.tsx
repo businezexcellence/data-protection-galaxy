@@ -74,7 +74,7 @@ export default function ScorecardLayout({
           </h2>
           <p className="mb-4">
             This free DPDP compliance scorecard helps businesses, startups and DPOs check how ready they are for India&rsquo;s{" "}
-            <Link href="/dpdpa-act" className="text-cyan-300 hover:underline">Digital Personal Data Protection Act, 2023</Link>{" "}
+            <Link href="/provisions#all-sections" className="text-cyan-300 hover:underline">Digital Personal Data Protection Act, 2023</Link>{" "}
             and the{" "}
             <Link href="/dpdp-rules" className="text-cyan-300 hover:underline">DPDP Rules, 2025</Link>. Answer 13 questions and
             you get an overall readiness score, a score for each area, and the gaps to fix first.

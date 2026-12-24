@@ -3,9 +3,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Users, ArrowRight } from "lucide-react";
 import { authors, authorInitials } from "@/data/authors";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/constants";
+import { ORG_REF, authorId } from "@/lib/seo";
 
 export const metadata = {
-  title: "Authors",
+  title: "Our Authors: Data Protection Experts",
   description:
     "Meet the legal and privacy experts behind Legal Galaxy's DPDP Act 2023 content and resources.",
     alternates: {
@@ -16,8 +19,25 @@ export const metadata = {
 export default function AuthorsPage() {
   const authorList = Object.values(authors);
 
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Our Authors",
+    url: `${SITE_URL}/authors`,
+    publisher: ORG_REF,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: authorList.map((a, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: { "@type": "Person", "@id": authorId(a.id), name: a.name, url: `${SITE_URL}/authors/${a.id}` },
+      })),
+    },
+  };
+
   return (
     <main className="min-h-screen text-white px-4 pt-28 md:pt-32 pb-16 relative overflow-hidden">
+      <JsonLd data={schema} />
       <div className="absolute inset-0 -z-10 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url('/images/home1.webp')" }}>
         <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
       </div>

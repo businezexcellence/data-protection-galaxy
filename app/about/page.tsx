@@ -46,7 +46,7 @@ const testimonials = [
 const platform = [
   { href: "/scorecard", icon: ClipboardCheck, title: "DPDP Readiness Scorecard", text: "Check how ready your organisation is for the DPDP Act, 2023 and get a gap report." },
   { href: "/generator", icon: FileText, title: "Document Generator", text: "Privacy notices, consent notices, DPAs, breach plans and AI policies, as PDF or Word." },
-  { href: "/dpdpa-act", icon: Landmark, title: "DPDP Act, section by section", text: "Every section of the Act explained in plain English, with official text and FAQs." },
+  { href: "/provisions#all-sections", icon: Landmark, title: "DPDP Act, section by section", text: "Every section of the Act explained in plain English, with official text and FAQs." },
   { href: "/dpdp-rules", icon: Scale, title: "DPDP Rules, 2025", text: "Each rule explained, with commencement dates and what to do before May 2027." },
   { href: "/resources/guides", icon: BookOpen, title: "In-depth guides", text: "Long-form guides on the DPDP Act, GDPR, cross-border transfers, DPIAs and the DPO role." },
   { href: "/insight", icon: Newspaper, title: "Insights", text: "Analysis of new rules, decisions and practical questions on privacy and AI." },

@@ -4,6 +4,9 @@ import Link from "next/link";
 import { ArrowLeft, Scale, ArrowRight, Map as MapIcon, BookOpen } from "lucide-react";
 import CountryCompare, { type CompareCountry } from "@/components/compare/CountryCompare";
 import { countries } from "@/data/countries";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/lib/constants";
+import { ORG_REF } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Compare Global Data Protection Laws",
@@ -86,9 +89,28 @@ const TOPIC_ORDER = [
 
 const card = "border border-white/10 bg-slate-950/55 backdrop-blur-sm";
 
+const hubSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Compare Global Data Protection Laws",
+  url: `${SITE_URL}/compare`,
+  description: "Compare India's DPDP Act 2023 with GDPR, CCPA and other global privacy laws.",
+  publisher: ORG_REF,
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: comparisons.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.title,
+      url: `${SITE_URL}${c.href}`,
+    })),
+  },
+};
+
 export default function CompareHubPage() {
   return (
     <main className="relative min-h-screen px-4 pb-16 pt-28 text-white md:pt-32">
+      <JsonLd data={hubSchema} />
       <div className="relative z-10 mx-auto max-w-6xl">
         <Link href="/" className="group mb-6 inline-flex items-center gap-2 text-sm text-gray-400 transition-colors hover:text-white">
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
